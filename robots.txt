@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://snimjk-hash.github.io/heureumi/sitemap.xml
