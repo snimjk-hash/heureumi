@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>3kW 주택 태양광 전기세 절감 계산기</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #1e6bff;
+      --primary-soft: #eaf1ff;
+      --accent: #059669;
+      --accent-soft: #ecfdf5;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
+      --radius: 16px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #334155;
+        --primary: #3b82f6;
+        --primary-soft: rgba(59, 130, 246, 0.16);
+        --accent: #10b981;
+        --accent-soft: rgba(16, 185, 129, 0.14);
+        --danger: #f87171;
+        --danger-soft: rgba(248, 113, 113, 0.14);
+        --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+    }
+
+    .container { max-width: 1020px; margin: 0 auto; }
+
+    header.brand-hero {
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, #1E6BFF 0%, #3B82F6 65%, #60A5FA 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 8px 22px rgba(30, 107, 255, 0.22);
+    }
+    .brand-avatar {
+      width: 68px; height: 68px; border-radius: 14px; object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.85); flex-shrink: 0; background: #EAF4FF;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11.5px; font-weight: 800;
+      color: #111827; background: #FFD54F;
+      padding: 3px 9px; border-radius: 999px; margin-bottom: 6px;
+    }
+    h1 { margin: 0 0 4px; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: #ffffff; }
+    .subtitle { margin: 0; font-size: 12.5px; color: rgba(255, 255, 255, 0.9); line-height: 1.4; }
+
+    .layout { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 820px) {
+      .layout { grid-template-columns: 1fr 1.05fr; align-items: start; }
+    }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+    }
+    .card-title {
+      font-size: 15px; font-weight: 700; margin: 0 0 14px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .preset-btn {
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      padding: 6px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .preset-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+    .field-label {
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-size: 13px; font-weight: 600; margin-bottom: 6px;
+    }
+    .field-hint { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+
+    .input-wrap {
+      display: flex; align-items: center; border: 1px solid var(--border);
+      border-radius: 10px; background: var(--bg); padding: 0 12px; height: 42px;
+    }
+    .input-wrap:focus-within { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); }
+
+    input[type="number"], select {
+      width: 100%; border: none; background: transparent; color: var(--text);
+      font-size: 15px; font-weight: 700; outline: none; font-family: inherit;
+    }
+    .unit { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-left: 8px; white-space: nowrap; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* 비교 카드 */
+    .compare-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;
+    }
+    .cmp-box {
+      border-radius: 14px; padding: 14px; border: 1px solid var(--border);
+    }
+    .cmp-box.before { background: var(--danger-soft); border-color: rgba(220, 38, 38, 0.25); }
+    .cmp-box.after { background: var(--accent-soft); border-color: rgba(5, 150, 105, 0.28); }
+    .cmp-box .lbl { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .cmp-box .price { font-size: 20px; font-weight: 800; margin: 4px 0 2px; letter-spacing: -0.02em; }
+    .cmp-box.before .price { color: var(--danger); }
+    .cmp-box.after .price { color: var(--accent); }
+    .cmp-box .sub { font-size: 11.5px; color: var(--muted); }
+
+    .hero-save {
+      background: var(--primary-soft); border: 1px solid rgba(30, 107, 255, 0.25);
+      border-radius: 14px; padding: 15px; margin-bottom: 14px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+    .hero-save .k { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .hero-save .v { font-size: 21px; font-weight: 800; color: var(--primary); margin-top: 2px; }
+
+    .breakdown { border-top: 1px solid var(--border); padding-top: 12px; }
+    .row { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; }
+    .row .k { color: var(--muted); }
+    .row .v { font-weight: 700; }
+
+    .verdict {
+      margin-top: 14px; padding: 14px; border-radius: 12px;
+      background: var(--bg); border: 1px solid var(--border);
+      font-size: 13px; line-height: 1.55;
+    }
+
+    .diag-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .diag-grade {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .diag-grade.good { background: var(--accent-soft); color: var(--accent); }
+    .diag-grade.mid { background: var(--primary-soft); color: var(--primary); }
+    .diag-grade.low { background: var(--danger-soft); color: var(--danger); }
+
+    .diag-list {
+      margin: 6px 0 0;
+      padding-left: 16px;
+      color: var(--text);
+    }
+
+    .diag-list li {
+      margin-bottom: 4px;
+    }
+
+    .tier-card {
+      margin-top: 16px;
+    }
+
+    .tier-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin-top: 6px;
+    }
+
+    .tier-table th, .tier-table td {
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+
+    .tier-table th:first-child, .tier-table td:first-child {
+      text-align: left;
+    }
+
+    .tier-table th {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .tier-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      margin-left: 4px;
+    }
+
+    .tier-badge.before { background: var(--danger-soft); color: var(--danger); }
+    .tier-badge.after { background: var(--accent-soft); color: var(--accent); }
+
+    .cta-box {
+      margin-top: 16px; background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .cta-text { font-size: 13px; color: var(--muted); margin: 0; }
+    .cta-btn {
+      display: block; text-align: center; text-decoration: none;
+      background: var(--primary); color: #fff; font-weight: 700; font-size: 14px;
+      padding: 12px 16px; border-radius: 12px;
+    }
+    .note { margin-top: 12px; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+
+    /* 정적 사이트용 내비게이션 */
+    .site-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 10px; font-size: 12.5px;
+    }
+    .site-nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .site-nav a:hover { color: var(--primary); }
+    .footer-nav {
+      margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+      font-size: 11.5px; color: var(--muted);
+    }
+    .footer-nav a { color: var(--muted); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="site-nav">
+      <a href="../">← 전체 계산기 목록</a>
+      <a href="https://blog.naver.com/heureumi_lab" target="_blank" rel="noopener">월급 밖 현금흐름 연구소</a>
+    </nav>
+
+    <header class="brand-hero">
+      <img src="../heoreumi.jpg" alt="연구소장 흐름이" class="brand-avatar" />
+      <div>
+        <span class="badge">월급 밖 현금흐름 연구소</span>
+        <h1>3kW 주택 태양광 전기세 절감 계산기</h1>
+        <p class="subtitle">한전 누진제 구간과 상계거래를 반영해 설치 전·후 전기요금 차이를 바로 계산합니다.</p>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="card">
+        <div class="card-title">
+          <span>1. 우리 집 전기·설치 조건</span>
+          <button type="button" class="preset-btn" id="resetBtn">초기화</button>
+        </div>
+
+        <div class="presets">
+          <button type="button" class="preset-btn" data-kwh="350">소형가구 350kWh</button>
+          <button type="button" class="preset-btn active" data-kwh="500">누진진입 500kWh</button>
+          <button type="button" class="preset-btn" data-kwh="700">여름·겨울 700kWh</button>
+          <button type="button" class="preset-btn" data-kwh="900">다자녀·대형 900kWh</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label">월 평균 전기사용량</label>
+            <div class="input-wrap">
+              <input type="number" id="kwh" value="500" min="50" step="10" />
+              <span class="unit">kWh/월</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">요금 계절 기준</label>
+            <div class="input-wrap">
+              <select id="season">
+                <option value="other" selected>기타·동계 (200/400 구간)</option>
+                <option value="summer">하계 7~8월 (300/450 구간)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label">주택용 계약 구분</label>
+            <div class="input-wrap">
+              <select id="contract">
+                <option value="low" selected>주택용 저압 (단독·빌라 등)</option>
+                <option value="high">주택용 고압 (일부 아파트)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">3kW 월 발전량 <span class="field-hint">(3.6h 기준)</span></label>
+            <div class="input-wrap">
+              <input type="number" id="solarGen" value="324" min="100" max="500" step="10" />
+              <span class="unit">kWh/월</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">3kW 설치 실부담금 <span class="field-hint">(정부지원 적용 시 약 250~300만 원)</span></label>
+          <div class="input-wrap">
+            <input type="number" id="costMan" value="280" min="50" step="10" />
+            <span class="unit">만 원</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <span>2. 설치 전·후 전기세 비교</span>
+          <span class="field-hint">한전 주택용 누진제 기준</span>
+        </div>
+
+        <div class="compare-grid">
+          <div class="cmp-box before">
+            <div class="lbl">설치 전 예상 전기세</div>
+            <div class="price" id="beforeOut">-</div>
+            <div class="sub" id="beforeTier">-</div>
+          </div>
+          <div class="cmp-box after">
+            <div class="lbl">3kW 설치 후 전기세</div>
+            <div class="price" id="afterOut">-</div>
+            <div class="sub" id="afterTier">-</div>
+          </div>
+        </div>
+
+        <div class="hero-save">
+          <div>
+            <div class="k">매달 아끼는 전기세</div>
+            <div class="v" id="saveMonthOut">-</div>
+          </div>
+          <div>
+            <div class="k">예상 투자 회수기간</div>
+            <div class="v" id="paybackOut">-</div>
+          </div>
+        </div>
+
+        <div class="breakdown">
+          <div class="row">
+            <span class="k">연간 전기세 절감액 (12개월)</span>
+            <span class="v" id="saveYearOut">-</span>
+          </div>
+          <div class="row">
+            <span class="k">설치 후 한전 수전량 (상계 차감 후)</span>
+            <span class="v" id="netKwhOut">-</span>
+          </div>
+          <div class="row">
+            <span class="k">이월되는 잉여 전력 (다음 달 사용)</span>
+            <span class="v" id="carryOut">-</span>
+          </div>
+          <div class="row">
+            <span class="k">기본요금 변화 (설치 전 → 후)</span>
+            <span class="v" id="baseFeeCmp">-</span>
+          </div>
+          <div class="row">
+            <span class="k">전력량요금 변화 (설치 전 → 후)</span>
+            <span class="v" id="energyFeeCmp">-</span>
+          </div>
+        </div>
+
+        <div class="verdict" id="verdictBox"></div>
+      </section>
+    </div>
+
+    <section class="card tier-card">
+      <div class="card-title">
+        <span>3. 한전 누진세 구간 및 요금표</span>
+        <span class="field-hint" id="tierTableHint">주택용 저압 · 기타·동계</span>
+      </div>
+      <table class="tier-table">
+        <thead>
+          <tr>
+            <th>누진 구간</th>
+            <th>사용량 범위</th>
+            <th>기본요금</th>
+            <th>단가 (원/kWh)</th>
+          </tr>
+        </thead>
+        <tbody id="tierTableBody"></tbody>
+      </table>
+      <p class="note" style="margin-top:10px;">
+        ※ 전력량요금 외에 모든 사용량에 <b>기후환경요금 9원/kWh + 연료비조정 +5원/kWh</b>가 붙고, 합계에 부가세 10%와 전력산업기반기금 2.7%가 더해집니다. (12~2월·7~8월 1,000kWh 초과분은 슈퍼유저 단가 적용)
+      </p>
+    </section>
+
+    <div class="cta-box">
+      <p class="cta-text">💡 3kW 주택 태양광 정부지원사업 신청 방법과 실제 시공 전 체크리스트가 궁금하다면?</p>
+      <a class="cta-btn" href="https://blog.naver.com/heureumi_lab" target="_blank" rel="noopener">월급 밖 현금흐름 연구소 더 보기 →</a>
+    </div>
+
+    <div class="footer-nav">
+      <a href="../">← 전체 계산기 목록</a>
+      <a href="https://blog.naver.com/heureumi_lab" target="_blank" rel="noopener">월급 밖 현금흐름 연구소 블로그</a>
+    </div>
+
+    <p class="note">
+      ※ 한전 주택용 요금표(기후환경요금 9원/kWh, 연료비조정 +5원/kWh, 부가세 10%, 전력기금 2.7% 포함) 기준 시뮬레이션입니다. TV수신료(2,500원)·복지할인·자동이체 할인은 제외되었으며, 상계거래로 수전량이 0kWh가 되어도 기본요금·최저요금(저압 1,000원)은 청구됩니다.
+    </p>
+  </div>
+
+  <script>
+    const ids = ['kwh', 'season', 'contract', 'solarGen', 'costMan'];
+    const defaults = { kwh: 500, season: 'other', contract: 'low', solarGen: 324, costMan: 280 };
+
+    function calcKepcoBill(kwh, contract, season) {
+      const t1 = season === 'summer' ? 300 : 200;
+      const t2 = season === 'summer' ? 450 : 400;
+
+      const rates = contract === 'low'
+        ? { base: [910, 1600, 7300], unit: [120.0, 214.6, 307.3], minBill: 1000 }
+        : { base: [730, 1260, 6060], unit: [105.0, 174.0, 242.3], minBill: 0 };
+
+      let tierIdx = 0;
+      if (kwh > t2) tierIdx = 2;
+      else if (kwh > t1) tierIdx = 1;
+
+      const baseFee = rates.base[tierIdx];
+      let energyFee = 0;
+      if (kwh <= t1) {
+        energyFee = kwh * rates.unit[0];
+      } else if (kwh <= t2) {
+        energyFee = t1 * rates.unit[0] + (kwh - t1) * rates.unit[1];
+      } else {
+        energyFee = t1 * rates.unit[0] + (t2 - t1) * rates.unit[1] + (kwh - t2) * rates.unit[2];
+      }
+
+      const climate = kwh * 9.0;
+      const fuel = kwh * 5.0;
+      let subtotal = baseFee + energyFee + climate + fuel;
+      if (contract === 'low' && subtotal < rates.minBill) subtotal = rates.minBill;
+
+      const vat = Math.round(subtotal * 0.10);
+      const fund = Math.floor((subtotal * 0.027) / 10) * 10;
+      const total = Math.floor((subtotal + vat + fund) / 10) * 10;
+
+      return { total, tier: tierIdx + 1, baseFee, energyFee: Math.round(energyFee), t1, t2, rates };
+    }
+
+    function loadSaved() {
+      ids.forEach(id => {
+        const v = localStorage.getItem('home3kw_' + id);
+        if (v !== null && v !== '') document.getElementById(id).value = v;
+      });
+    }
+
+    function saveField(id) {
+      localStorage.setItem('home3kw_' + id, document.getElementById(id).value);
+    }
+
+    function calc() {
+      const kwh = Math.max(0, parseFloat(document.getElementById('kwh').value) || 0);
+      const season = document.getElementById('season').value;
+      const contract = document.getElementById('contract').value;
+      const solarGen = Math.max(0, parseFloat(document.getElementById('solarGen').value) || 0);
+      const costWon = Math.max(0, parseFloat(document.getElementById('costMan').value) || 0) * 10000;
+
+      const netKwh = Math.max(0, kwh - solarGen);
+      const carryKwh = Math.max(0, solarGen - kwh);
+
+      const before = calcKepcoBill(kwh, contract, season);
+      const after = calcKepcoBill(netKwh, contract, season);
+
+      const saveMonth = Math.max(0, before.total - after.total);
+      const saveYear = saveMonth * 12;
+      const payback = saveYear > 0 ? (costWon / saveYear) : null;
+
+      document.getElementById('beforeOut').textContent = `${before.total.toLocaleString()}원`;
+      document.getElementById('beforeTier').textContent = `누진 ${before.tier}단계 (${kwh}kWh)`;
+      document.getElementById('afterOut').textContent = `${after.total.toLocaleString()}원`;
+      document.getElementById('afterTier').textContent = `누진 ${after.tier}단계 (${netKwh}kWh)`;
+
+      document.getElementById('saveMonthOut').textContent = `${saveMonth.toLocaleString()}원`;
+      document.getElementById('saveYearOut').textContent = `${Math.round(saveYear / 10000).toLocaleString()}만 원 (${saveYear.toLocaleString()}원)`;
+      document.getElementById('paybackOut').textContent = payback ? `약 ${payback.toFixed(1)}년` : '-';
+      document.getElementById('netKwhOut').textContent = `${netKwh.toLocaleString()} kWh`;
+      document.getElementById('carryOut').textContent = `${carryKwh.toLocaleString()} kWh`;
+      document.getElementById('baseFeeCmp').textContent = `${before.baseFee.toLocaleString()}원 → ${after.baseFee.toLocaleString()}원`;
+      document.getElementById('energyFeeCmp').textContent = `${before.energyFee.toLocaleString()}원 → ${after.energyFee.toLocaleString()}원`;
+
+      // 누진세 구간표 렌더링
+      const contractLabel = contract === 'low' ? '주택용 저압' : '주택용 고압';
+      const seasonLabel = season === 'summer' ? '하계(7~8월)' : '기타·동계';
+      document.getElementById('tierTableHint').textContent = `${contractLabel} · ${seasonLabel}`;
+
+      const ranges = [
+        `0 ~ ${before.t1}kWh`,
+        `${before.t1 + 1} ~ ${before.t2}kWh`,
+        `${before.t2}kWh 초과`
+      ];
+      document.getElementById('tierTableBody').innerHTML = [0, 1, 2].map(i => {
+        const tierNum = i + 1;
+        const badges = [
+          before.tier === tierNum ? '<span class="tier-badge before">설치 전</span>' : '',
+          after.tier === tierNum ? '<span class="tier-badge after">설치 후</span>' : ''
+        ].join('');
+        return `<tr>
+          <td><b>${tierNum}단계</b>${badges}</td>
+          <td>${ranges[i]}</td>
+          <td>${before.rates.base[i].toLocaleString()}원</td>
+          <td>${before.rates.unit[i].toFixed(1)}원</td>
+        </tr>`;
+      }).join('');
+
+      const vEl = document.getElementById('verdictBox');
+      const net15y = (saveYear * 15) - costWon;
+      const net15yMan = Math.round(net15y / 10000);
+      const tierDrop = before.tier - after.tier;
+      const tierMsg = tierDrop > 0
+        ? `누진 <b>${before.tier}단계 → ${after.tier}단계</b>로 ${tierDrop}단계 내려가 kWh당 단가 부담이 크게 줄어듭니다.`
+        : `누진 구간은 ${after.tier}단계로 유지되지만 사용량 자체가 ${solarGen}kWh 줄어듭니다.`;
+      const carryMsg = carryKwh > 0
+        ? `남는 전력 <b>${carryKwh}kWh</b>는 다음 달로 이월돼 에어컨·난방 피크 달 요금을 깎아줍니다.`
+        : `생산 전력을 100% 바로 소진해 버려지는 전력 없이 효율이 가장 좋습니다.`;
+
+      let gradeText = '검토 필요';
+      let gradeCls = 'low';
+      let summaryText = '평소 전기사용량이 적어 회수기간이 긴 편입니다.';
+      if (payback && payback <= 4.5) {
+        gradeText = '적극 추천 (A등급)';
+        gradeCls = 'good';
+        summaryText = `누진세 절감 폭이 커서 약 <b>${payback.toFixed(1)}년</b>이면 실부담금을 모두 회수합니다.`;
+      } else if (payback && payback <= 8) {
+        gradeText = '설치 추천 (B등급)';
+        gradeCls = 'mid';
+        summaryText = `약 <b>${payback.toFixed(1)}년</b> 후 투자비를 회수하며, 장기적으로 전기세 방어에 유리합니다.`;
+      }
+
+      vEl.innerHTML = `
+        <div class="diag-head">
+          <span>📋 우리 집 3kW 태양광 종합 진단</span>
+          <span class="diag-grade ${gradeCls}">${gradeText}</span>
+        </div>
+        <div>${summaryText}</div>
+        <ul class="diag-list">
+          <li><b>누진세 효과:</b> ${tierMsg}</li>
+          <li><b>발전 활용:</b> ${carryMsg}</li>
+          <li><b>15년 기준 순이득:</b> 설치비 제외 약 <b>${net15yMan.toLocaleString()}만 원</b> 절감 예상</li>
+          <li><b>설치 전 체크:</b> 남향 일조·주변 음영 여부, 지붕 방수 및 정부지원(그린홈) 잔여 예산 확인</li>
+        </ul>
+      `;
+    }
+
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', () => { saveField(id); calc(); });
+      el.addEventListener('change', () => { saveField(id); calc(); });
+    });
+
+    document.querySelectorAll('.preset-btn[data-kwh]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preset-btn[data-kwh]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('kwh').value = btn.dataset.kwh;
+        saveField('kwh');
+        calc();
+      });
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      Object.entries(defaults).forEach(([k, v]) => {
+        document.getElementById(k).value = v;
+        localStorage.removeItem('home3kw_' + k);
+      });
+      document.querySelectorAll('.preset-btn[data-kwh]').forEach(b => b.classList.remove('active'));
+      calc();
+    });
+
+    loadSaved();
+    calc();
+  </script>
+</body>
+</html>

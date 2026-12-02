@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>태양광 수익성·회수기간 계산기</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #1e6bff;
+      --primary-soft: #eaf1ff;
+      --accent: #059669;
+      --accent-soft: #ecfdf5;
+      --warn: #d97706;
+      --shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
+      --radius: 16px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #334155;
+        --primary: #3b82f6;
+        --primary-soft: rgba(59, 130, 246, 0.16);
+        --accent: #10b981;
+        --accent-soft: rgba(16, 185, 129, 0.14);
+        --warn: #f59e0b;
+        --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    header.brand-hero {
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, #1E6BFF 0%, #3B82F6 65%, #60A5FA 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 8px 22px rgba(30, 107, 255, 0.22);
+    }
+
+    .brand-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      flex-shrink: 0;
+      background: #EAF4FF;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #111827;
+      background: #FFD54F;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.4;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 820px) {
+      .layout {
+        grid-template-columns: 1fr 1.05fr;
+        align-items: start;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .presets {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .preset-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .preset-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .live-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(5, 150, 105, 0.28);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 12px;
+    }
+
+    .live-info {
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .live-info strong {
+      color: var(--accent);
+    }
+
+    .live-btn {
+      border: 1px solid var(--accent);
+      background: transparent;
+      color: var(--accent);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .om-panel {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--bg);
+    }
+
+    .om-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .om-total {
+      color: var(--warn);
+      font-weight: 800;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .field-hint {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .input-wrap {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      padding: 0 12px;
+      height: 42px;
+    }
+
+    .input-wrap:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+    }
+
+    input[type="number"], select {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .unit {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-left: 8px;
+      white-space: nowrap;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* 결과 영역 */
+    .hero-result {
+      background: var(--primary-soft);
+      border: 1px solid rgba(30, 107, 255, 0.25);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .hero-item .label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .hero-item .value {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 2px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-item.accent .value {
+      color: var(--accent);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+
+    .stat-box .k {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-box .v {
+      font-size: 15.5px;
+      font-weight: 800;
+      margin-top: 3px;
+    }
+
+    .breakdown {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-bottom: 14px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 4px 0;
+    }
+
+    .row .k { color: var(--muted); }
+    .row .v { font-weight: 700; }
+
+    /* 20년 누적 차트 */
+    .chart-box {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .chart-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .bars {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+      align-items: end;
+      height: 110px;
+      padding-top: 10px;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .bar {
+      width: 100%;
+      border-radius: 6px 6px 2px 2px;
+      background: var(--border);
+      transition: height 0.25s ease;
+      min-height: 4px;
+    }
+
+    .bar.paid {
+      background: var(--accent);
+    }
+
+    .bar.paying {
+      background: var(--primary);
+    }
+
+    .bar-lbl {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .cta-box {
+      margin-top: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cta-text {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .cta-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+    }
+
+    .note {
+      margin-top: 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .diag-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .diag-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .diag-grade {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .diag-grade.good { background: var(--accent-soft); color: var(--accent); }
+    .diag-grade.mid { background: var(--primary-soft); color: var(--primary); }
+    .diag-grade.low { background: rgba(217, 119, 6, 0.16); color: var(--warn); }
+
+    .diag-list {
+      margin: 6px 0 0;
+      padding-left: 16px;
+    }
+
+    .diag-list li {
+      margin-bottom: 4px;
+    }
+
+    /* 정적 사이트용 내비게이션 */
+    .site-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+    }
+
+    .site-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .site-nav a:hover { color: var(--primary); }
+
+    .live-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: flex-end;
+      flex-shrink: 0;
+    }
+
+    .live-link {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--muted);
+      white-space: nowrap;
+    }
+
+    .live-link:hover { color: var(--accent); border-color: var(--accent); }
+
+    .footer-nav {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .footer-nav a { color: var(--muted); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="site-nav">
+      <a href="../">← 전체 계산기 목록</a>
+      <a href="https://blog.naver.com/heureumi_lab" target="_blank" rel="noopener">월급 밖 현금흐름 연구소</a>
+    </nav>
+
+    <header class="brand-hero">
+      <img src="../heoreumi.jpg" alt="연구소장 흐름이" class="brand-avatar" />
+      <div>
+        <span class="badge">월급 밖 현금흐름 연구소</span>
+        <h1>태양광 수익성·회수기간 계산기</h1>
+        <p class="subtitle">KPX 실시간 SMP·REC 단가와 운영비를 반영해 예상 연 수익과 회수 시점을 계산합니다.</p>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- 입력 패널 -->
+      <section class="card">
+        <div class="card-title">
+          <span>1. 발전소 조건 입력</span>
+          <button type="button" class="preset-btn" id="resetBtn">초기화</button>
+        </div>
+
+        <div class="live-bar">
+          <div class="live-info" id="liveInfo">
+            <strong>📡 KPX 기준 단가</strong>를 불러오는 중...
+          </div>
+          <div class="live-links">
+            <button type="button" class="live-btn" id="syncKpxBtn">입력값에 적용</button>
+            <a class="live-link" href="https://www.kpx.or.kr/smpInland.es?device=pc&mid=a10404080100" target="_blank" rel="noopener">KPX 공식 시세 확인 ↗</a>
+          </div>
+        </div>
+
+        <div class="presets">
+          <button type="button" class="preset-btn" data-kw="100" data-cost="12500" data-rec="1.2">소형 100kW</button>
+          <button type="button" class="preset-btn" data-kw="300" data-cost="36000" data-rec="1.2">중형 300kW</button>
+          <button type="button" class="preset-btn" data-kw="500" data-cost="57500" data-rec="1.5">건물 지붕 500kW</button>
+          <button type="button" class="preset-btn" data-kw="1000" data-cost="110000" data-rec="1.0">대형 1MW</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label">설비 용량</label>
+            <div class="input-wrap">
+              <input type="number" id="kw" value="100" min="1" step="1" />
+              <span class="unit">kW</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">일평균 발전시간</label>
+            <div class="input-wrap">
+              <input type="number" id="hours" value="3.6" min="1" max="8" step="0.1" />
+              <span class="unit">시간/일</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label">SMP 단가</label>
+            <div class="input-wrap">
+              <input type="number" id="smp" value="153.58" min="0" step="0.01" />
+              <span class="unit">원/kWh</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">REC 단가 <span class="field-hint">(1MWh당)</span></label>
+            <div class="input-wrap">
+              <input type="number" id="recPrice" value="70643" min="0" step="1" />
+              <span class="unit">원</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label">REC 가중치</label>
+            <div class="input-wrap">
+              <select id="recWeight">
+                <option value="1.0">1.0 (대형 부지 등)</option>
+                <option value="1.2" selected>1.2 (일반 부지 100kW 이하)</option>
+                <option value="1.5">1.5 (건축물·지붕 위)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">연 출력 저하율</label>
+            <div class="input-wrap">
+              <input type="number" id="degrade" value="0.5" min="0" max="2" step="0.1" />
+              <span class="unit">%/년</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:14px;">
+          <label class="field-label">총 투자비(설치비)</label>
+          <div class="input-wrap">
+            <input type="number" id="investMan" value="12500" min="100" step="100" />
+            <span class="unit">만 원</span>
+          </div>
+        </div>
+
+        <div class="om-panel">
+          <div class="om-header">
+            <span>연간 운영비 세부 항목</span>
+            <span class="om-total" id="omTotalBadge">연 0만 원</span>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label">안전관리비</label>
+              <div class="input-wrap" style="background:var(--card);">
+                <input type="number" id="omSafety" value="120" min="0" step="10" />
+                <span class="unit">만 원/년</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">보험료</label>
+              <div class="input-wrap" style="background:var(--card);">
+                <input type="number" id="omIns" value="70" min="0" step="10" />
+                <span class="unit">만 원/년</span>
+              </div>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:10px;">
+            <div class="field">
+              <label class="field-label">통신·모니터링</label>
+              <div class="input-wrap" style="background:var(--card);">
+                <input type="number" id="omComm" value="36" min="0" step="6" />
+                <span class="unit">만 원/년</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">장기수선충당금</label>
+              <div class="input-wrap" style="background:var(--card);">
+                <input type="number" id="omReserve" value="100" min="0" step="10" />
+                <span class="unit">만 원/년</span>
+              </div>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:10px;">
+            <div class="field">
+              <label class="field-label">세무·기장료</label>
+              <div class="input-wrap" style="background:var(--card);">
+                <input type="number" id="omTax" value="120" min="0" step="10" />
+                <span class="unit">만 원/년</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label">제초·세척·기타 <span class="field-hint">(정기검사 등)</span></label>
+              <div class="input-wrap" style="background:var(--card);">
+                <input type="number" id="omMaint" value="60" min="0" step="10" />
+                <span class="unit">만 원/년</span>
+              </div>
+            </div>
+          </div>
+          <div class="field" style="margin-top:10px;">
+            <label class="field-label">부지·지붕 임대료 <span class="field-hint">(자가면 0)</span></label>
+            <div class="input-wrap" style="background:var(--card);">
+              <input type="number" id="omRent" value="0" min="0" step="50" />
+              <span class="unit">만 원/년</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 결과 패널 -->
+      <section class="card">
+        <div class="card-title">
+          <span>2. 예상 수익 분석 (1년차 기준)</span>
+          <span class="field-hint" id="roiBadge"></span>
+        </div>
+
+        <div class="hero-result">
+          <div class="hero-item">
+            <div class="label">예상 투자 회수기간</div>
+            <div class="value" id="paybackOut">-</div>
+          </div>
+          <div class="hero-item accent">
+            <div class="label">연간 순수익 (유지비 제외)</div>
+            <div class="value" id="netYearOut">-</div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="k">월평균 순수익</div>
+            <div class="v" id="netMonthOut">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="k">연간 발전량</div>
+            <div class="v" id="genYearOut">-</div>
+          </div>
+        </div>
+
+        <div class="breakdown">
+          <div class="row">
+            <span class="k">SMP 매출 (전력 판매)</span>
+            <span class="v" id="smpRevOut">-</span>
+          </div>
+          <div class="row">
+            <span class="k">REC 매출 (가중치 반영)</span>
+            <span class="v" id="recRevOut">-</span>
+          </div>
+          <div class="row">
+            <span class="k">연간 총 매출</span>
+            <span class="v" id="grossRevOut">-</span>
+          </div>
+          <div class="row">
+            <span class="k">연간 운영비 차감 (안전·보험·통신·수선·세무·유지·임대)</span>
+            <span class="v" id="omOut">-</span>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <div class="chart-title">
+            <span>20년 누적 현금흐름 (2년 간격)</span>
+            <span class="field-hint" style="color:var(--accent);">초록: 투자금 회수 완료</span>
+          </div>
+          <div class="bars" id="bars"></div>
+        </div>
+
+        <div class="diag-box" id="diagBox"></div>
+      </section>
+    </div>
+
+    <div class="cta-box">
+      <p class="cta-text">💡 실제 인허가·지붕 임대 조건이나 공사비 견적 차이가 궁금하다면 블로그 실무 정리 글도 함께 확인해 보세요.</p>
+      <a class="cta-btn" href="https://blog.naver.com/heureumi_lab" target="_blank" rel="noopener">월급 밖 현금흐름 연구소 더 보기 →</a>
+    </div>
+
+    <div class="footer-nav">
+      <a href="../">← 전체 계산기 목록</a>
+      <a href="https://blog.naver.com/heureumi_lab" target="_blank" rel="noopener">월급 밖 현금흐름 연구소 블로그</a>
+    </div>
+
+    <p class="note">
+      ※ SMP·REC 기본값은 2026년 12월 3일 KPX(전력거래소) 육지 SMP·REC 현물시장 평균 기준입니다. 정적 페이지라 자동 갱신되지 않으므로, 최신 시세는 위 <b>KPX 공식 시세 확인</b> 링크에서 확인 후 입력해 주세요.<br />
+      ※ 본 계산기는 세전·자기부담 기준 단순 시뮬레이션입니다. 실제 수익은 지역 일사량, 계통한계가격(SMP)·REC 시장 변동, 부지 임대료, 대출 이자 및 세금에 따라 달라집니다.
+    </p>
+  </div>
+
+  <script>
+    const ids = ['kw', 'hours', 'smp', 'recPrice', 'recWeight', 'degrade', 'investMan', 'omSafety', 'omIns', 'omComm', 'omReserve', 'omTax', 'omMaint', 'omRent'];
+    const defaults = { kw: 100, hours: 3.6, smp: 153.58, recPrice: 70643, recWeight: '1.2', degrade: 0.5, investMan: 12500, omSafety: 120, omIns: 70, omComm: 36, omReserve: 100, omTax: 120, omMaint: 60, omRent: 0 };
+    let latestKpx = (window.initialData && window.initialData.prices) ? window.initialData.prices : {
+      smp: 153.58, smp_date: '12.03(목)', rec: 70643, rec_date: '2026.12.01(화)', source: 'KPX'
+    };
+
+    function renderLiveInfo(p) {
+      const el = document.getElementById('liveInfo');
+      if (!el || !p) return;
+      el.innerHTML = `<strong>📡 KPX 기준 단가</strong><br/>육지 SMP <b>${p.smp}원</b> (${p.smp_date}) · REC 평균 <b>${Number(p.rec).toLocaleString()}원</b> (${p.rec_date})<br/><span style="color:var(--muted);font-size:11px;">버튼을 누르면 위 단가가 입력값에 적용됩니다</span>`;
+    }
+
+    function fmtMan(won) {
+      const man = Math.round(won / 10000);
+      if (Math.abs(man) >= 10000) {
+        const eok = Math.floor(man / 10000);
+        const rem = man % 10000;
+        return rem === 0 ? `${eok}억 원` : `${eok}억 ${rem.toLocaleString()}만 원`;
+      }
+      return `${man.toLocaleString()}만 원`;
+    }
+
+    function loadSaved() {
+      const hasSmp = localStorage.getItem('solar_smp') !== null;
+      const hasRec = localStorage.getItem('solar_recPrice') !== null;
+      ids.forEach(id => {
+        const v = localStorage.getItem('solar_' + id);
+        if (v !== null && v !== '') {
+          document.getElementById(id).value = v;
+        }
+      });
+      if (!hasSmp && latestKpx.smp) {
+        document.getElementById('smp').value = latestKpx.smp;
+      }
+      if (!hasRec && latestKpx.rec) {
+        document.getElementById('recPrice').value = latestKpx.rec;
+      }
+      renderLiveInfo(latestKpx);
+    }
+
+    function saveField(id) {
+      localStorage.setItem('solar_' + id, document.getElementById(id).value);
+    }
+
+    function calc() {
+      const kw = Math.max(0, parseFloat(document.getElementById('kw').value) || 0);
+      const hours = Math.max(0, parseFloat(document.getElementById('hours').value) || 0);
+      const smp = Math.max(0, parseFloat(document.getElementById('smp').value) || 0);
+      const recPrice = Math.max(0, parseFloat(document.getElementById('recPrice').value) || 0);
+      const recWeight = Math.max(0, parseFloat(document.getElementById('recWeight').value) || 0);
+      const degrade = Math.max(0, parseFloat(document.getElementById('degrade').value) || 0) / 100;
+      const investWon = Math.max(0, parseFloat(document.getElementById('investMan').value) || 0) * 10000;
+      const omSafety = Math.max(0, parseFloat(document.getElementById('omSafety').value) || 0);
+      const omIns = Math.max(0, parseFloat(document.getElementById('omIns').value) || 0);
+      const omComm = Math.max(0, parseFloat(document.getElementById('omComm').value) || 0);
+      const omReserve = Math.max(0, parseFloat(document.getElementById('omReserve').value) || 0);
+      const omTax = Math.max(0, parseFloat(document.getElementById('omTax').value) || 0);
+      const omMaint = Math.max(0, parseFloat(document.getElementById('omMaint').value) || 0);
+      const omRent = Math.max(0, parseFloat(document.getElementById('omRent').value) || 0);
+      const omTotalMan = omSafety + omIns + omComm + omReserve + omTax + omMaint + omRent;
+      const omWon = omTotalMan * 10000;
+      document.getElementById('omTotalBadge').textContent = `연 ${omTotalMan.toLocaleString()}만 원`;
+
+      // 1년차
+      const genKwh = kw * hours * 365;
+      const smpRev = genKwh * smp;
+      const recRev = (genKwh / 1000) * recWeight * recPrice;
+      const grossRev = smpRev + recRev;
+      const netYear = grossRev - omWon;
+      const netMonth = netYear / 12;
+
+      const roiPct = investWon > 0 ? (netYear / investWon) * 100 : 0;
+
+      // 20년 시뮬레이션으로 정확한 회수 시점 계산
+      let cum = 0;
+      let paybackYear = null;
+      const snapshots = [];
+      for (let y = 1; y <= 20; y++) {
+        const factor = Math.pow(1 - degrade, y - 1);
+        const yNet = (grossRev * factor) - omWon;
+        const prevCum = cum;
+        cum += yNet;
+        if (paybackYear === null && cum >= investWon && yNet > 0) {
+          const frac = (investWon - prevCum) / yNet;
+          paybackYear = (y - 1) + frac;
+        }
+        if (y % 2 === 0) {
+          snapshots.push({ year: y, cum });
+        }
+      }
+
+      document.getElementById('paybackOut').textContent = paybackYear ? `약 ${paybackYear.toFixed(1)}년` : '20년 이상';
+      document.getElementById('netYearOut').textContent = fmtMan(netYear);
+      document.getElementById('netMonthOut').textContent = fmtMan(netMonth);
+      document.getElementById('genYearOut').textContent = `${Math.round(genKwh).toLocaleString()} kWh`;
+      document.getElementById('smpRevOut').textContent = fmtMan(smpRev);
+      document.getElementById('recRevOut').textContent = fmtMan(recRev);
+      document.getElementById('grossRevOut').textContent = fmtMan(grossRev);
+      document.getElementById('omOut').textContent = `-${fmtMan(omWon)}`;
+      document.getElementById('roiBadge').textContent = `연 수익률 ${roiPct.toFixed(1)}%`;
+
+      // 차트 그리기
+      const barsEl = document.getElementById('bars');
+      const maxVal = Math.max(investWon, ...snapshots.map(s => Math.max(0, s.cum)), 1);
+      barsEl.innerHTML = snapshots.map(s => {
+        const h = Math.max(4, Math.round((Math.max(0, s.cum) / maxVal) * 86));
+        const paid = s.cum >= investWon;
+        return `<div class="bar-col" title="${s.year}년차 누적 ${fmtMan(s.cum)}">
+          <div class="bar ${paid ? 'paid' : 'paying'}" style="height:${h}px"></div>
+          <span class="bar-lbl">${s.year}년</span>
+        </div>`;
+      }).join('');
+
+      // 종합 진단
+      const omRatio = grossRev > 0 ? (omWon / grossRev) * 100 : 0;
+      const net20y = snapshots.length ? snapshots[snapshots.length - 1].cum - investWon : 0;
+      let grade = '보수적 검토';
+      let gCls = 'low';
+      let summary = '단가나 운영비 조건상 투자 회수에 시간이 걸리는 편입니다.';
+      if (roiPct >= 14 && paybackYear && paybackYear <= 7.5) {
+        grade = '사업성 우수 (A등급)';
+        gCls = 'good';
+        summary = `연 수익률 <b>${roiPct.toFixed(1)}%</b>, 회수기간 <b>약 ${paybackYear.toFixed(1)}년</b>으로 현금흐름이 탄탄한 편입니다.`;
+      } else if (roiPct >= 9 && paybackYear && paybackYear <= 11) {
+        grade = '적정 수준 (B등급)';
+        gCls = 'mid';
+        summary = `연 수익률 <b>${roiPct.toFixed(1)}%</b> 수준으로 안정적인 장기 운영이 가능합니다.`;
+      }
+      document.getElementById('diagBox').innerHTML = `
+        <div class="diag-head">
+          <span>📋 발전소 사업성 종합 진단</span>
+          <span class="diag-grade ${gCls}">${grade}</span>
+        </div>
+        <div>${summary}</div>
+        <ul class="diag-list">
+          <li><b>운영비 비중:</b> 총 매출 대비 운영비가 <b>${omRatio.toFixed(1)}%</b>를 차지합니다.</li>
+          <li><b>20년 누적 순수익:</b> 초기 투자금 제외 <b>${fmtMan(net20y)}</b> 예상 (출력저하 반영)</li>
+          <li><b>리스크 체크:</b> 한전 계통연계 용량, 인허가(개발행위), 대출 이자 및 세금 별도 반영 필요</li>
+        </ul>
+      `;
+    }
+
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', () => { saveField(id); calc(); });
+      el.addEventListener('change', () => { saveField(id); calc(); });
+    });
+
+    document.querySelectorAll('.preset-btn[data-kw]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preset-btn[data-kw]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const kwVal = Number(btn.dataset.kw);
+        document.getElementById('kw').value = kwVal;
+        document.getElementById('investMan').value = btn.dataset.cost;
+        document.getElementById('recWeight').value = btn.dataset.rec;
+        // 용량별 현실적인 기본 운영비 연동
+        document.getElementById('omSafety').value = kwVal <= 100 ? 120 : (kwVal <= 300 ? 180 : (kwVal <= 500 ? 240 : 360));
+        document.getElementById('omIns').value = Math.round(kwVal * 0.7);
+        document.getElementById('omComm').value = 36;
+        document.getElementById('omReserve').value = kwVal;
+        document.getElementById('omTax').value = kwVal <= 100 ? 120 : 180;
+        document.getElementById('omMaint').value = btn.dataset.rec === '1.5' ? Math.round(kwVal * 0.3) : Math.round(kwVal * 0.6);
+        document.getElementById('omRent').value = btn.dataset.rec === '1.5' ? Math.round(kwVal * 3) : 0;
+        ['kw', 'investMan', 'recWeight', 'omSafety', 'omIns', 'omComm', 'omReserve', 'omTax', 'omMaint', 'omRent'].forEach(saveField);
+        calc();
+      });
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      Object.entries(defaults).forEach(([k, v]) => {
+        document.getElementById(k).value = v;
+        localStorage.removeItem('solar_' + k);
+      });
+      if (latestKpx.smp) document.getElementById('smp').value = latestKpx.smp;
+      if (latestKpx.rec) document.getElementById('recPrice').value = latestKpx.rec;
+      document.querySelectorAll('.preset-btn[data-kw]').forEach(b => b.classList.remove('active'));
+      calc();
+    });
+
+    document.getElementById('syncKpxBtn').addEventListener('click', () => {
+      const btn = document.getElementById('syncKpxBtn');
+      document.getElementById('smp').value = latestKpx.smp;
+      document.getElementById('recPrice').value = latestKpx.rec;
+      saveField('smp');
+      saveField('recPrice');
+      renderLiveInfo(latestKpx);
+      calc();
+      btn.textContent = '적용 완료';
+      setTimeout(() => { btn.textContent = '입력값에 적용'; }, 1200);
+    });
+
+    loadSaved();
+    calc();
+  </script>
+</body>
+</html>

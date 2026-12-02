@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>월급 밖 현금흐름 연구소 · 무료 태양광 계산기 모음</title>
+  <meta name="description" content="태양광 발전소 수익성·회수기간 계산기와 3kW 주택 태양광 전기세 절감 계산기를 무료로 제공합니다. SMP·REC 단가와 한전 누진제를 반영해 바로 계산해 보세요." />
+  <meta name="theme-color" content="#1E6BFF" />
+  <link rel="icon" href="heoreumi.jpg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="월급 밖 현금흐름 연구소 · 무료 태양광 계산기 모음" />
+  <meta property="og:description" content="태양광 발전소 수익성·회수기간 계산기, 3kW 주택 태양광 전기세 절감 계산기 무료 제공" />
+  <meta property="og:url" content="https://snimjk-hash.github.io/" />
+  <meta property="og:image" content="https://snimjk-hash.github.io/heoreumi.jpg" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #1e6bff;
+      --primary-soft: #eaf1ff;
+      --accent: #059669;
+      --accent-soft: #ecfdf5;
+      --yellow: #ffd54f;
+      --shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
+      --radius: 16px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #334155;
+        --primary: #3b82f6;
+        --primary-soft: rgba(59, 130, 246, 0.16);
+        --accent: #10b981;
+        --accent-soft: rgba(16, 185, 129, 0.14);
+        --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+    }
+
+    .container { max-width: 860px; margin: 0 auto; }
+
+    header.brand-hero {
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, #1E6BFF 0%, #3B82F6 65%, #60A5FA 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 22px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 10px 26px rgba(30, 107, 255, 0.24);
+    }
+
+    .brand-avatar {
+      width: 84px; height: 84px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      flex-shrink: 0;
+      background: #EAF4FF;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #111827;
+      background: var(--yellow);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.5;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 26px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title span.count {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-radius: 999px;
+      padding: 2px 9px;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .calc-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    a.calc-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    a.calc-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(30, 107, 255, 0.45);
+      box-shadow: 0 12px 26px rgba(30, 107, 255, 0.16);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .card-tag.green { background: var(--accent-soft); color: var(--accent); }
+
+    .calc-card h2 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .calc-card p {
+      margin: 0 0 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .card-points {
+      margin: 0 0 14px;
+      padding: 0;
+      list-style: none;
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .card-points li {
+      position: relative;
+      padding-left: 14px;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+
+    .card-points li::before {
+      content: "•";
+      position: absolute;
+      left: 2px;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .card-go {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .blog-box {
+      margin-top: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .blog-box p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    .btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+    }
+
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid rgba(30, 107, 255, 0.35);
+    }
+
+    .info-card {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-card h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .info-card p, .info-card li {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin: 0 0 6px;
+    }
+
+    .info-card ul { margin: 0 0 6px; padding-left: 18px; }
+    .info-card ul:last-child { margin-bottom: 0; }
+    .info-card p:last-child { margin-bottom: 0; }
+
+    footer {
+      margin-top: 26px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="brand-hero">
+      <img src="heoreumi.jpg" alt="연구소장 흐름이" class="brand-avatar" />
+      <div>
+        <span class="badge">월급 밖 현금흐름 연구소</span>
+        <h1>무료 태양광 계산기 모음</h1>
+        <p class="subtitle">발전소 사업성부터 우리 집 전기세 절감까지, 숫자로 먼저 확인해 보세요.</p>
+      </div>
+    </header>
+
+    <div class="section-title">
+      <span>바로 써보는 계산기</span>
+      <span class="count">2종 무료</span>
+    </div>
+
+    <div class="calc-grid">
+      <a class="calc-card" href="solar-roi/">
+        <span class="card-tag">발전소 사업성</span>
+        <h2>태양광 수익성·회수기간 계산기</h2>
+        <p>설비 용량과 SMP·REC 단가, 운영비를 넣으면 예상 연 수익과 투자금 회수 시점을 계산합니다.</p>
+        <ul class="card-points">
+          <li>100kW ~ 1MW 용량별 조건 프리셋</li>
+          <li>안전관리비·보험·수선충당금 등 운영비 세부 반영</li>
+          <li>20년 누적 현금흐름과 사업성 등급 진단</li>
+        </ul>
+        <span class="card-go">계산기 열기 →</span>
+      </a>
+
+      <a class="calc-card" href="home-solar/">
+        <span class="card-tag green">우리 집 전기세</span>
+        <h2>3kW 주택 태양광 전기세 절감 계산기</h2>
+        <p>현재 전기 사용량을 넣으면 설치 전·후 한전 요금을 비교하고 절감액과 회수기간을 보여줍니다.</p>
+        <ul class="card-points">
+          <li>주택용 누진제·계절 구간·상계거래 반영</li>
+          <li>기본요금·전력량요금 변화까지 표로 비교</li>
+          <li>월 절감액과 투자 회수기간 한눈에 확인</li>
+        </ul>
+        <span class="card-go">계산기 열기 →</span>
+      </a>
+    </div>
+
+    <div class="blog-box">
+      <p>💡 계산기 뒤에 쓰인 인허가·계약·운영 실무는 네이버 블로그에 정리해 두었습니다.</p>
+      <a class="btn btn-primary" href="https://blog.naver.com/heureumi_lab" target="_blank" rel="noopener">월급 밖 현금흐름 연구소 블로그 →</a>
+    </div>
+
+    <div class="info-card">
+      <h3>이 사이트에 대하여</h3>
+      <p>
+        월급 밖 현금흐름 연구소는 태양광 발전(EPC)·계약·인허가 업무를 하면서 쌓은 실무 기준을
+        숫자로 확인할 수 있게 정리한 개인 사이트입니다. 태양광 사업을 검토하는 분들이
+        감으로 판단하지 않고, 조건을 직접 넣어 수익성과 회수기간을 확인해 볼 수 있도록
+        계산기를 무료로 제공합니다.
+      </p>
+      <p>별도 회원가입이나 결제 없이 모든 계산기를 사용할 수 있습니다.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>이용 시 유의사항</h3>
+      <ul>
+        <li>모든 계산 결과는 입력한 조건에 따른 <b>단순 시뮬레이션</b>이며, 실제 계약·수익을 보장하지 않습니다.</li>
+        <li>태양광 발전 수익은 지역 일사량, 계통한계가격(SMP)·REC 시장 변동, 계통연계 여건, 대출 이자와 세금에 따라 달라집니다.</li>
+        <li>전기요금 계산은 한전 주택용 요금표 기준이며, TV수신료·복지할인·자동이체 할인 등은 제외되어 있습니다.</li>
+        <li>SMP·REC 기준 단가는 페이지 제작 시점의 공개 자료를 반영한 값으로, 자동 갱신되지 않습니다. 최신 시세는 한국전력거래소(KPX) 공식 자료를 확인해 주세요.</li>
+        <li>본 사이트의 내용은 투자 권유나 법률·세무 자문이 아니며, 실제 사업 진행 시에는 해당 기관·전문가의 확인을 받으시기 바랍니다.</li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <h3>개인정보처리방침</h3>
+      <p>
+        본 사이트는 회원가입·로그인 기능이 없으며, 방문자의 이름·연락처 등 개인정보를 직접 수집하지 않습니다.
+        계산기에 입력한 값은 서버로 전송되지 않고 방문자의 브라우저(로컬 저장소)에만 저장됩니다.
+      </p>
+      <p>
+        본 사이트에 구글 애드센스 등 제3자 광고가 게재되는 경우, 광고 사업자는 광고 게재를 위해 쿠키를 사용할 수 있습니다.
+        이 경우 방문자는 브라우저 설정 또는 구글 광고 설정(https://adssettings.google.com)에서 맞춤 광고를 해제할 수 있습니다.
+      </p>
+    </div>
+
+    <footer>
+      <span>© 2026 월급 밖 현금흐름 연구소</span>
+      <span>
+        <a href="https://blog.naver.com/heureumi_lab" target="_blank" rel="noopener">블로그</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>
