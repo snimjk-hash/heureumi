@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>태양광 대출 비율·금리에 따른 자기자본 수익률(ROE) 계산법 | 월급 밖 현금흐름 연구소</title>
+  <meta name="description" content="태양광 발전소의 자기자본 수익률(ROE)을 대출 비율·금리·상환기간별로 계산하는 방법과, 자기자본 100%와 대출 70%를 비교할 때 반드시 확인해야 할 현금흐름 주의점을 정리했습니다." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="태양광 대출 비율·금리에 따른 자기자본 수익률(ROE) 계산법" />
+  <meta property="og:description" content="원리금 균등상환 기준 ROE 계산식과 3억 원 예시, 자기자본 100% vs 대출 70% 비교 시 주의점." />
+  <meta property="og:url" content="https://snimjk-hash.github.io/heureumi/guides/solar-loan-roe.html" />
+  <meta property="og:image" content="https://snimjk-hash.github.io/heureumi/heoreumi.jpg" />
+  <meta property="og:site_name" content="월급 밖 현금흐름 연구소" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://snimjk-hash.github.io/heureumi/guides/solar-loan-roe.html" />
+  <link rel="icon" href="../heoreumi.jpg" />
+  <link rel="stylesheet" href="guide.css" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"태양광 대출 비율·금리에 따른 자기자본 수익률(ROE) 계산법","datePublished":"2026-12-03","dateModified":"2026-12-03","author":{"@type":"Organization","name":"월급 밖 현금흐름 연구소"},"publisher":{"@type":"Organization","name":"월급 밖 현금흐름 연구소"},"mainEntityOfPage":"https://snimjk-hash.github.io/heureumi/guides/solar-loan-roe.html"}
+  </script>
+</head>
+<body>
+  <div class="container">
+    <nav class="site-nav">
+      <a href="../">← 전체 목록으로</a>
+      <a href="https://blog.naver.com/heureumi_lab" target="_blank" rel="noopener">블로그</a>
+    </nav>
+
+    <article class="page">
+      <header class="article-head">
+        <span class="cat">태양광 실무 가이드 02</span>
+        <h1>태양광 대출 비율·금리에 따른 자기자본 수익률(ROE) 계산법</h1>
+        <p class="meta">2026년 12월 3일 기준 · 읽는 시간 약 8분</p>
+      </header>
+
+      <p class="lead">
+        같은 발전소라도 내 돈을 100% 넣고 하는 것과 30%만 넣고 나머지를 빌리는 것은 수익률이 다릅니다.
+        그런데 대출을 끼면 "수익률"이라는 말이 두 가지로 갈라집니다. 총투자금 대비 수익률과,
+        내가 실제로 넣은 돈 대비 수익률입니다. 이 글은 두 번째, 자기자본 수익률(ROE)을 계산하는 방법과
+        비교할 때 놓치기 쉬운 함정을 정리합니다.
+      </p>
+
+      <div class="toc">
+        <div class="toc-title">이 글의 순서</div>
+        <ol>
+          <li><a href="#why">왜 ROE를 따로 계산하나</a></li>
+          <li><a href="#formula">계산 구조 세 단계</a></li>
+          <li><a href="#example">3억 원 예시로 계산해 보기</a></li>
+          <li><a href="#cash">원리금 상환 중 현금흐름은 따로 봅니다</a></li>
+          <li><a href="#caution">자기자본 100% vs 대출 70%, 비교 시 주의점</a></li>
+          <li><a href="#check">대출 조건 점검 체크리스트</a></li>
+        </ol>
+      </div>
+
+      <h2 id="why">1. 왜 ROE를 따로 계산하나</h2>
+      <p>
+        태양광 사업성 검토에서 흔히 쓰는 숫자는 "총투자금 ÷ 연 순수익 = 회수기간"입니다. 대출이 없을 때는
+        이 계산이면 충분합니다. 문제는 대출을 끼는 순간, 총투자금 3억 원 중 내가 실제로 넣은 돈은
+        9,000만 원인데 남는 수익은 3억 원짜리 설비가 벌어 오는 금액이라는 점입니다.
+      </p>
+      <p>
+        이때 총투자금으로 나눈 수익률은 9%인데, 내 돈으로 나눈 수익률은 10%가 될 수도, 6%가 될 수도 있습니다.
+        대출 금리가 설비가 벌어들이는 수익률보다 낮으면 레버리지가 나를 돕고, 높으면 나를 갉아먹습니다.
+        ROE는 그 차이를 숫자로 보여 주는 지표입니다.
+      </p>
+
+      <h2 id="formula">2. 계산 구조 세 단계</h2>
+      <p>계산은 세 단계면 끝납니다. 순서를 지키는 것이 중요합니다.</p>
+      <ol>
+        <li><strong>대출금과 자기자본을 나눕니다.</strong> 총투자금 × 대출 비율 = 대출금, 나머지가 자기자본입니다.</li>
+        <li><strong>연 원리금 상환액을 구합니다.</strong> 원리금 균등상환 기준으로, 월 이율 r과 총 개월 수 n을 넣어 계산합니다.</li>
+        <li><strong>상환 중 연 순현금흐름을 구해 자기자본으로 나눕니다.</strong> ROE = (연 영업현금흐름 − 연 원리금 상환액) ÷ 자기자본.</li>
+      </ol>
+
+      <div class="callout">
+        <p><strong>원리금 균등상환 공식</strong></p>
+        <p>월 상환액 = 대출금 × r × (1+r)<sup>n</sup> ÷ ((1+r)<sup>n</sup> − 1)</p>
+        <p>r = 연 금리 ÷ 12, n = 상환기간 × 12. 금리가 0%라면 대출금 ÷ n으로 단순하게 나눕니다.</p>
+        <p>연 원리금 상환액 = 월 상환액 × 12</p>
+      </div>
+
+      <p>
+        여기서 한 가지를 분명히 해 두어야 합니다. 원금 상환은 "비용"이 아니라 빚을 갚는 것입니다.
+        회계상 손익은 줄지 않지만 통장에서 돈은 나갑니다. 사업성을 볼 때는 회계 손익보다 통장에 남는 돈,
+        즉 현금흐름이 우선입니다. 그래서 ROE도 원리금을 차감한 뒤의 현금으로 계산합니다.
+      </p>
+
+      <h2 id="example">3. 3억 원 예시로 계산해 보기</h2>
+      <p>
+        조건을 하나로 고정하고 대출 조건만 바꿔 보겠습니다. 아래 숫자는 계산 방법을 보여 주기 위한
+        가정이며, 실제 사업의 예상치가 아닙니다.
+      </p>
+      <ul>
+        <li>총투자금 3억 원, 연 매출 3,000만 원, 연 운영비 300만 원 → <strong>연 영업현금흐름 2,700만 원</strong></li>
+        <li>대출은 원리금 균등상환, 거치기간 없음, 세전 기준</li>
+      </ul>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>조건</th>
+              <th class="num">자기자본</th>
+              <th class="num">연 원리금</th>
+              <th class="num">상환 중<br />연 순현금</th>
+              <th class="num">상환 중<br />ROE</th>
+              <th class="num">자기자본<br />회수</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>전액 자기자본</td>
+              <td class="num">3억 원</td>
+              <td class="num">—</td>
+              <td class="num">2,700만</td>
+              <td class="num">9.0%</td>
+              <td class="num">12년</td>
+            </tr>
+            <tr>
+              <td>대출 70% · 3.5% · 15년</td>
+              <td class="num">9,000만</td>
+              <td class="num">1,802만</td>
+              <td class="num">899만</td>
+              <td class="num">10.0%</td>
+              <td class="num">11년</td>
+            </tr>
+            <tr>
+              <td>대출 70% · 4.5% · 15년</td>
+              <td class="num">9,000만</td>
+              <td class="num">1,928만</td>
+              <td class="num">772만</td>
+              <td class="num">8.6%</td>
+              <td class="num">12년</td>
+            </tr>
+            <tr>
+              <td>대출 70% · 6.0% · 15년</td>
+              <td class="num">9,000만</td>
+              <td class="num">2,127만</td>
+              <td class="num">574만</td>
+              <td class="num">6.4%</td>
+              <td class="num">16년</td>
+            </tr>
+            <tr>
+              <td>대출 80% · 4.5% · 15년</td>
+              <td class="num">6,000만</td>
+              <td class="num">2,203만</td>
+              <td class="num">497만</td>
+              <td class="num">8.3%</td>
+              <td class="num">13년</td>
+            </tr>
+            <tr>
+              <td>대출 70% · 4.5% · 10년</td>
+              <td class="num">9,000만</td>
+              <td class="num">2,612만</td>
+              <td class="num">88만</td>
+              <td class="num">1.0%</td>
+              <td class="num">20년 내 미회수</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">
+        모두 같은 발전소입니다. 달라진 것은 대출 비율·금리·상환기간뿐인데 상환 중 ROE가 1.0%에서 10.0%까지 벌어집니다.
+      </p>
+
+      <p>
+        표에서 읽어야 할 것은 세 가지입니다. 첫째, 금리 3.5%와 6.0%의 차이가 ROE를 3.6%포인트나 갈라놓습니다.
+        둘째, 대출 비율을 80%로 올리면 자기자본은 줄지만 원리금 부담이 커져 상환 중 ROE가 오히려 낮아질 수 있습니다.
+        셋째, 상환기간을 15년에서 10년으로 줄이면 빚은 빨리 줄지만 20년 안에 자기자본을 회수하지 못합니다.
+      </p>
+
+      <h2 id="cash">4. 원리금 상환 중 현금흐름은 따로 봅니다</h2>
+      <p>
+        위 표의 4.5% · 15년 조건에서 연차별 누적 현금흐름을 따라가 보면, 대출의 성격이 더 분명해집니다.
+        누적액은 자기자본을 -9,000만 원에서 시작합니다.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>연차</th><th class="num">그해 순현금</th><th class="num">누적</th><th>상태</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1년</td><td class="num">772만</td><td class="num">-8,228만</td><td>상환 중</td></tr>
+            <tr><td>5년</td><td class="num">772만</td><td class="num">-5,139만</td><td>상환 중</td></tr>
+            <tr><td>10년</td><td class="num">772만</td><td class="num">-1,278만</td><td>상환 중</td></tr>
+            <tr><td>12년</td><td class="num">772만</td><td class="num">+267만</td><td><strong>자기자본 회수</strong></td></tr>
+            <tr><td>15년</td><td class="num">772만</td><td class="num">+2,583만</td><td>상환 완료 직전</td></tr>
+            <tr><td>16년</td><td class="num">2,700만</td><td class="num">+5,283만</td><td>상환 완료</td></tr>
+            <tr><td>20년</td><td class="num">2,700만</td><td class="num">+1억 6,083만</td><td>무부채 구간</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">대출 70% · 금리 4.5% · 15년 원리금 균등상환, 연 매출 3,000만 원·운영비 300만 원 가정.</p>
+
+      <p>
+        상환 기간 15년 내내 매년 772만 원이 남고, 16년차부터는 원리금이 사라지면서 2,700만 원이 남습니다.
+        이 구조를 한 줄로 요약하면 "15년은 빚 갚으며 버티고, 그 뒤 5년에 몰아서 벌어진다"입니다.
+        실제 발전소는 20년을 넘겨 운영하는 경우도 많으므로, 21년차 이후를 포함해 보면 대출의 효과는 더 커집니다.
+      </p>
+      <p>
+        반대로 상환 초기에 현금이 부족해지는 해가 생길 수 있습니다. 매출이 예상보다 10% 줄면
+        이 예시에서는 연 순현금이 500만 원대로 떨어지고, 20% 줄면 200만 원대까지 내려갑니다.
+        상환 중에는 매출이 조금만 흔들려도 여유가 빠르게 사라진다는 점을 감안해야 합니다.
+      </p>
+
+      <h2 id="caution">5. 자기자본 100% vs 대출 70%, 비교 시 주의점</h2>
+
+      <h3>① "평균 ROE"라는 말은 쓰지 않습니다</h3>
+      <p>
+        대출을 끼면 상환 중 ROE와 상환 후 ROE가 완전히 다릅니다. 위 예시에서 상환 중은 8.6%,
+        상환 후는 30.0%입니다. 이 둘을 평균 내서 "20년 평균 ROE 15%"라고 말하면 어느 쪽도 아닌 숫자가 됩니다.
+        20년 전체를 보려면 연차별 현금흐름을 합산해 누적 기준으로 보거나, 내부수익률(IRR)을 쓰는 편이 맞습니다.
+      </p>
+
+      <h3>② 회수기간은 자기자본 기준으로 다시 계산합니다</h3>
+      <p>
+        대출이 있으면 "투자금 회수기간"의 투자금은 총투자금이 아니라 자기자본입니다.
+        총투자금으로 계산하면 실제보다 회수 시점이 늦게 나와 판단을 흐립니다.
+        계산기에서 대출 비율을 0%에서 올리면 라벨이 "자기자본 기준"으로 바뀌는 이유입니다.
+      </p>
+
+      <h3>③ DSCR을 함께 봅니다</h3>
+      <p>
+        DSCR(원리금 상환 능력) = 연 영업현금흐름 ÷ 연 원리금 상환액입니다. 이 값이 1.0이면
+        남는 돈이 한 푼도 없다는 뜻이고, 금융기관은 보통 1.2~1.3 이상을 요구합니다.
+        위 표에서 4.5% · 15년은 1.40, 6.0% · 15년은 1.27, 80% · 15년은 1.23, 10년 상환은 1.03입니다.
+        DSCR이 1.1 아래로 내려가는 조건은 금리 인상이나 발전량 감소에 대응할 여력이 거의 없다는 신호로 봐야 합니다.
+      </p>
+
+      <h3>④ 세금과 감가상각은 이 계산 밖에 있습니다</h3>
+      <p>
+        위 계산은 모두 세전입니다. 실제로는 이자비용이 비용으로 인정되어 세금이 줄어드는 효과가 있고,
+        반대로 사업소득이 다른 소득과 합산되면 세율이 올라갈 수 있습니다. 세후 기준으로 보면
+        대출의 이점이 조금 더 커지는 경우가 많지만, 이 부분은 세무 전문가 확인이 필요한 영역입니다.
+      </p>
+
+      <h3>⑤ 20년 안에 큰 지출이 한 번은 옵니다</h3>
+      <p>
+        인버터는 10년 전후에 교체를 검토하게 됩니다. 교체비를 매년 조금씩 적립해 두지 않으면
+        상환 중인 해에 목돈이 나가면서 현금흐름이 끊길 수 있습니다. 장기수선충당금을 운영비에
+        미리 넣어 두는 이유입니다(<a href="solar-om-cost.html">운영비 체크리스트</a> 참고).
+      </p>
+
+      <div class="warn">
+        <span class="title">거치기간이 있으면 숫자가 좋아 보입니다</span>
+        <p>
+          처음 몇 년 원금 상환을 미루는 거치기간을 두면 초기 현금흐름은 편해집니다.
+          다만 그 기간에도 이자는 쌓이고, 상환 개월 수가 줄어 뒤쪽 원리금이 커집니다.
+          조건을 비교할 때는 거치기간 유무와 총 이자액을 함께 확인해야 합니다.
+        </p>
+      </div>
+
+      <h2 id="check">6. 대출 조건 점검 체크리스트</h2>
+      <ul class="checklist">
+        <li>총투자금에 토지 매입비·계통연계 공사비·부대비용이 모두 들어갔는지 확인했다</li>
+        <li>대출금리가 고정인지 변동인지, 변동이면 상한이 있는지 확인했다</li>
+        <li>거치기간과 총 상환기간, 중도상환수수료를 확인했다</li>
+        <li>상환 중 연 순현금흐름이 플러스인지, 마이너스인 해는 없는지 확인했다</li>
+        <li>DSCR이 1.2 이상인지, 매출 20% 감소 시나리오에서도 1.0을 넘는지 확인했다</li>
+        <li>인버터 교체비를 연간 적립금으로 반영했다</li>
+        <li>세후 기준과 세전 기준을 구분해 표기했다</li>
+        <li>자기자본 회수 시점을 총투자금이 아닌 자기자본 기준으로 계산했다</li>
+      </ul>
+
+      <div class="cta">
+        <p class="cta-title">대출 조건을 넣어 바로 계산해 보기</p>
+        <p>대출 비율·금리·상환기간을 바꾸면 자기자본 기준 회수기간과 연차별 현금흐름이 함께 바뀝니다.</p>
+        <div class="btns">
+          <a href="../solar-roi/">태양광 수익성 계산기 →</a>
+          <a class="ghost" href="smp-rec-guide.html">SMP·REC 구조 읽기</a>
+        </div>
+      </div>
+
+      <div class="sources">
+        <span class="title">출처 및 기준</span>
+        <ul>
+          <li>본문 예시는 계산 방법 설명을 위한 가정치이며, 특정 사업의 수익을 보장하지 않습니다.</li>
+          <li>SMP·REC 단가는 전력거래소(KPX) 공시(2026.12.03 육지 SMP, 2026.12.01 REC)를 참고해 별도 글에서 다룹니다 — <a href="https://www.kpx.or.kr" target="_blank" rel="noopener">kpx.or.kr</a></li>
+          <li>원리금 균등상환 계산식은 금융기관 대출 상환 방식의 일반식입니다. 실제 조건은 금융기관 약정에 따릅니다.</li>
+        </ul>
+        <p>
+          세금·감가상각·보험·수수료는 반영하지 않은 세전 단순 계산입니다. 실제 사업 진행 시에는
+          금융기관과 세무 전문가의 확인을 받으시기 바랍니다.
+        </p>
+      </div>
+    </article>
+
+    <div class="related">
+      <div class="title">함께 읽으면 좋은 가이드</div>
+      <ul>
+        <li><a href="smp-rec-guide.html">SMP와 REC 쉽게 이해하기 — 매출이 결정되는 구조</a></li>
+        <li><a href="solar-om-cost.html">태양광 발전소 운영비(O&amp;M) 7가지 체크리스트</a></li>
+        <li><a href="solar-permit-flow.html">태양광 발전사업 인허가 절차 한눈에 보기</a></li>
+      </ul>
+    </div>
+
+    <footer class="site-foot">
+      <span>© 2026 월급 밖 현금흐름 연구소</span>
+      <span><a href="../">계산기 목록</a></span>
+    </footer>
+  </div>
+</body>
+</html>

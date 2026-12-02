@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SMP와 REC 쉽게 이해하기 — 태양광 발전소 매출이 결정되는 구조 | 월급 밖 현금흐름 연구소</title>
+  <meta name="description" content="태양광 발전소 매출이 SMP(계통한계가격)와 REC(공급인증서)로 어떻게 결정되는지, 현물시장과 고정가격계약의 장단점을 2026년 12월 시세와 공식 제도 기준으로 정리했습니다." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="SMP와 REC 쉽게 이해하기 — 태양광 발전소 매출이 결정되는 구조" />
+  <meta property="og:description" content="SMP·REC 정의와 계산식, 현물시장과 고정가격계약의 차이, 2027년 제도 전환까지 실무 기준으로 정리." />
+  <meta property="og:url" content="https://snimjk-hash.github.io/heureumi/guides/smp-rec-guide.html" />
+  <meta property="og:image" content="https://snimjk-hash.github.io/heureumi/heoreumi.jpg" />
+  <meta property="og:site_name" content="월급 밖 현금흐름 연구소" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://snimjk-hash.github.io/heureumi/guides/smp-rec-guide.html" />
+  <link rel="icon" href="../heoreumi.jpg" />
+  <link rel="stylesheet" href="guide.css" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"SMP와 REC 쉽게 이해하기 — 태양광 발전소 매출이 결정되는 구조","datePublished":"2026-12-03","dateModified":"2026-12-03","author":{"@type":"Organization","name":"월급 밖 현금흐름 연구소"},"publisher":{"@type":"Organization","name":"월급 밖 현금흐름 연구소"},"mainEntityOfPage":"https://snimjk-hash.github.io/heureumi/guides/smp-rec-guide.html"}
+  </script>
+</head>
+<body>
+  <div class="container">
+    <nav class="site-nav">
+      <a href="../">← 전체 목록으로</a>
+      <a href="https://blog.naver.com/heureumi_lab" target="_blank" rel="noopener">블로그</a>
+    </nav>
+
+    <article class="page">
+      <header class="article-head">
+        <span class="cat">태양광 실무 가이드 01</span>
+        <h1>SMP와 REC 쉽게 이해하기 — 태양광 발전소 매출이 결정되는 구조</h1>
+        <p class="meta">2026년 12월 3일 기준 · 읽는 시간 약 7분</p>
+      </header>
+
+      <p class="lead">
+        태양광 발전소를 검토하면서 가장 먼저 부딪히는 질문은 "그래서 한 달에 얼마 들어오나"입니다.
+        그 답은 두 개의 가격에서 나옵니다. 전기를 판 값(SMP)과, 재생에너지로 만들었다는 증서(REC)를 판 값입니다.
+        이 글은 두 가격이 각각 어떻게 정해지고, 현물시장과 고정가격계약이 무엇을 바꾸는지 정리합니다.
+      </p>
+
+      <div class="toc">
+        <div class="toc-title">이 글의 순서</div>
+        <ol>
+          <li><a href="#two">매출은 두 갈래로 들어옵니다</a></li>
+          <li><a href="#smp">SMP — 전기를 판 값</a></li>
+          <li><a href="#rec">REC — 재생에너지로 만들었다는 증서</a></li>
+          <li><a href="#calc">1kWh당 얼마인가, 직접 계산해 보기</a></li>
+          <li><a href="#compare">현물시장과 고정가격계약, 무엇이 다른가</a></li>
+          <li><a href="#2027">2027년 제도 전환 — 준공 시점이 구조를 가릅니다</a></li>
+          <li><a href="#check">내 발전소 점검 체크리스트</a></li>
+        </ol>
+      </div>
+
+      <h2 id="two">1. 매출은 두 갈래로 들어옵니다</h2>
+      <p>
+        태양광 발전사업자는 전기를 두 번 파는 셈입니다. 한 번은 전력시장에 전기를 팔고(SMP),
+        한 번은 그 전기가 재생에너지로 만들어졌다는 증서를 팝니다(REC). 두 매출은 정산 주체도,
+        가격이 움직이는 방식도 다릅니다. 그래서 발전소 수익을 이야기할 때 "SMP는 얼마, REC는 얼마"를
+        따로 물어야 정확한 답이 나옵니다.
+      </p>
+      <p>
+        두 가격을 합쳐서 1kWh당 단가로 환산하면, 다른 사업이나 다른 발전소와 비교하기가 쉬워집니다.
+        아래 계산기는 이 환산을 자동으로 해 주는 도구입니다. 다만 두 가격 모두 매일, 매달 움직이므로
+        한 번 계산한 값이 20년 내내 유지된다고 보면 안 됩니다.
+      </p>
+
+      <h2 id="smp">2. SMP — 전기를 판 값</h2>
+      <p>
+        SMP(계통한계가격, System Marginal Price)는 전력거래소 도매시장에서 시간대별로 결정되는
+        전기 1kWh의 가격입니다. 하루를 1시간 단위 24개 구간으로 나눠 다음 날 가격이 정해지고,
+        그 시간에 실제로 발전한 만큼 정산됩니다. 같은 발전소라도 몇 시에 얼마나 발전했는지에 따라
+        하루 매출이 달라지는 이유입니다.
+      </p>
+      <p>
+        SMP를 움직이는 것은 결국 연료비와 수요입니다. LNG·석탄 같은 발전기의 연료 단가가 오르면
+        SMP도 같이 오르고, 반대로 수요가 낮은 새벽이나 태양광이 쏟아지는 한낮에는 내려갑니다.
+        육지와 제주는 계통이 분리되어 있어 가격도 따로 정해집니다.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>2026년 12월 1일 육지 SMP</th><th class="num">가격(원/kWh)</th><th>의미</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>오전 9시</td><td class="num">184.31</td><td>출근 시간대 수요로 높게 형성</td></tr>
+            <tr><td>오후 1시</td><td class="num">90.33</td><td>맑은 평일 한낮, 태양광 발전 집중</td></tr>
+            <tr><td>오후 6시</td><td class="num">183.77</td><td>해가 진 뒤 수요가 화력으로 몰림</td></tr>
+            <tr><td><strong>하루 가중평균</strong></td><td class="num"><strong>143.35</strong></td><td>실제 정산에 가까운 값</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">출처: 전력거래소 계통한계가격(육지) 시간대별 공시, 2026.12.01 거래분.</p>
+
+      <p>
+        이 표가 실무에서 중요한 이유는, 태양광이 가장 많이 발전하는 시간대가 하루 중 가장 싼
+        시간대와 겹치기 때문입니다. 정오 무렵 발전량은 최대인데 그때 단가는 최저가 됩니다.
+        연간 수익을 계산할 때 "하루 평균 발전시간 × SMP 평균"으로 단순화하면 실제보다 조금 낙관적으로
+        나올 수 있는 지점입니다.
+      </p>
+
+      <h2 id="rec">3. REC — 재생에너지로 만들었다는 증서</h2>
+      <p>
+        REC(신·재생에너지 공급인증서)는 재생에너지 설비로 전기를 생산했다는 사실을 증명하는 인증서입니다.
+        태양광은 원칙적으로 <strong>발전량 1MWh당 1REC</strong>가 발급되고, 여기에 설비 유형과 입지에 따른
+        <strong>가중치</strong>가 곱해집니다. 지붕형이나 주민참여형처럼 정책적으로 장려하는 설비에 높은 가중치가 붙습니다.
+      </p>
+      <p>
+        REC는 공급의무자(RPS 의무를 진 한전·발전사업자)에게 팔거나, 전력거래소 현물시장에서 시세로
+        매매합니다. 현물시장은 매주 화·목요일 두 시간대에만 열리기 때문에, 매도 타이밍도 실무에서
+        챙겨야 할 항목입니다.
+      </p>
+
+      <div class="callout">
+        <p><strong>계산식</strong></p>
+        <p>REC 매출 = 발전량(MWh) × REC 가중치 × REC 단가(원/REC)</p>
+        <p>예: 연 131.4MWh 발전, 가중치 1.2, REC 70,643원 → 131.4 × 1.2 × 70,643 ≒ 1,114만 원</p>
+      </div>
+
+      <h2 id="calc">4. 1kWh당 얼마인가, 직접 계산해 보기</h2>
+      <p>
+        2026년 12월 3일 거래분 육지 SMP 가중평균은 153.58원/kWh였고, 12월 1일 REC 현물 평균은
+        70,643원/REC였습니다. 태양광 가중치를 1.2로 가정하면 kWh당 값은 이렇게 정리됩니다.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>구분</th><th class="num">단가</th><th class="num">kWh당 환산</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>SMP</td><td class="num">153.58원/kWh</td><td class="num">153.58원</td></tr>
+            <tr><td>REC (가중치 1.2)</td><td class="num">70,643원/REC</td><td class="num">84.77원</td></tr>
+            <tr><td><strong>합계</strong></td><td class="num">—</td><td class="num"><strong>238.35원</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">
+        REC의 kWh당 환산은 70,643 × 1.2 ÷ 1,000으로 계산했습니다. 기준 시점이 다르므로 실제 정산액과는 차이가 있습니다.
+      </p>
+
+      <p>
+        이 단가를 100kW 발전소에 그대로 넣어 보면 연 매출은 약 3,132만 원이 됩니다
+        (하루 발전시간 3.6시간, 연 131,400kWh 가정). 여기서 운영비와 대출 이자를 빼야 실제 남는 돈이 됩니다.
+        운영비 항목은 <a href="solar-om-cost.html">O&amp;M 7가지 체크리스트</a>에서 따로 다뤘습니다.
+      </p>
+
+      <div class="warn">
+        <span class="title">이 단가를 20년치로 쓰면 안 됩니다</span>
+        <p>
+          2025년 12월 육지 SMP 월평균은 90원대였고, 2026년 7월에는 133원대, 12월 초에는 150원대까지 올라왔습니다.
+          같은 설비인데 1년 사이 kWh당 값이 60% 넘게 달라진 것입니다. 발전소 수익성 검토에서는
+          최근 시세 하나만 넣지 말고, 낮은 구간과 높은 구간을 각각 넣어 두 번 계산해 보는 편이 안전합니다.
+        </p>
+      </div>
+
+      <h2 id="compare">5. 현물시장과 고정가격계약, 무엇이 다른가</h2>
+      <p>
+        같은 전기를 팔더라도 판매 경로에 따라 가격이 고정되는지, 매달 시세를 따라가는지가 달라집니다.
+        실무에서 가장 많이 비교하는 두 가지를 정리했습니다.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>구분</th><th>현물시장</th><th>고정가격계약</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>가격 결정</td><td>매시간 SMP + 매주 REC 시세</td><td>경쟁입찰 낙찰 단가, 20년 고정</td></tr>
+            <tr><td>계약 기간</td><td>정해진 기간 없음(매도 단위)</td><td>태양광 20년</td></tr>
+            <tr><td>장점</td><td>시세 상승기 초과수익, 언제든 매도</td><td>수익 예측 가능, 금융 조달에 유리</td></tr>
+            <tr><td>단점</td><td>시세 하락 위험을 그대로 부담</td><td>낙찰 경쟁, 중도 해지 제한</td></tr>
+            <tr><td>적합한 경우</td><td>단기 운영, 시세 판단에 자신 있을 때</td><td>대출을 끼고 20년 운영할 때</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        2026년 제1차 태양광 고정가격계약 경쟁입찰의 상한가는 육지 147,686원/MWh, 제주 152,092원/MWh였습니다.
+        kWh로 바꾸면 약 147.7원과 152.1원입니다. 계약 단가는 여기에 모듈 탄소배출량 우대가격과
+        설비 가중치를 반영해 정해지므로, 실제 낙찰 단가는 상한가와 달라질 수 있습니다.
+      </p>
+      <p>
+        흥미로운 점은 지금 시점의 현물 단가(238원/kWh 안팎)가 고정계약 상한가(147원대)를 크게 웃돈다는 것입니다.
+        그래서 "고정계약이 손해 아니냐"는 질문이 자주 나옵니다. 답은 기간에 있습니다. 고정계약은 20년 동안
+        그 가격을 보장하고, 현물은 내일 가격을 아무도 모릅니다. 대출 원리금을 매달 갚아야 하는 구조라면
+        가격이 반토막 나는 해를 버틸 수 있는지부터 따져야 합니다.
+      </p>
+
+      <h2 id="2027">6. 2027년 제도 전환 — 준공 시점이 구조를 가릅니다</h2>
+      <p>
+        2012년부터 운영된 RPS(신재생에너지 공급의무화) 제도가 2027년 1월 1일 폐지되고, 경쟁입찰 기반
+        계약시장으로 바뀝니다. 이 변화는 지금 발전소를 준비하는 사람에게 일정 문제로 다가옵니다.
+      </p>
+      <ul>
+        <li>2027년 1월 1일부터 <strong>신규 설비는 REC 발급이 제한</strong>됩니다. REC를 팔아 수익을 만드는 구조가 신규 사업에서는 사라집니다.</li>
+        <li>이미 REC를 받고 있는 기존 사업자는 최대 20년까지 종전대로 발급·거래할 수 있습니다.</li>
+        <li>REC 현물시장은 2029년 12월 31일까지 한시적으로 운영됩니다.</li>
+        <li>신규 사업은 경쟁입찰 계약시장에서 낙찰받거나 PPA를 체결해 수익을 만들어야 합니다.</li>
+      </ul>
+      <p>
+        그래서 사업 일정을 잡을 때는 "몇 년도에 사용전검사를 마치는가"를 먼저 확정하고, 그 시점에
+        어떤 제도가 적용되는지 확인해야 합니다. 허가를 받아 두고 착공이 늦어지면 제도가 바뀌는 경우가
+        실제로 생깁니다.
+      </p>
+
+      <h2 id="check">7. 내 발전소 점검 체크리스트</h2>
+      <ul class="checklist">
+        <li>내 설비의 REC 가중치가 얼마로 확정됐는지(설비확인 신고 결과) 확인했다</li>
+        <li>판매 경로가 현물시장인지 고정가격계약인지, 계약서로 확인했다</li>
+        <li>SMP는 하루 평균이 아니라 태양광 발전 시간대(9~17시) 기준으로 봤다</li>
+        <li>REC 현물 매도 계획이 있다면 화·목 개장 일정을 달력에 넣어 두었다</li>
+        <li>수익 계산에 낮은 시세와 높은 시세를 각각 넣어 두 번 돌려 봤다</li>
+        <li>사용전검사 예정 시점의 제도(RPS/계약시장)를 확인했다</li>
+      </ul>
+
+      <div class="cta">
+        <p class="cta-title">내 조건으로 직접 계산해 보기</p>
+        <p>SMP·REC 단가와 운영비, 대출 조건을 넣으면 연 수익과 회수 시점을 바로 확인할 수 있습니다.</p>
+        <div class="btns">
+          <a href="../solar-roi/">태양광 수익성 계산기 →</a>
+          <a class="ghost" href="solar-loan-roe.html">대출·ROE 계산법 읽기</a>
+        </div>
+      </div>
+
+      <div class="sources">
+        <span class="title">출처 및 기준</span>
+        <ul>
+          <li>전력거래소(KPX) 계통한계가격(육지) 일별·시간대별 공시, 2026.12.03 확인 — <a href="https://www.kpx.or.kr/smpInland.es?mid=a10404080100" target="_blank" rel="noopener">kpx.or.kr</a></li>
+          <li>전력거래소(KPX) REC 현물시장 시세, 2026.12.01 거래분 — <a href="https://www.kpx.or.kr/recToday.es?mid=a30401000000" target="_blank" rel="noopener">kpx.or.kr</a></li>
+          <li>한국에너지공단 신·재생에너지센터, 2026년 제1차 태양광 고정가격계약 경쟁입찰 공고(상한가·기준전력거래가격·계약기간) — <a href="https://www.knrec.or.kr" target="_blank" rel="noopener">knrec.or.kr</a></li>
+          <li>재생에너지 개발·이용·보급 촉진법 개정(2026.9.15 공포) 및 기후에너지환경부 RPS 개편 설명자료 — <a href="https://www.law.go.kr" target="_blank" rel="noopener">law.go.kr</a></li>
+        </ul>
+        <p>
+          본 글은 2026년 12월 3일 공개 자료를 기준으로 정리한 참고 자료이며, 투자 권유가 아닙니다.
+          단가와 제도는 이후 달라질 수 있으므로 계약·투자 판단 전에는 전력거래소와 한국에너지공단의
+          최신 공고를 확인하시기 바랍니다.
+        </p>
+      </div>
+    </article>
+
+    <div class="related">
+      <div class="title">함께 읽으면 좋은 가이드</div>
+      <ul>
+        <li><a href="solar-loan-roe.html">태양광 대출 비율·금리에 따른 자기자본 수익률(ROE) 계산법</a></li>
+        <li><a href="solar-om-cost.html">태양광 발전소 운영비(O&amp;M) 7가지 체크리스트</a></li>
+        <li><a href="solar-permit-flow.html">태양광 발전사업 인허가 절차 한눈에 보기</a></li>
+      </ul>
+    </div>
+
+    <footer class="site-foot">
+      <span>© 2026 월급 밖 현금흐름 연구소</span>
+      <span><a href="../">계산기 목록</a></span>
+    </footer>
+  </div>
+</body>
+</html>
