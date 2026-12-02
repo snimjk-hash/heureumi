@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>태양광 수익성·회수기간 계산기</title>
-  <meta name="description" content="SMP·REC 단가와 운영비, 대출 비율·금리·상환기간을 반영해 태양광 발전소의 연간 수익과 자기자본 회수기간을 계산하는 무료 계산기입니다. 100kW·300kW·500kW·1MW 규모별로 바로 계산해 보세요." />
+  <meta name="description" content="SMP·REC 단가와 운영비, 대출 비율·금리·상환기간, 물가상승률(할인율)을 반영해 태양광 발전소의 연간 수익·자기자본 회수기간과 순현재가치(NPV)를 계산하는 무료 계산기입니다. 100kW·300kW·500kW·1MW 규모별로 바로 계산해 보세요." />
   <link rel="canonical" href="https://snimjk-hash.github.io/heureumi/solar-roi/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="태양광 수익성·회수기간 계산기" />
-  <meta property="og:description" content="SMP·REC 단가와 운영비, 대출 비율·금리·상환기간을 반영해 태양광 발전소의 연간 수익과 자기자본 회수기간을 계산하는 무료 계산기입니다." />
+  <meta property="og:description" content="SMP·REC 단가와 운영비, 대출 비율·금리·상환기간, 물가상승률(할인율)을 반영해 태양광 발전소의 연간 수익·자기자본 회수기간과 순현재가치(NPV)를 계산하는 무료 계산기입니다." />
   <meta property="og:url" content="https://snimjk-hash.github.io/heureumi/solar-roi/" />
   <meta property="og:image" content="https://snimjk-hash.github.io/heureumi/heoreumi.jpg" />
   <meta property="og:site_name" content="월급 밖 현금흐름 연구소" />
@@ -579,6 +579,113 @@
     .flow-legend .dot.pos { background: var(--accent); }
     .flow-legend .dot.pay { background: #34d399; }
 
+    /* 현재가치(NPV) 비교 패널 */
+    .pv-panel {
+      background: var(--accent-soft);
+      border: 1px solid rgba(5, 150, 105, 0.28);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .pv-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .pv-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--card);
+      border: 1px solid rgba(5, 150, 105, 0.3);
+      border-radius: 999px;
+      padding: 2px 9px;
+      white-space: nowrap;
+    }
+
+    .pv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      background: var(--card);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .pv-table th,
+    .pv-table td {
+      padding: 7px 9px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pv-table thead th {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 700;
+      background: var(--bg);
+      padding: 6px 9px;
+    }
+
+    .pv-table th:first-child,
+    .pv-table td:first-child {
+      text-align: left;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .pv-table tbody tr:last-child td { border-bottom: none; }
+    .pv-table td.nom { color: var(--muted); font-weight: 700; }
+    .pv-table td.pv-col { font-weight: 800; color: var(--accent); }
+
+    .pv-foot {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .pv-note {
+      margin: 6px 0 0;
+      font-size: 10.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* 차트 기준 토글 */
+    .chart-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--bg);
+      margin-bottom: 8px;
+    }
+
+    .chart-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 11px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .chart-toggle button.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
     .cta-box {
       margin-top: 16px;
       background: var(--card);
@@ -923,6 +1030,29 @@
 
           <p class="fin-hint">원리금 균등 상환 기준(거치기간·인지세·보증료 미반영). 대출 0%를 고르면 기존과 똑같이 전액 자기자본 기준으로 계산됩니다.</p>
         </div>
+
+        <div class="fin-input">
+          <div class="om-header">
+            <span>📉 현재가치 환산 (물가·할인율)</span>
+            <span class="om-total" id="discBadge">연 3.0%</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label">할인율 / 물가상승률 <span class="field-hint">연 %</span></label>
+            <input type="range" id="discRange" min="0" max="10" step="0.1" value="3" aria-label="할인율(물가상승률)" />
+            <div class="input-wrap">
+              <input type="number" id="discountRate" value="3.0" min="0" max="10" step="0.1" />
+              <span class="unit">% (0.0 ~ 10.0)</span>
+            </div>
+            <div class="quick-row" style="margin-top:8px;">
+              <button type="button" class="preset-btn" data-dr="0">0% 미반영</button>
+              <button type="button" class="preset-btn" data-dr="2.5">2.5%</button>
+              <button type="button" class="preset-btn active" data-dr="3">3.0%</button>
+              <button type="button" class="preset-btn" data-dr="4.5">4.5%</button>
+            </div>
+            <p class="fin-hint">미래 현금흐름을 오늘 돈의 가치로 환산하는 할인율(물가상승률·기회비용)입니다. 0%로 두면 명목 금액 그대로 계산됩니다.</p>
+          </div>
+        </div>
       </section>
 
       <!-- 결과 패널 -->
@@ -941,6 +1071,32 @@
             <div class="label" id="netLabel">연간 순수익 (유지비 제외)</div>
             <div class="value" id="netYearOut">-</div>
           </div>
+        </div>
+
+        <div class="pv-panel">
+          <div class="pv-head">
+            <span>📉 물가 반영 현재가치</span>
+            <span class="pv-tag" id="pvRateTag">할인율 3.0%</span>
+          </div>
+          <table class="pv-table">
+            <thead>
+              <tr><th>구분</th><th>명목 기준</th><th>현재가치 기준</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>자기자본 회수기간</td>
+                <td class="nom" id="pvNomPayback">-</td>
+                <td class="pv-col" id="pvPayback">-</td>
+              </tr>
+              <tr>
+                <td>20년 누적 순현금흐름<br /><span style="font-size:10.5px;">(= 순현재가치 NPV)</span></td>
+                <td class="nom" id="pvNomCum">-</td>
+                <td class="pv-col" id="pvNpv">-</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="pv-foot"><span id="pvDiff">-</span></div>
+          <p class="pv-note" id="pvNote">-</p>
         </div>
 
         <div class="stats-grid">
@@ -1012,9 +1168,13 @@
         </div>
 
         <div class="chart-box">
-          <div class="chart-title">
-            <span>20년 누적 현금흐름 (자기자본 기준)</span>
+          <div class="chart-title" style="flex-wrap:wrap;gap:6px;">
+            <span>20년 누적 현금흐름 <span class="field-hint" id="chartModeLabel">(현재가치 기준)</span></span>
             <span class="field-hint" id="paybackNote" style="color:var(--accent);">-</span>
+          </div>
+          <div class="chart-toggle" role="group" aria-label="차트 기준 전환">
+            <button type="button" data-cm="pv" class="active">현재가치 기준</button>
+            <button type="button" data-cm="nom">명목 기준</button>
           </div>
           <div class="flow-plot" id="flowPlot"></div>
           <div class="flow-labels" id="flowLabels"></div>
@@ -1041,13 +1201,14 @@
 
     <p class="note">
       ※ SMP·REC 기본값은 2026년 12월 3일 KPX(전력거래소) 육지 SMP·REC 현물시장 평균 기준입니다. 정적 페이지라 자동 갱신되지 않으므로, 최신 시세는 위 <b>KPX 공식 시세 확인</b> 링크에서 확인 후 입력해 주세요.<br />
-      ※ 본 계산기는 세전 기준 단순 시뮬레이션입니다. 대출은 원리금 균등 상환·거치기간 없음을 가정했고, 실제 수익은 지역 일사량, SMP·REC 시장 변동, 부지 임대료, 금리 변동(변동금리), 인지세·보증료 및 세금에 따라 달라집니다.
+      ※ 본 계산기는 세전 기준 단순 시뮬레이션입니다. 대출은 원리금 균등 상환·거치기간 없음을 가정했고, 실제 수익은 지역 일사량, SMP·REC 시장 변동, 부지 임대료, 금리 변동(변동금리), 인지세·보증료 및 세금에 따라 달라집니다. 현재가치(NPV)는 입력한 할인율로 매년 순현금흐름을 할인해 오늘 가치로 환산한 값이며, 0%로 두면 명목 금액과 같습니다.
     </p>
   </div>
 
   <script>
-    const ids = ['kw', 'hours', 'smp', 'recPrice', 'recWeight', 'degrade', 'investMan', 'omSafety', 'omIns', 'omComm', 'omReserve', 'omTax', 'omMaint', 'omRent', 'loanPct', 'loanRate', 'loanTerm'];
-    const defaults = { kw: 100, hours: 3.6, smp: 153.58, recPrice: 70643, recWeight: '1.2', degrade: 0.5, investMan: 12500, omSafety: 120, omIns: 70, omComm: 36, omReserve: 100, omTax: 120, omMaint: 60, omRent: 0, loanPct: 70, loanRate: 4.5, loanTerm: '15' };
+    const ids = ['kw', 'hours', 'smp', 'recPrice', 'recWeight', 'degrade', 'investMan', 'omSafety', 'omIns', 'omComm', 'omReserve', 'omTax', 'omMaint', 'omRent', 'loanPct', 'loanRate', 'loanTerm', 'discountRate'];
+    const defaults = { kw: 100, hours: 3.6, smp: 153.58, recPrice: 70643, recWeight: '1.2', degrade: 0.5, investMan: 12500, omSafety: 120, omIns: 70, omComm: 36, omReserve: 100, omTax: 120, omMaint: 60, omRent: 0, loanPct: 70, loanRate: 4.5, loanTerm: '15', discountRate: '3.0' };
+    let chartMode = 'pv';   // 'pv' = 현재가치 기준, 'nom' = 명목 기준
     let latestKpx = (window.initialData && window.initialData.prices) ? window.initialData.prices : {
       smp: 153.58, smp_date: '12.03(목)', rec: 70643, rec_date: '2026.12.01(화)', source: 'KPX'
     };
@@ -1082,6 +1243,25 @@
       if (badge) badge.textContent = pct > 0 ? `대출 ${pct}%` : '전액 자기자본';
     }
 
+    function syncDiscUI() {
+      const inp = document.getElementById('discountRate');
+      if (!inp) return 0;
+      let raw = parseFloat(inp.value);
+      if (isNaN(raw)) raw = 0;
+      if (raw < 0 || raw > 10) {
+        raw = Math.min(10, Math.max(0, raw));
+        inp.value = raw;
+      }
+      const rng = document.getElementById('discRange');
+      if (rng) rng.value = raw;
+      document.querySelectorAll('.preset-btn[data-dr]').forEach(b => {
+        b.classList.toggle('active', Math.abs(Number(b.dataset.dr) - raw) < 0.05);
+      });
+      const badge = document.getElementById('discBadge');
+      if (badge) badge.textContent = raw > 0 ? `연 ${raw.toFixed(1)}%` : '0% (명목과 동일)';
+      return raw;
+    }
+
     function loadSaved() {
       const hasSmp = localStorage.getItem('solar_smp') !== null;
       const hasRec = localStorage.getItem('solar_recPrice') !== null;
@@ -1106,6 +1286,7 @@
 
     function calc() {
       syncLoanUI();
+      syncDiscUI();
       const kw = Math.max(0, parseFloat(document.getElementById('kw').value) || 0);
       const hours = Math.max(0, parseFloat(document.getElementById('hours').value) || 0);
       const smp = Math.max(0, parseFloat(document.getElementById('smp').value) || 0);
@@ -1168,6 +1349,22 @@
         series.push({ year: y, gross, opNet: yOpNet, pay, net, cum });
       }
 
+      // ── 현재가치(NPV) 환산 ──  PV_t = CF_t / (1+r)^t,  NPV = -자기자본 + ΣPV_t
+      const discPct = Math.min(10, Math.max(0, parseFloat(document.getElementById('discountRate').value) || 0));
+      const disc = discPct / 100;
+      let cumPv = -equityWon;
+      let pvPaybackYear = equityWon <= 0 ? 0 : null;
+      series.forEach(s => {
+        s.pv = s.net / Math.pow(1 + disc, s.year);
+        const prevPv = cumPv;
+        cumPv += s.pv;
+        s.cumPv = cumPv;
+        if (pvPaybackYear === null && cumPv >= 0 && s.pv > 0) {
+          pvPaybackYear = (s.year - 1) + Math.min(1, (-prevPv) / s.pv);
+        }
+      });
+      const npv20 = cumPv;
+
       const duringNet = series[0].net;                                 // 상환 중 연 순현금흐름
       const afterSeries = series.filter(s => s.pay === 0);
       const afterNet = afterSeries.length ? afterSeries[0].net : null;  // 상환 종료 후 연 순수익
@@ -1198,6 +1395,22 @@
       document.getElementById('afterNetOut').textContent = hasLoan ? (afterNet !== null ? fmtMan(afterNet) : '상환기간 내 종료 없음') : '해당 없음';
       document.getElementById('roiBadge').textContent = hasLoan ? `자기자본 수익률 ${roe.toFixed(1)}%` : `연 수익률 ${roiTotal.toFixed(1)}%`;
 
+      // 현재가치 vs 명목 비교 패널
+      const nomPaybackTxt = paybackYear !== null ? `약 ${paybackYear.toFixed(1)}년` : '20년 내 회수 곤란';
+      const pvPaybackTxt = pvPaybackYear !== null ? `약 ${pvPaybackYear.toFixed(1)}년` : '20년 초과';
+      const pvTagEl = document.getElementById('pvRateTag');
+      if (pvTagEl) pvTagEl.textContent = discPct > 0 ? `할인율 ${discPct.toFixed(1)}%` : '할인율 0% (명목과 동일)';
+      document.getElementById('pvNomPayback').textContent = nomPaybackTxt;
+      document.getElementById('pvPayback').textContent = pvPaybackTxt;
+      document.getElementById('pvNomCum').textContent = fmtMan(cum20);
+      const npvEl = document.getElementById('pvNpv');
+      npvEl.textContent = fmtMan(npv20);
+      npvEl.style.color = npv20 >= 0 ? 'var(--accent)' : 'var(--neg)';
+      document.getElementById('pvDiff').textContent = Math.abs(discPct) < 1e-9 ? '할인율 0% → 명목과 동일' : `물가 반영 후 명목 대비 ${fmtMan(npv20 - cum20)}`;
+      document.getElementById('pvNote').textContent = discPct > 0
+        ? `NPV = -자기자본(${fmtMan(equityWon)}) + 20년간 연차별 순현금흐름을 연 ${discPct.toFixed(1)}%씩 할인한 값의 합. 할인율이 높을수록 먼 미래 수익의 가치가 낮아집니다.`
+        : '할인율 0%이므로 명목 금액과 같습니다. 할인율을 올리면 먼 미래 수익의 현재가치가 낮아집니다.';
+
       // 자금 구조 요약
       document.getElementById('finInvest').textContent = fmtMan(investWon);
       document.getElementById('finLoan').textContent = hasLoan ? fmtMan(loanWon) : '0원 (전액 자기자본)';
@@ -1209,8 +1422,9 @@
         ? `월 ${fmtMan(monthlyPay)} × ${months}개월 · 총 이자 약 ${fmtMan(totalInterest)} · 상환 여력(영업 순수익÷연 상환액) ${dscr.toFixed(2)}배 · 총 투자금 대비 순수익률 ${roiTotal.toFixed(1)}%`
         : `대출 없이 전액 자기자본으로 투자하는 조건입니다. 총 투자금 ${fmtMan(investWon)} 대비 연 수익률 ${roiTotal.toFixed(1)}%.`;
 
-      // 20년 누적 현금흐름 차트 (음수 빨강 → 양수 초록)
-      const vals = series.map(s => s.cum);
+      // 20년 누적 현금흐름 차트 (현재가치 / 명목 전환)
+      const isPv = chartMode === 'pv';
+      const vals = series.map(s => isPv ? s.cumPv : s.cum);
       const maxPos = Math.max(0, ...vals);
       const maxNeg = Math.max(0, ...vals.map(v => -v));
       const PLOT_H = 140;
@@ -1221,7 +1435,7 @@
       const downH = Math.max(1, PLOT_H - zeroY);
       const plotEl = document.getElementById('flowPlot');
       plotEl.innerHTML = series.map(s => {
-        const v = s.cum;
+        const v = isPv ? s.cumPv : s.cum;
         let h, top, cls;
         if (v >= 0) {
           h = maxPos > 0 ? (v / maxPos) * upH : 0;
@@ -1233,10 +1447,14 @@
           cls = 'neg';
         }
         h = Math.max(2, h);
-        return `<div class="fc-col" title="${s.year}년차 누적 ${fmtMan(v)}"><div class="fc-bar ${cls}" style="top:${top.toFixed(1)}px;height:${h.toFixed(1)}px"></div></div>`;
-      }).join('') + `<div class="zero-line" style="top:${zeroY}px"><span>0 · 자기자본 회수선</span></div>`;
+        return `<div class="fc-col" title="${s.year}년차 ${isPv ? '현재가치' : '명목'} 누적 ${fmtMan(v)}"><div class="fc-bar ${cls}" style="top:${top.toFixed(1)}px;height:${h.toFixed(1)}px"></div></div>`;
+      }).join('') + `<div class="zero-line" style="top:${zeroY}px"><span>0 · ${isPv ? '현재가치' : '명목'} 자기자본 회수선</span></div>`;
       document.getElementById('flowLabels').innerHTML = series.map(s => `<span>${s.year % 5 === 0 ? s.year + '년' : ''}</span>`).join('');
-      document.getElementById('paybackNote').textContent = paybackYear !== null ? `0 돌파 약 ${paybackYear.toFixed(1)}년` : '20년 내 0 미달';
+      const shortPb = v => v !== null ? v.toFixed(1) + '년' : '20년 초과';
+      document.getElementById('paybackNote').textContent = `명목 ${shortPb(paybackYear)} · 현재가치 ${shortPb(pvPaybackYear)}`;
+      document.getElementById('chartModeLabel').textContent = isPv
+        ? `(현재가치 기준 · 할인율 ${discPct.toFixed(1)}%)`
+        : '(명목 기준)';
 
       // 종합 진단 (대출 조건 포함)
       const omRatio = grossRev > 0 ? (omWon / grossRev) * 100 : 0;
@@ -1274,6 +1492,7 @@
           <li><b>상환 종료 후:</b> ${hasLoan ? (afterNet !== null ? `연 순수익 ${fmtMan(afterNet)} (상환 중보다 ${fmtMan(afterNet - duringNet)} 증가)` : '20년 상환기간 안에 종료되지 않음') : '해당 없음 (대출 없음)'}</li>
           <li><b>운영비 비중:</b> 총 매출 대비 운영비가 <b>${omRatio.toFixed(1)}%</b>를 차지합니다.</li>
           <li><b>20년 누적 순현금흐름:</b> 자기자본 회수 후 <b>${fmtMan(cum20)}</b> 예상 (출력저하 반영)</li>
+          <li><b>물가 반영(현재가치):</b> 할인율 ${discPct.toFixed(1)}% 반영 현재가치 기준 회수기간 <b>${pvPaybackTxt}</b>, 순현재가치(NPV) <b>${fmtMan(npv20)}</b>${npv20 < 0 ? ' — 물가를 반영하면 20년 누적이 마이너스입니다.' : (npv20 < cum20 ? ` (명목 대비 ${fmtMan(npv20 - cum20)})` : '')}</li>
           <li><b>리스크 체크:</b> 한전 계통연계 용량, 인허가(개발행위), 금리 변동(변동금리 전환 시) 및 세금 별도 반영 필요</li>
         </ul>
       `;
@@ -1289,6 +1508,28 @@
       document.getElementById('loanPct').value = e.target.value;
       saveField('loanPct');
       calc();
+    });
+
+    document.getElementById('discRange').addEventListener('input', (e) => {
+      document.getElementById('discountRate').value = e.target.value;
+      saveField('discountRate');
+      calc();
+    });
+
+    document.querySelectorAll('.preset-btn[data-dr]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('discountRate').value = btn.dataset.dr;
+        saveField('discountRate');
+        calc();
+      });
+    });
+
+    document.querySelectorAll('.chart-toggle button[data-cm]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        chartMode = btn.dataset.cm;
+        document.querySelectorAll('.chart-toggle button[data-cm]').forEach(b => b.classList.toggle('active', b === btn));
+        calc();
+      });
     });
 
     document.querySelectorAll('.preset-btn[data-lp]').forEach(btn => {
