@@ -1329,6 +1329,7 @@
       lastPUnit = 'man';
       lastTUnit = 'year';
       curMethod = 'equal';
+      localStorage.removeItem(KEY('method'));
       setMethodButtons();
       document.querySelectorAll('.preset-btn[data-amt]').forEach(function (b) {
         b.classList.toggle('active', b.dataset.amt === '300000000');
