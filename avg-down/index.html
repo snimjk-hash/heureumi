@@ -282,7 +282,7 @@
   th:first-child, td:first-child { text-align: left; }
   thead th { background: var(--bg); color: var(--muted); font-weight: 700; font-size: 11px; }
   tbody tr:last-child td { border-bottom: none; }
-  .cmp-table { min-width: 430px; }
+  .cmp-table { min-width: 340px; }
   .cmp-table td.before { color: var(--muted); }
   .cmp-table td.after { font-weight: 800; }
   .cmp-table td.delta { font-weight: 800; }
@@ -1069,7 +1069,7 @@
     if (S.mode !== 'merge') { el.innerHTML = ''; return; }
     if (S.addMode === 'amt') {
       if (isFinite(mainPrice) && mainPrice > 0 && isFinite(rounds[0] ? rounds[0].qty : NaN)) {
-        el.innerHTML = '약 <b>' + fQty(rounds[0].qty) + qtyUnit() + '</b> 를 사는 것과 같습니다.';
+        el.innerHTML = '약 <b>' + fQty(rounds[0].qty) + qtyUnit() + '</b>를 사는 것과 같습니다.';
       } else if (isFinite(mainAmt) && mainAmt > 0) {
         el.innerHTML = '매수 단가를 넣으면 수량이 자동 계산됩니다.';
       } else {
@@ -1077,7 +1077,7 @@
       }
     } else {
       if (isFinite(mainQty) && mainQty > 0 && isFinite(mainPrice) && mainPrice > 0) {
-        el.innerHTML = '필요 금액은 약 <b>' + fMoney(mainQty * mainPrice) + '</b> 입니다.';
+        el.innerHTML = '필요 금액은 약 <b>' + fMoney(mainQty * mainPrice) + '</b>입니다.';
       } else {
         el.innerHTML = '';
       }
