@@ -407,6 +407,7 @@
       <div class="rh-foot">
         <div class="rh-line" id="hQty">총 수량 —</div>
         <div class="rh-line" id="hPl">현재가 기준 수익률 —</div>
+        <div class="rh-line" id="hFx" hidden></div>
       </div>
       <div class="hint-line" id="heroHint" hidden><span id="heroHintText"></span></div>
     </section>
@@ -623,6 +624,13 @@
                   <span class="unit" data-unit>원</span>
                 </div>
               </div>
+              <div class="field" id="fxWrap" hidden>
+                <div class="field-label"><span>환율 (1$ = ?원)</span><span class="field-hint">원화로도 보기</span></div>
+                <div class="input-wrap">
+                  <input type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" id="fxRate" aria-label="환율 (1달러당 원)" data-k="fxRate" data-fmt="money" placeholder="예) 1,380" />
+                  <span class="unit">원</span>
+                </div>
+              </div>
               <div class="calc-hint" id="advNote">수수료를 넣으면 총 투자금에 포함해 평단가를 계산합니다. 증권거래세·환전 수수료는 반영하지 않습니다.</div>
             </div>
           </details>
@@ -774,6 +782,11 @@
     return (n > 0 ? '+' : '') + n.toFixed(dd) + '%';
   }
 
+  function adcFx(amount, rate) {
+    if (!adcIsNum(amount) || !adcIsNum(rate) || rate <= 0) return NaN;
+    return amount * rate;
+  }
+
   function adcRate(price, avg) {
     if (!(avg > 0) || !adcIsNum(price)) return NaN;
     return (price / avg - 1) * 100;
@@ -835,12 +848,12 @@
   /* ==== CORE END ==== */
 
   var LS = 'adc.';
-  var KEYLIST = ['p0', 'q0', 'buyPrice', 'buyAmt', 'buyQty', 'curPrice', 'target', 'feeRate',
+  var KEYLIST = ['p0', 'q0', 'buyPrice', 'buyAmt', 'buyQty', 'curPrice', 'target', 'feeRate', 'fxRate',
                  'r2p', 'r2a', 'r3p', 'r3a', 'r4p', 'r4a', 'r5p', 'r5a'];
 
   var S = {
     market: 'kr', coinCur: 'KRW', mode: 'merge', addMode: 'amt', roundCount: 1,
-    p0: '', q0: '', buyPrice: '', buyAmt: '', buyQty: '', curPrice: '', target: '', feeRate: '',
+    p0: '', q0: '', buyPrice: '', buyAmt: '', buyQty: '', curPrice: '', target: '', feeRate: '', fxRate: '',
     r2p: '', r2a: '', r3p: '', r3a: '', r4p: '', r4a: '', r5p: '', r5a: ''
   };
 
@@ -937,6 +950,7 @@
     $('roundsCard').hidden = !isMerge;
     $('needCard').hidden = isMerge;
     $('coinRow').hidden = S.market !== 'coin';
+    $('fxWrap').hidden = cur() !== 'USD';
     $('addHead').textContent = isMerge ? '추가 매수' : '목표 설정';
     $('lblBuyPrice').textContent = isMerge ? '매수 단가' : '현재 매수가';
     $('hintBuyPrice').textContent = isMerge ? '지금 시세에 살 가격' : '오늘 시세';
@@ -983,11 +997,14 @@
     var cp = num(S.curPrice);
     var hasFee = isFinite(fee) && fee > 0;
     var hasPrice = isFinite(cp) && cp > 0;
+    var fx = num(S.fxRate);
+    var hasFx = cur() === 'USD' && isFinite(fx) && fx > 0;
     var b = $('advBadge');
-    b.hidden = !(hasFee || hasPrice);
+    b.hidden = !(hasFee || hasPrice || hasFx);
     var t = [];
     if (hasFee) t.push('수수료 ' + adcPct(fee, 3).replace('+', ''));
     if (hasPrice) t.push('현재가 지정');
+    if (hasFx) t.push('환율 적용');
     b.textContent = t.join(' · ');
   }
 
@@ -1010,6 +1027,7 @@
     $('hCostSub').textContent = '—';
     $('hQty').innerHTML = '총 수량 —';
     $('hPl').innerHTML = '현재가 기준 수익률 —';
+    updateFxLine(0, '');
     $('cmpBody').innerHTML = '<tr><td colspan="4" style="color:var(--muted)">' + msg + '</td></tr>';
     $('diagList').innerHTML = '<li><span class="d-body">' + (hintMsg || msg) + '</span></li>';
     if ($('roundsBody')) $('roundsBody').innerHTML = '<tr><td colspan="4" style="color:var(--muted)">' + msg + '</td></tr>';
@@ -1136,6 +1154,8 @@
     $('hPl').innerHTML = '현재가 ' + fPrice(refP) + ' 기준 수익률 <b class="' + clsRate(rateBefore) + '">' + pc(rateBefore) + '</b> → <b class="' + clsRate(rateAfter) + '">' + pc(rateAfter) + '</b>' +
       (imp > 0 ? ' <span class="pos">(개선 ' + pc(imp) + 'p)</span>' : '');
 
+    updateFxLine(res.totalCost, '총 투자금 ≈');
+
     // 비교표
     var rows = [];
     rows.push({ name: '평단가', before: fPrice(p0), after: fPrice(res.newAvg), delta: deltaMoney(dAvg), tone: toneCls(dAvg, true) });
@@ -1205,6 +1225,18 @@
       html += '<li><span class="pill ' + out[i].p + '">' + out[i].tag + '</span><span class="d-head">' + out[i].head + '</span><span class="d-body">' + out[i].body + '</span></li>';
     }
     return html;
+  }
+
+  function updateFxLine(total, label) {
+    var el = $('hFx');
+    var fx = num(S.fxRate);
+    if (cur() === 'USD' && isFinite(fx) && fx > 0 && isFinite(total) && total > 0) {
+      el.hidden = false;
+      el.innerHTML = '환율 1$ = ' + adcFmt(fx, 'KRW', 'price') + ' 기준 ' + label + ' <b>' + adcFmt(adcFx(total, fx), 'KRW', 'money') + '</b>';
+    } else {
+      el.hidden = true;
+      el.innerHTML = '';
+    }
   }
 
   function setCommonNote(refP) {
@@ -1283,6 +1315,8 @@
 
     $('hQty').innerHTML = '총 수량 <b>' + fQty(q0) + '</b> → <b>' + fQty(r.totalQty) + qtyUnit() + '</b>';
     $('hPl').innerHTML = '목표 달성 시 현재가 ' + fPrice(price) + ' 기준 <b class="' + clsRate(rateTarget) + '">' + pc(rateTarget) + '</b> (지금 <b class="' + clsRate(rateNow) + '">' + pc(rateNow) + '</b>)';
+
+    updateFxLine(r.totalCost, '총 투자금 ≈');
 
     var rows = [];
     rows.push({ name: '평단가', before: fPrice(p0), after: fPrice(r.newAvg), delta: deltaMoney(r.newAvg - p0), tone: toneCls(r.newAvg - p0, true) });
