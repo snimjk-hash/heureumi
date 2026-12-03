@@ -507,7 +507,7 @@
           </div>
 
           <div class="field">
-            <div class="field-label">차주 유형 <span class="field-hint" id="borrowerHint">부부합산 9천만·8억 이하</span></div>
+            <div class="field-label">차주 유형 <span class="field-hint" id="borrowerHint">적용 LTV 70%</span></div>
             <div class="seg seg-3" id="borrowerSeg">
               <button type="button" class="seg-btn active" data-borrower="general">일반 무주택<small>1주택 처분조건 포함</small></button>
               <button type="button" class="seg-btn" data-borrower="first">생애최초<small>구입자</small></button>
@@ -1353,7 +1353,7 @@
         '% · 생애최초 ' + ltvRateOf(loanRegion, 'first') + '% · 서민·실수요 ' + ltvRateOf(loanRegion, 'breadwin') + '%' +
         (lim.ltvReduced ? ' → 요건 초과로 일반 ' + lim.ltvPct + '% 적용' : '');
       el('ltvPolicyHint').className = lim.ltvReduced ? 'hint warn' : 'hint';
-      el('borrowerHint').textContent = lim.ltvReduced ? '⚠️ 요건 초과 → 일반 ' + lim.ltvPct + '% 적용' : '부부합산 9천만·8억 이하';
+      el('borrowerHint').textContent = lim.ltvReduced ? '⚠️ 요건 초과 → 일반 ' + lim.ltvPct + '% 적용' : '적용 LTV ' + lim.ltvPct + '%';
       el('borrowerHint').className = lim.ltvReduced ? 'field-hint warn' : 'field-hint';
 
       let rows = '';
