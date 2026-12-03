@@ -770,8 +770,8 @@
       dec = a >= 1 ? 2 : 8;
     }
     body = adcGroup(a, dec);
-    if (v < 0 && a > 0) body = '-' + body;
-    return cur === 'KRW' ? body + '원' : '$' + body;
+    if (cur === 'KRW') return (v < 0 && a > 0 ? '-' : '') + body + '원';
+    return (v < 0 && a > 0 ? '-' : '') + '$' + body;
   }
 
   function adcPct(v, d) {
