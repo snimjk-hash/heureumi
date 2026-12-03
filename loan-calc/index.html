@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>통합 대출 상환·이자 계산기</title>
-  <meta name="description" content="원리금균등·원금균등·체증식·만기일시 4가지 상환방식을 같은 조건에서 비교하고, 3년·5년·10년·만기까지 보유 기간(매도·대환 시점)별 누적 이자·남은 잔액·월 평균 납입액, 거치기간·추가상환·금리 스트레스 테스트, 부부합산 DSR(40%·50%)과 대출 성향별 추천 상환방식까지 한 번에 계산하는 무료 대출 계산기입니다." />
+  <meta name="description" content="사려는 집 가격과 내 자산으로 필요 대출금·LTV·매수 가능 금액을 자동 계산하고, 대출 성향 진단으로 원리금균등·원금균등·체증식·만기일시 4가지 상환방식 중 하나를 골라 비교하는 무료 대출 계산기입니다. 보유 기간(매도·대환 시점)별 누적 이자·남은 잔액, 거치기간·추가상환·금리 스트레스, 부부합산 DSR(40%·50%)까지 한 번에 계산합니다." />
   <meta name="theme-color" content="#1E6BFF" />
   <link rel="icon" href="../heoreumi.jpg" />
   <link rel="canonical" href="https://snimjk-hash.github.io/heureumi/loan-calc/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="통합 대출 상환·이자 계산기" />
-  <meta property="og:description" content="원리금균등·원금균등·체증식·만기일시 비교, 보유 기간(매도·대환 시점)별 잔액·이자 시나리오, 거치기간·중도상환·금리 스트레스 테스트, 부부합산 DSR, 대출 성향별 추천까지 무료로 계산합니다." />
+  <meta property="og:description" content="집 가격·내 자산으로 필요 대출금과 LTV(매수 가능 금액)를 자동 계산하고, 대출 성향 추천으로 상환방식을 고른 뒤 4방식 비교·보유 기간별 잔액·DSR까지 무료로 계산합니다." />
   <meta property="og:url" content="https://snimjk-hash.github.io/heureumi/loan-calc/" />
   <meta property="og:image" content="https://snimjk-hash.github.io/heureumi/heoreumi.jpg" />
   <meta property="og:site_name" content="월급 밖 현금흐름 연구소" />
@@ -387,6 +387,64 @@
       border: 1px solid var(--border); font-size: 12.5px; line-height: 1.65;
     }
 
+    /* --- 입력 방식 탭 · 집 가격·내 자산 연동 --- */
+    .layout > .card + .card { margin-top: 0; }
+    .mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .mode-tab {
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      border-radius: 12px; padding: 10px 8px; font-family: inherit; font-size: 12.5px;
+      font-weight: 800; line-height: 1.35; text-align: center; cursor: pointer;
+    }
+    .mode-tab small { display: block; font-size: 10.5px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+    .mode-tab.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .mode-tab.active small { color: var(--primary); }
+
+    .house-panel {
+      border: 1px solid var(--border); background: var(--bg); border-radius: 14px;
+      padding: 14px; margin-bottom: 16px;
+    }
+    .house-panel.hidden, .hidden { display: none !important; }
+    .hp-head {
+      font-size: 13px; font-weight: 800; margin-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap;
+    }
+    .seg-3 { grid-template-columns: repeat(3, 1fr); }
+
+    .funds-box { margin-top: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); padding: 12px 14px; }
+    .funds-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+    .funds-k { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .funds-v { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin-top: 2px; }
+    .ltv-badge { font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+    .ltv-badge.safe { background: var(--accent-soft); color: var(--accent); }
+    .ltv-badge.normal { background: var(--primary-soft); color: var(--primary); }
+    .ltv-badge.warn { background: var(--warn-soft); color: var(--warn); }
+    .ltv-badge.low { background: var(--danger-soft); color: var(--danger); }
+    .ltv-bar { position: relative; height: 9px; border-radius: 999px; background: var(--border); margin: 12px 0 6px; }
+    .ltv-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: var(--accent); }
+    .ltv-fill.normal { background: var(--primary); }
+    .ltv-fill.warn { background: var(--warn); }
+    .ltv-fill.low { background: var(--danger); }
+    .ltv-mark { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--muted); opacity: .55; }
+    .ltv-cap { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); font-weight: 600; }
+    .buy-line { margin-top: 10px; border-radius: 10px; padding: 9px 11px; font-size: 12.5px; line-height: 1.5; font-weight: 700; }
+    .buy-line.ok { background: var(--accent-soft); color: var(--accent); }
+    .buy-line.no { background: var(--danger-soft); color: var(--danger); }
+    .buy-line small { display: block; font-weight: 500; color: var(--muted); margin-top: 3px; }
+
+    .seg-btn .rec-badge {
+      display: none; position: absolute; top: -7px; right: -3px;
+      font-size: 10px; font-weight: 800; color: #111827; background: #FFD54F;
+      border-radius: 999px; padding: 1px 7px;
+    }
+    .seg-btn { position: relative; }
+    .seg-btn.is-rec .rec-badge { display: inline-block; }
+    .method-pick { margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 14px; }
+
+    @media (min-width: 860px) {
+      .kpi-grid { grid-template-columns: repeat(5, 1fr); }
+      .kpi-grid .kpi.wide { grid-column: auto; }
+    }
+
     /* 정적 사이트용 내비게이션 */
     .site-nav {
       display: flex; justify-content: space-between; align-items: center;
@@ -420,12 +478,69 @@
     <div class="layout">
       <section class="card">
         <div class="card-title">
-          <span>1. 대출 조건</span>
+          <span>1. 집 가격 · 대출 조건</span>
           <button type="button" class="preset-btn" id="resetBtn">초기화</button>
         </div>
 
-        <div class="field">
-          <label class="field-label" for="principal">대출 원금</label>
+        <div class="mode-tabs" id="modeTabs" role="tablist" aria-label="입력 방식">
+          <button type="button" class="mode-tab active" data-mode="house" role="tab">🏠 집 가격 · 내 자산으로 계산<small>필요 대출금·LTV 자동</small></button>
+          <button type="button" class="mode-tab" data-mode="principal" role="tab">💳 대출 원금만 직접 입력<small>기존 방식</small></button>
+        </div>
+
+        <div class="house-panel" id="housePanel">
+          <div class="hp-head"><span>🏠 사려는 집 · 내 자산</span><span class="field-hint" id="houseHint">바꾸면 대출 원금이 자동으로 맞춰집니다</span></div>
+
+          <div class="field">
+            <label class="field-label" for="housePrice">사려는 집 가격 (매매가)</label>
+            <div class="input-wrap">
+              <input type="number" id="housePrice" value="50000" min="0" step="100" inputmode="numeric" />
+              <span class="unit">만원</span>
+            </div>
+            <div class="presets">
+              <button type="button" class="preset-btn" data-hprice="30000">3억</button>
+              <button type="button" class="preset-btn active" data-hprice="50000">5억</button>
+              <button type="button" class="preset-btn" data-hprice="70000">7억</button>
+              <button type="button" class="preset-btn" data-hprice="100000">10억</button>
+              <button type="button" class="preset-btn" data-hprice="120000">12억</button>
+            </div>
+            <div class="hint" id="housePriceHint">5억 원</div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="houseAssets">내 보유 자산 <span class="field-hint">현금·전세금·순자산</span></label>
+            <div class="input-wrap">
+              <input type="number" id="houseAssets" value="20000" min="0" step="100" inputmode="numeric" />
+              <span class="unit">만원</span>
+            </div>
+            <div class="presets">
+              <button type="button" class="preset-btn" data-hasset="5000">5천만</button>
+              <button type="button" class="preset-btn" data-hasset="10000">1억</button>
+              <button type="button" class="preset-btn active" data-hasset="20000">2억</button>
+              <button type="button" class="preset-btn" data-hasset="30000">3억</button>
+              <button type="button" class="preset-btn" data-hasset="50000">5억</button>
+            </div>
+            <div class="hint" id="houseAssetsHint">2억 원</div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">취득세·중개보수 등 부대비용 <span class="field-hint">참고 추산치</span></div>
+            <div class="seg seg-3" id="costSeg">
+              <button type="button" class="seg-btn active" data-cost="none">포함 안 함<small>0원</small></button>
+              <button type="button" class="seg-btn" data-cost="pct">약 2.0% 자동<small>취득세·중개·등기</small></button>
+              <button type="button" class="seg-btn" data-cost="manual">직접 입력<small>만원 단위</small></button>
+            </div>
+            <div class="input-wrap" id="costManualWrap" style="margin-top:8px;display:none;">
+              <input type="number" id="houseCostManual" value="0" min="0" step="10" inputmode="numeric" />
+              <span class="unit">만원</span>
+            </div>
+            <div class="hint" id="costHint">부대비용 0원 (미포함)</div>
+          </div>
+
+          <div class="funds-box" id="fundsBox"></div>
+        </div>
+
+        <div class="field" id="principalField">
+          <label class="field-label" for="principal">대출 원금 <span class="field-hint" id="principalModeHint">자동 계산</span></label>
           <div class="input-wrap">
             <input type="number" id="principal" value="30000" min="0" step="100" inputmode="numeric" />
             <select id="principalUnit" class="unit-select" aria-label="원금 단위">
@@ -433,7 +548,7 @@
               <option value="won">원</option>
             </select>
           </div>
-          <div class="presets">
+          <div class="presets" id="principalPresets">
             <button type="button" class="preset-btn" data-amt="50000000">5천만</button>
             <button type="button" class="preset-btn" data-amt="100000000">1억</button>
             <button type="button" class="preset-btn active" data-amt="300000000">3억</button>
@@ -483,16 +598,6 @@
         </div>
 
         <div class="field">
-          <div class="field-label">상환방식</div>
-          <div class="seg" id="methodSeg">
-            <button type="button" class="seg-btn active" data-method="equal">원리금균등<small>매월 같은 금액</small></button>
-            <button type="button" class="seg-btn" data-method="equalP">원금균등<small>원금 고정·이자 감소</small></button>
-            <button type="button" class="seg-btn" data-method="step">체증식<small>원금 상환액이 매월 증가</small></button>
-            <button type="button" class="seg-btn" data-method="bullet">만기일시<small>이자만 내다 만기 상환</small></button>
-          </div>
-        </div>
-
-        <div class="field">
           <label class="field-label" for="extra">매월 추가 원금상환 <span class="field-hint">선택</span></label>
           <div class="input-wrap">
             <input type="number" id="extra" value="0" min="0" step="10" inputmode="numeric" />
@@ -502,13 +607,61 @@
         </div>
       </section>
 
-      <div>
-        <section class="card">
-          <div class="card-title">
-            <span>2. 상환 요약</span>
-            <span class="field-hint" id="methodLabel">원리금균등</span>
+      <section class="card" id="mbtiSection">
+        <div class="card-title">
+          <span>2. 나의 대출 성향 진단 <span class="field-hint" style="font-weight:600;">(대출 MBTI)</span></span>
+          <span class="field-hint">3문항 · 바로 결과</span>
+        </div>
+        <p class="note" style="margin:-4px 0 14px;">돈 관리 스타일과 보유 계획을 고르면 1번에 입력한 <b>대출 원금·금리·기간·DSR 그대로</b> 어울리는 상환방식을 추천합니다. 결과 카드 아래에서 <b>추천 방식을 바로 적용</b>할 수 있고, 적용하면 3번부터 모든 계산이 그 방식으로 바뀝니다.</p>
+
+        <div class="mbti-q">
+          <div class="mbti-q-label"><span class="qno">Q1</span>돈 관리 스타일</div>
+          <div class="mbti-opts">
+            <button type="button" class="mbti-opt active" data-q="q1" data-v="saving">빚부터 빨리 갚아야 안심<small>안정·절약파</small></button>
+            <button type="button" class="mbti-opt" data-q="q1" data-v="leverage">남는 돈은 투자·사업에 굴림<small>현금흐름·레버리지파</small></button>
+            <button type="button" class="mbti-opt" data-q="q1" data-v="budget">매달 똑같이 나가는 게 최고<small>계획·예산파</small></button>
           </div>
-          <div class="kpi-grid">
+        </div>
+
+        <div class="mbti-q">
+          <div class="mbti-q-label"><span class="qno">Q2</span>거주·보유 계획 <span class="field-hint">5번 보유기간과 연동</span></div>
+          <div class="mbti-opts">
+            <button type="button" class="mbti-opt" data-q="q2" data-v="move">3~7년 내 매도·갈아타기<small>이동·유연</small></button>
+            <button type="button" class="mbti-opt" data-q="q2" data-v="mid">10년 전후 보유<small>중기 보유</small></button>
+            <button type="button" class="mbti-opt" data-q="q2" data-v="life">만기까지 평생 실거주<small>장기 안정</small></button>
+          </div>
+        </div>
+
+        <div class="mbti-q">
+          <div class="mbti-q-label"><span class="qno">Q3</span>앞으로의 소득·부담 선호</div>
+          <div class="mbti-opts">
+            <button type="button" class="mbti-opt" data-q="q3" data-v="min">지금 당장 월 부담 최소화<small>현금흐름 우선</small></button>
+            <button type="button" class="mbti-opt active" data-q="q3" data-v="interest">초반에 더 내고 총 이자 아까기<small>이자 최소</small></button>
+            <button type="button" class="mbti-opt" data-q="q3" data-v="fixed">매달 동일한 금액 유지<small>예산 고정</small></button>
+          </div>
+        </div>
+
+        <div id="mbtiResult" class="mbti-result"></div>
+
+        <div class="method-pick" id="methodPick">
+          <div class="rec-head" style="margin-top:0;">이 상환방식으로 계산하기 <span class="field-hint" id="methodRecHint"></span></div>
+          <div class="seg" id="methodSeg">
+            <button type="button" class="seg-btn active" data-method="equal">원리금균등<small>매월 같은 금액</small><span class="rec-badge">추천</span></button>
+            <button type="button" class="seg-btn" data-method="equalP">원금균등<small>원금 고정·이자 감소</small><span class="rec-badge">추천</span></button>
+            <button type="button" class="seg-btn" data-method="step">체증식<small>원금 상환액이 매월 증가</small><span class="rec-badge">추천</span></button>
+            <button type="button" class="seg-btn" data-method="bullet">만기일시<small>이자만 내다 만기 상환</small><span class="rec-badge">추천</span></button>
+          </div>
+          <p class="hint" id="methodPickHint">방식을 누르면 3번 상환 요약부터 9번 종합평가까지 바로 다시 계산됩니다.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-title">
+        <span>3. 상환 요약</span>
+        <span class="field-hint" id="methodLabel">원리금균등</span>
+      </div>
+      <div class="kpi-grid">
             <div class="kpi">
               <div class="kpi-label">첫 달 상환액</div>
               <div class="kpi-value primary" id="kpiFirst">-</div>
@@ -536,13 +689,11 @@
             </div>
           </div>
           <div class="extra-box off" id="extraBox"></div>
-        </section>
-      </div>
-    </div>
+    </section>
 
     <section class="card">
       <div class="card-title">
-        <span>3. 4가지 상환방식 비교</span>
+        <span>4. 4가지 상환방식 비교</span>
         <span class="field-hint">원금·금리·기간·거치 동일 조건</span>
       </div>
       <div class="table-wrap">
@@ -565,7 +716,7 @@
 
     <section class="card">
       <div class="card-title">
-        <span>4. 예상 보유 기간(매도·대환) 시나리오</span>
+        <span>5. 예상 보유 기간(매도·대환) 시나리오</span>
         <span class="field-hint" id="holdLabel">5년 보유</span>
       </div>
       <p class="note" style="margin:-4px 0 10px;">집을 팔거나 갈아타기할 시점을 고르면 <b>그때까지 실제로 낸 원리금</b>과 <b>그때 갚아야 할 남은 원금</b>을 4가지 방식으로 비교합니다.</p>
@@ -612,7 +763,7 @@
 
     <section class="card">
       <div class="card-title">
-        <span>5. 연도별 원금·이자 추이</span>
+        <span>6. 연도별 원금·이자 추이</span>
         <span class="field-hint" id="chartMethodLabel"></span>
       </div>
 
@@ -634,7 +785,7 @@
 
     <section class="card">
       <div class="card-title">
-        <span>6. 상환 스케줄</span>
+        <span>7. 상환 스케줄</span>
         <span class="toggle" role="group" aria-label="스케줄 보기 전환">
           <button type="button" class="active" data-view="year">연도별</button>
           <button type="button" data-view="month">월별 상세</button>
@@ -651,7 +802,7 @@
 
     <section class="card">
       <div class="card-title">
-        <span>7. DSR(총부채원리금상환비율) 진단</span>
+        <span>8. DSR(총부채원리금상환비율) 진단</span>
         <span class="field-hint">부부합산 소득 기준</span>
       </div>
 
@@ -712,7 +863,7 @@
 
     <section class="card">
       <div class="card-title">
-        <span>8. 4가지 상환방식 비교분석 · 종합평가</span>
+        <span>9. 종합평가 — 상환방식 · LTV · DSR 통합 판정</span>
       </div>
 
       <div class="rank-grid" id="rankGrid"></div>
@@ -731,43 +882,6 @@
       </div>
     </section>
 
-    <section class="card">
-      <div class="card-title">
-        <span>9. 나의 대출 성향 진단 <span class="field-hint" style="font-weight:600;">(대출 MBTI)</span></span>
-        <span class="field-hint">3문항 · 바로 결과</span>
-      </div>
-      <p class="note" style="margin:-4px 0 14px;">돈 관리 스타일과 보유 계획을 고르면, 위에서 입력한 <b>원금·금리·보유기간·DSR 그대로</b> 어울리는 상환방식을 추천합니다.</p>
-
-      <div class="mbti-q">
-        <div class="mbti-q-label"><span class="qno">Q1</span>돈 관리 스타일</div>
-        <div class="mbti-opts">
-          <button type="button" class="mbti-opt active" data-q="q1" data-v="saving">빚부터 빨리 갚아야 안심<small>안정·절약파</small></button>
-          <button type="button" class="mbti-opt" data-q="q1" data-v="leverage">남는 돈은 투자·사업에 굴림<small>현금흐름·레버리지파</small></button>
-          <button type="button" class="mbti-opt" data-q="q1" data-v="budget">매달 똑같이 나가는 게 최고<small>계획·예산파</small></button>
-        </div>
-      </div>
-
-      <div class="mbti-q">
-        <div class="mbti-q-label"><span class="qno">Q2</span>거주·보유 계획 <span class="field-hint">4번 보유기간과 연동</span></div>
-        <div class="mbti-opts">
-          <button type="button" class="mbti-opt" data-q="q2" data-v="move">3~7년 내 매도·갈아타기<small>이동·유연</small></button>
-          <button type="button" class="mbti-opt" data-q="q2" data-v="mid">10년 전후 보유<small>중기 보유</small></button>
-          <button type="button" class="mbti-opt" data-q="q2" data-v="life">만기까지 평생 실거주<small>장기 안정</small></button>
-        </div>
-      </div>
-
-      <div class="mbti-q">
-        <div class="mbti-q-label"><span class="qno">Q3</span>앞으로의 소득·부담 선호</div>
-        <div class="mbti-opts">
-          <button type="button" class="mbti-opt" data-q="q3" data-v="min">지금 당장 월 부담 최소화<small>현금흐름 우선</small></button>
-          <button type="button" class="mbti-opt active" data-q="q3" data-v="interest">초반에 더 내고 총 이자 아까기<small>이자 최소</small></button>
-          <button type="button" class="mbti-opt" data-q="q3" data-v="fixed">매달 동일한 금액 유지<small>예산 고정</small></button>
-        </div>
-      </div>
-
-      <div id="mbtiResult" class="mbti-result"></div>
-    </section>
-
     <div class="cta-box">
       <p class="cta-text">💡 대출 갈아타기·중도상환 판단 기준은 블로그에 정리해 두었습니다.</p>
       <a class="cta-btn" href="https://blog.naver.com/heureumi_lab" target="_blank" rel="noopener">월급 밖 현금흐름 연구소 더 보기 →</a>
@@ -775,6 +889,8 @@
 
     <p class="note">
       ※ <b>체증식은 매월 원금 상환액이 일정하게 늘어나는 선형 체증식 기준</b>입니다(금융사·상품별 체증률에 따라 소폭 차이 가능).
+      집 가격 모드의 부대비용 2.0%는 취득세·중개보수·등기비를 아우른 <b>참고 추산치</b>이며, 실제 금액은 취득가액·주택 수·지역에 따라 달라집니다.
+      LTV 70%·DSR 40% 한도는 규제지역·생애최초·상품별 우대에 따라 달라지므로 실제 한도는 금융기관 심사로 확인하세요.
       모든 결과는 입력한 조건에 따른 단순 시뮬레이션이며, 실제 금융사의 원 단위 절사·반올림, 인지세·중도상환수수료 등은 반영되지 않습니다.
       대출 실행 전에는 금융기관의 실제 상환 스케줄표를 확인하세요.
     </p>
@@ -859,6 +975,88 @@
       const bal = n > 0 ? r.rows[n - 1].bal : P;
       return { n: n, pay: pay, interest: interest, principal: principal, balance: bal, avg: n > 0 ? pay / n : 0 };
     }
+
+    /* ===== 집 가격 · 내 자산 · LTV 연동 ===== */
+    const HOUSE_COST_PCT = 2.0; /* 취득세·중개보수·등기비 등 참고 추산치(%) */
+
+    function houseCostOf(price, costMode, costManual, pctRate) {
+      const p = Math.max(0, price || 0);
+      const r = (typeof pctRate === 'number') ? pctRate : HOUSE_COST_PCT;
+      if (costMode === 'pct') return p * r / 100;
+      if (costMode === 'manual') return Math.max(0, costManual || 0);
+      return 0;
+    }
+
+    function houseNeed(price, assets, cost) {
+      return Math.max(0, Math.max(0, price || 0) + Math.max(0, cost || 0) - Math.max(0, assets || 0));
+    }
+
+    function ltvOf(need, price) {
+      return price > 0 ? (Math.max(0, need || 0) / price * 100) : 0;
+    }
+
+    function ltvBand(ltv) {
+      if (!(ltv > 70)) return ltv > 60 ? 'normal' : 'safe';
+      return 'warn';
+    }
+
+    function ltvBandText(ltv) {
+      if (ltv <= 60) return '안정 (60% 이하)';
+      if (ltv <= 70) return '일반 주담대권 (60~70%)';
+      return '주의 (70% 초과)';
+    }
+
+    function loanLimitByLtv(price, ltvPct) {
+      return Math.max(0, price || 0) * (ltvPct || 70) / 100;
+    }
+
+    /* 첫 12개월 원리금 합계 */
+    function annualPayFirst(P, ratePct, months, deferMonths, method) {
+      const r = buildSchedule(P, ratePct, months, deferMonths, method, 0);
+      let a = 0;
+      const n = Math.min(12, r.rows.length);
+      for (let j = 0; j < n; j++) a += r.rows[j].pay;
+      return a;
+    }
+
+    /* DSR 기준으로 가능한 최대 원금 (연간 원리금 <= 연소득*DSR% - 기존 연 원리금) */
+    function loanLimitByDsr(incomeAnnual, existingAnnual, dsrPct, ratePct, months, deferMonths, method) {
+      if (!(incomeAnnual > 0)) return null;
+      const cap = incomeAnnual * (dsrPct || 40) / 100 - Math.max(0, existingAnnual || 0);
+      if (cap <= 0) return 0;
+      let lo = 0;
+      let hi = Math.max(1e8, incomeAnnual * 5);
+      let guard = 0;
+      while (annualPayFirst(hi, ratePct, months, deferMonths, method) <= cap && guard < 40) {
+        lo = hi; hi *= 2; guard++;
+      }
+      for (let k = 0; k < 70; k++) {
+        const mid = (lo + hi) / 2;
+        if (annualPayFirst(mid, ratePct, months, deferMonths, method) <= cap) lo = mid;
+        else hi = mid;
+      }
+      return lo;
+    }
+
+    /* LTV 한도와 DSR 한도 중 실제 가능한 금액과 병목 */
+    function loanLimitReal(price, incomeAnnual, existingAnnual, dsrPct, ltvPct, ratePct, months, deferMonths, method) {
+      const byLtv = loanLimitByLtv(price, ltvPct);
+      const byDsr = loanLimitByDsr(incomeAnnual, existingAnnual, dsrPct, ratePct, months, deferMonths, method);
+      const real = (byDsr === null) ? byLtv : Math.min(byLtv, byDsr);
+      return {
+        byLtv: byLtv,
+        byDsr: byDsr,
+        real: real,
+        bottleneck: (byDsr !== null && byDsr < byLtv) ? 'dsr' : 'ltv'
+      };
+    }
+
+    /* 내 자산 + 실제 가능 대출금으로 필요 자금(집값+부대비용)을 충당할 수 있는지 */
+    function purchaseCheck(price, assets, cost, realLimit) {
+      const total = Math.max(0, price || 0) + Math.max(0, cost || 0);
+      const avail = Math.max(0, assets || 0) + Math.max(0, realLimit || 0);
+      return { total: total, avail: avail, gap: Math.max(0, total - avail), ok: avail + 0.5 >= total };
+    }
     /* ==== CORE END ==== */
 
     const METHODS = { equal: '원리금균등', equalP: '원금균등', step: '체증식', bullet: '만기일시' };
@@ -869,6 +1067,12 @@
       incomeSelf: '0', incomeSpouse: '0', debtExisting: '0'
     };
     const KEY = function (k) { return 'loan_' + k; };
+    /* 집 가격·내 자산은 개별 키로 저장한다(로드 시 서로 덮어쓰지 않도록) */
+    const HOUSE_KEYS = {
+      price: 'loan_house_price', assets: 'loan_house_assets',
+      cost: 'loan_house_cost', manual: 'loan_house_cost_manual', mode: 'loan_input_mode'
+    };
+    const HOUSE_DEFAULTS = { price: '50000', assets: '20000', manual: '0' };
 
     let curMethod = 'equal';
     let schedView = 'year';
@@ -880,6 +1084,9 @@
     let mbtiQ1 = 'saving';
     let mbtiQ2 = 'move';
     let mbtiQ3 = 'interest';
+    let inputMode = 'house';
+    let houseCostMode = 'none';
+    let manualPrincipalWon = 300000000;
 
     function el(id) { return document.getElementById(id); }
     function val(id) { return el(id).value; }
@@ -929,7 +1136,126 @@
     function lastPay(r) { return r.rows.length ? r.rows[r.rows.length - 1].pay : 0; }
     function payAt(r, idx) { return r.rows.length ? r.rows[Math.min(idx, r.rows.length - 1)].pay : 0; }
 
+    /* ---------- 집 가격·내 자산 입력 UI ---------- */
+    function houseState() {
+      const price = Math.max(0, num('housePrice')) * 10000;
+      const assets = Math.max(0, num('houseAssets')) * 10000;
+      const manual = Math.max(0, num('houseCostManual')) * 10000;
+      const cost = houseCostOf(price, houseCostMode, manual);
+      const need = houseNeed(price, assets, cost);
+      return { price: price, assets: assets, costMode: houseCostMode, cost: cost, need: need, ltv: ltvOf(need, price) };
+    }
+
+    function setHouseCostUI() {
+      el('costManualWrap').style.display = houseCostMode === 'manual' ? 'flex' : 'none';
+      document.querySelectorAll('.seg-btn[data-cost]').forEach(function (b) {
+        b.classList.toggle('active', b.dataset.cost === houseCostMode);
+      });
+    }
+
+    function setModeUI() {
+      el('housePanel').classList.toggle('hidden', inputMode !== 'house');
+      document.querySelectorAll('.mode-tab[data-mode]').forEach(function (b) {
+        b.classList.toggle('active', b.dataset.mode === inputMode);
+      });
+      el('principal').readOnly = inputMode === 'house';
+      el('principalUnit').disabled = inputMode === 'house';
+      el('principalPresets').classList.toggle('hidden', inputMode === 'house');
+      el('principalModeHint').textContent = inputMode === 'house' ? '집 가격·자산에서 자동 계산' : '직접 입력';
+      setHouseCostUI();
+    }
+
+    /* 집 가격·자산 → 필요 대출금을 원금 입력칸에 자동 반영 */
+    function applyHouseToPrincipal() {
+      const h = houseState();
+      const unit = val('principalUnit') || 'man';
+      const pv = unit === 'man' ? Math.round(h.need / 10000) : Math.round(h.need);
+      el('principal').value = String(pv);
+      return h;
+    }
+
+    function syncHouseBtns() {
+      const pv = num('housePrice');
+      document.querySelectorAll('.preset-btn[data-hprice]').forEach(function (b) {
+        b.classList.toggle('active', parseFloat(b.dataset.hprice) === pv);
+      });
+      const av = num('houseAssets');
+      document.querySelectorAll('.preset-btn[data-hasset]').forEach(function (b) {
+        b.classList.toggle('active', parseFloat(b.dataset.hasset) === av);
+      });
+    }
+
+    function setInputMode(mode) {
+      if (mode !== 'house' && mode !== 'principal') return;
+      if (mode === inputMode) return;
+      if (mode === 'principal') {
+        const unit = val('principalUnit') || 'man';
+        el('principal').value = unit === 'man'
+          ? String(Math.round(manualPrincipalWon / 10000))
+          : String(Math.round(manualPrincipalWon));
+      }
+      inputMode = mode;
+      localStorage.setItem(HOUSE_KEYS.mode, mode);
+      setModeUI();
+      render();
+    }
+
+    function renderHouse(s) {
+      const h = houseState();
+      el('housePriceHint').textContent = koAmt(h.price);
+      el('houseAssetsHint').textContent = h.price > 0
+        ? koAmt(h.assets) + ' · 집값의 ' + pct(h.assets / h.price * 100)
+        : koAmt(h.assets);
+      el('costHint').textContent = h.costMode === 'none'
+        ? '부대비용 0원 (미포함) · 약 ' + HOUSE_COST_PCT.toFixed(1) + '% 포함 시 ' + koAmt(h.price * HOUSE_COST_PCT / 100)
+        : '부대비용 ' + koAmt(h.cost) + (h.costMode === 'pct'
+          ? ' (집값의 ' + HOUSE_COST_PCT.toFixed(1) + '% 자동 추산)'
+          : ' (직접 입력)') + ' · 참고 추산치입니다';
+      el('houseHint').textContent = '바꾸면 대출 원금이 자동으로 맞춰집니다';
+
+      const income = (Math.max(0, num('incomeSelf')) + Math.max(0, num('incomeSpouse'))) * 10000;
+      const existing = Math.max(0, num('debtExisting')) * 10000;
+      const lim = loanLimitReal(h.price, income, existing, 40, 70, s.rate, s.months, s.defer, s.method);
+      const pc = purchaseCheck(h.price, h.assets, h.cost, lim.real);
+      const band = ltvBand(h.ltv);
+      const bandTxt = band === 'safe' ? '60% 이하 · 안정'
+        : (band === 'normal' ? '60~70% · 일반 주담대권' : '70% 초과 · 주의');
+      const fillW = Math.min(100, Math.max(0, h.ltv));
+
+      let rows = '';
+      rows += '<div class="impact-row"><span class="k">사려는 집 가격</span><span class="v">' + koAmt(h.price) + '</span></div>';
+      rows += '<div class="impact-row"><span class="k">부대비용 (취득세·중개·등기)</span><span class="v">' + koAmt(h.cost) + '</span></div>';
+      rows += '<div class="impact-row"><span class="k">내 보유 자산</span><span class="v">− ' + koAmt(h.assets) + '</span></div>';
+      rows += '<div class="impact-row"><span class="k">LTV 70% 한도</span><span class="v">' + koAmt(lim.byLtv) + '</span></div>';
+      rows += '<div class="impact-row"><span class="k">DSR 40% 한도</span><span class="v">' +
+        (lim.byDsr === null ? '연봉 입력 시 계산' : koAmt(lim.byDsr)) + '</span></div>';
+      rows += '<div class="impact-row"><span class="k">실제 가능 대출 한도 (' +
+        (lim.bottleneck === 'dsr' ? 'DSR 병목' : 'LTV 병목') + ')</span><span class="v"><b>' + koAmt(lim.real) + '</b></span></div>';
+
+      el('fundsBox').innerHTML =
+        '<div class="funds-head">' +
+          '<div><div class="funds-k">필요 대출금 (집 가격 + 부대비용 − 내 자산)</div>' +
+          '<div class="funds-v">' + koAmt(h.need) + '</div></div>' +
+          '<span class="ltv-badge ' + band + '">LTV ' + pct(h.ltv) + ' · ' + bandTxt + '</span>' +
+        '</div>' +
+        '<div class="ltv-bar"><div class="ltv-fill ' + band + '" style="width:' + fillW.toFixed(1) + '%"></div>' +
+          '<div class="ltv-mark" style="left:60%"></div><div class="ltv-mark" style="left:70%"></div></div>' +
+        '<div class="ltv-cap"><span>0%</span><span>60% 안정</span><span>70% 한도</span><span>100%</span></div>' +
+        '<div class="impact">' + rows + '</div>' +
+        '<div class="buy-line ' + (pc.ok ? 'ok' : 'no') + '">' +
+          (pc.ok
+            ? '✅ 이 집을 살 수 있습니다 — 내 자산 ' + koAmt(h.assets) + ' + 가능 대출 ' + koAmt(lim.real) + ' = ' + koAmt(pc.avail) + ' ≥ 필요 자금 ' + koAmt(pc.total)
+            : '⚠️ ' + koAmt(pc.gap) + ' 부족합니다 — 내 자산 ' + koAmt(h.assets) + ' + 가능 대출 ' + koAmt(lim.real) + ' = ' + koAmt(pc.avail) + ' < 필요 자금 ' + koAmt(pc.total)) +
+          '<small>' + (lim.byDsr === null
+            ? '연봉을 입력하면 DSR 40% 한도까지 함께 따져 실제 가능 금액을 보여줍니다.'
+            : 'LTV 70%(' + koAmt(lim.byLtv) + ')와 DSR 40%(' + koAmt(lim.byDsr) + ') 중 작은 값이 실제 한도입니다.') +
+          ' · LTV = 필요 대출금 ÷ 집 가격</small>' +
+        '</div>';
+    }
+
     function render() {
+      setModeUI();
+      if (inputMode === 'house') applyHouseToPrincipal();
       const s = currentState();
 
       el('methodLabel').textContent = METHODS[s.method];
@@ -943,6 +1269,9 @@
       syncHoldUI(s);
       syncMbtiQ2(s);
       setMbtiButtons();
+      setMethodButtons();
+      syncMethodRec(s);
+      if (inputMode === 'house') renderHouse(s);
 
       if (!(s.P > 0)) {
         ['kpiFirst', 'kpiLast', 'kpiInterest', 'kpiTotal', 'kpiRatio'].forEach(function (id) {
@@ -1474,9 +1803,7 @@
       var condTxt = full ? '만기까지 보유' : periodTxt + ' 보유';
       var balLbl = full ? '만기 시점 잔액' : periodTxt + ' 뒤 남은 잔액';
 
-      var recKey = t.method;
-      if (key === 'lever' && M <= 36) recKey = 'bullet';
-      if (key === 'mover') recKey = M <= 60 ? 'step' : 'equal';
+      var recKey = recKeyFor(s);
 
       var rec = holdStats(cmp[recKey], M, s.P);
       var eqS = holdStats(cmp.equal, M, s.P);
@@ -1590,7 +1917,7 @@
           ? '총 이자 최소 ' + METHODS[winInt] + '(' + koAmt(cmp[winInt].totalInterest) + ')'
           : '누적 이자 차이가 ' + koAmt(hEqS.interest - hEqPS.interest) + '에 그치고, 그때 잔액은 원금균등 ' +
             koAmt(hEqPS.balance) + ' / 원리금균등 ' + koAmt(hEqS.balance)) +
-        '</b> — 4번 시나리오 표에서 시점별 숫자를 확인하세요.</li>';
+        '</b> — 5번 시나리오 표에서 시점별 숫자를 확인하세요.</li>';
       evalHtml += '<li><span class="pill p1">이자 최소</span><b>총 이자를 가장 아끼려면 원금균등</b> — 총 이자 ' +
         koAmt(cmp.equalP.totalInterest) + '(원리금균등 대비 <b>' + koAmt(eqPvsEq) + ' 절약</b>). ' +
         '다만 첫 달 ' + won(eqPFirst) + '으로 원리금균등(' + won(eqFirst) + ')보다 ' + koAmt(eqPFirst - eqFirst) +
@@ -1621,6 +1948,26 @@
           '연소득 대비 연간 원리금 비중이 낮을수록 대출 한도·추가 대출 여력이 커집니다.</li>';
       }
       el('evalList').innerHTML = evalHtml;
+
+      /* --- 집·자산 연동(LTV·자금 갭) 종합평가 --- */
+      if (inputMode === 'house') {
+        const hL = houseState();
+        const debtL = Math.max(0, num('debtExisting')) * 10000;
+        const limL = loanLimitReal(hL.price, inc, debtL, 40, 70, s.rate, s.months, s.defer, s.method);
+        const pcL = purchaseCheck(hL.price, hL.assets, hL.cost, limL.real);
+        const bandL = ltvBand(hL.ltv);
+        evalHtml += '<li><span class="pill ' + (bandL === 'warn' ? 'p3' : 'p1') + '">LTV · 자금</span><b>집 ' + koAmt(hL.price) +
+          ' · 내 자산 ' + koAmt(hL.assets) + ' → 필요 대출금 ' + koAmt(hL.need) + ' (LTV ' + pct(hL.ltv) + ' · ' +
+          ltvBandText(hL.ltv) + ')</b> — ' +
+          (pcL.ok
+            ? '내 자산 + 실제 가능 대출 ' + koAmt(pcL.avail) + '로 필요 자금 ' + koAmt(pcL.total) + '을 충당할 수 있습니다.'
+            : '내 자산 + 실제 가능 대출 ' + koAmt(pcL.avail) + '로는 필요 자금 ' + koAmt(pcL.total) + '에 <b>' + koAmt(pcL.gap) + ' 부족</b>합니다.') +
+          ' 실제 한도는 ' + (limL.bottleneck === 'dsr'
+            ? 'DSR 40%(' + koAmt(limL.byDsr) + ')가 LTV 70%(' + koAmt(limL.byLtv) + ')보다 작아 <b>DSR이 병목</b>'
+            : 'LTV 70%(' + koAmt(limL.byLtv) + ')가 병목' +
+              (limL.byDsr === null ? ' (연봉을 입력하면 DSR 한도도 함께 따집니다)' : ' (DSR 40% 한도 ' + koAmt(limL.byDsr) + ')')) + '입니다.</li>';
+        el('evalList').innerHTML = evalHtml;
+      }
 
       /* --- 이런 분께 추천 --- */
       const hM5 = Math.min(60, s.months);
@@ -1674,6 +2021,18 @@
       } else {
         verdict += '현재 조건은 이자 부담이 ' + pct(grade) + ' 수준으로, 상환방식 선택보다 금리·기간 조건의 영향이 더 큽니다.';
       }
+      if (inputMode === 'house') {
+        const hV = houseState();
+        const debtV = Math.max(0, num('debtExisting')) * 10000;
+        const limV = loanLimitReal(hV.price, inc, debtV, 40, 70, s.rate, s.months, s.defer, s.method);
+        const pcV = purchaseCheck(hV.price, hV.assets, hV.cost, limV.real);
+        verdict += ' <b>자금(LTV)</b>은 집 ' + koAmt(hV.price) + ' 대비 필요 대출금 ' + koAmt(hV.need) +
+          '로 LTV ' + pct(hV.ltv) + '(' + ltvBandText(hV.ltv) + ')이고, ' +
+          (pcV.ok
+            ? '실제 가능 한도 ' + koAmt(limV.real) + '까지 받으면 이 집을 살 수 있습니다.'
+            : '실제 가능 한도 ' + koAmt(limV.real) + '로는 ' + koAmt(pcV.gap) + ' 부족합니다.') +
+          ' (병목: ' + (limV.bottleneck === 'dsr' ? 'DSR 40%' : 'LTV 70%') + ')';
+      }
       el('verdictBox').innerHTML = '<div class="v-head">🧭 이번 조건 종합 판정</div>' + verdict;
 
       /* --- 거치·금리 영향 --- */
@@ -1700,6 +2059,12 @@
 
     /* ---------- 저장 / 복원 ---------- */
     function saveField(k) {
+      if (k === 'principal') {
+        /* 집 가격 모드의 자동 계산값은 사용자가 입력한 원금이 아니므로 저장하지 않는다 */
+        if (inputMode === 'house') return;
+        const pv = Math.max(0, num('principal'));
+        manualPrincipalWon = val('principalUnit') === 'won' ? pv : pv * 10000;
+      }
       const v = el(k).value;
       if (v === '' || v === null) localStorage.removeItem(KEY(k));
       else localStorage.setItem(KEY(k), v);
@@ -1739,6 +2104,26 @@
       }
       lastPUnit = el('principalUnit').value;
       lastTUnit = el('termUnit').value;
+
+      /* 집 가격 · 내 자산: 키별 저장값이 있을 때만 덮어쓴다 */
+      const hp = localStorage.getItem(HOUSE_KEYS.price);
+      el('housePrice').value = (hp !== null && hp !== '') ? hp : HOUSE_DEFAULTS.price;
+      const ha = localStorage.getItem(HOUSE_KEYS.assets);
+      el('houseAssets').value = (ha !== null && ha !== '') ? ha : HOUSE_DEFAULTS.assets;
+      const hm = localStorage.getItem(HOUSE_KEYS.manual);
+      el('houseCostManual').value = (hm !== null && hm !== '') ? hm : HOUSE_DEFAULTS.manual;
+      const hc = localStorage.getItem(HOUSE_KEYS.cost);
+      houseCostMode = (hc === 'pct' || hc === 'manual' || hc === 'none') ? hc : 'none';
+      const im = localStorage.getItem(HOUSE_KEYS.mode);
+      inputMode = im === 'principal' ? 'principal' : 'house';
+
+      const pvNow = parseFloat(el('principal').value);
+      if (isFinite(pvNow)) {
+        manualPrincipalWon = (el('principalUnit').value === 'won') ? pvNow : pvNow * 10000;
+      }
+
+      setModeUI();
+      syncHouseBtns();
       setMethodButtons();
       setLimitButtons();
       setMbtiButtons();
@@ -1750,9 +2135,29 @@
       });
     }
 
+    /* 성향·보유기간 기준 추천 상환방식 */
+    function recKeyFor(s) {
+      const key = mbtiType();
+      const M = holdMonths(s);
+      let recKey = MBTI_TYPES[key].method;
+      if (key === 'lever' && M <= 36) recKey = 'bullet';
+      if (key === 'mover') recKey = M <= 60 ? 'step' : 'equal';
+      return recKey;
+    }
+
+    function syncMethodRec(s) {
+      const rec = recKeyFor(s);
+      const M = holdMonths(s);
+      const periodTxt = M >= s.months ? '만기까지 보유' : monthsText(M) + ' 보유';
+      el('methodRecHint').textContent = '추천 ' + METHODS[rec] + ' · ' + MBTI_TYPES[mbtiType()].name + ' 성향 + ' + periodTxt + ' 기준';
+    }
+
     function setMethodButtons() {
+      let rec = null;
+      try { rec = recKeyFor(currentState()); } catch (e) { rec = null; }
       document.querySelectorAll('.seg-btn[data-method]').forEach(function (b) {
         b.classList.toggle('active', b.dataset.method === curMethod);
+        b.classList.toggle('is-rec', b.dataset.method === rec);
       });
     }
 
@@ -1861,6 +2266,54 @@
       });
     });
 
+    /* ---------- 입력 방식 · 집 가격·자산 이벤트 ---------- */
+    document.querySelectorAll('.mode-tab[data-mode]').forEach(function (btn) {
+      btn.addEventListener('click', function () { setInputMode(btn.dataset.mode); });
+    });
+
+    const HOUSE_INPUTS = [
+      { id: 'housePrice', key: HOUSE_KEYS.price },
+      { id: 'houseAssets', key: HOUSE_KEYS.assets },
+      { id: 'houseCostManual', key: HOUSE_KEYS.manual }
+    ];
+    HOUSE_INPUTS.forEach(function (f) {
+      const e = el(f.id);
+      const onEdit = function () {
+        localStorage.setItem(f.key, el(f.id).value);
+        syncHouseBtns();
+        render();
+      };
+      e.addEventListener('input', onEdit);
+      e.addEventListener('change', onEdit);
+    });
+
+    document.querySelectorAll('.preset-btn[data-hprice]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        el('housePrice').value = btn.dataset.hprice;
+        localStorage.setItem(HOUSE_KEYS.price, btn.dataset.hprice);
+        syncHouseBtns();
+        render();
+      });
+    });
+
+    document.querySelectorAll('.preset-btn[data-hasset]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        el('houseAssets').value = btn.dataset.hasset;
+        localStorage.setItem(HOUSE_KEYS.assets, btn.dataset.hasset);
+        syncHouseBtns();
+        render();
+      });
+    });
+
+    document.querySelectorAll('.seg-btn[data-cost]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        houseCostMode = btn.dataset.cost;
+        localStorage.setItem(HOUSE_KEYS.cost, houseCostMode);
+        setHouseCostUI();
+        render();
+      });
+    });
+
     /* ---------- 보유 기간 이벤트 ---------- */
     document.querySelectorAll('.preset-btn[data-hold]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -1913,6 +2366,18 @@
         el(k).value = DEFAULTS[k];
         localStorage.removeItem(KEY(k));
       });
+      inputMode = 'house';
+      houseCostMode = 'none';
+      localStorage.removeItem(HOUSE_KEYS.mode);
+      localStorage.removeItem(HOUSE_KEYS.price);
+      localStorage.removeItem(HOUSE_KEYS.assets);
+      localStorage.removeItem(HOUSE_KEYS.cost);
+      localStorage.removeItem(HOUSE_KEYS.manual);
+      el('housePrice').value = HOUSE_DEFAULTS.price;
+      el('houseAssets').value = HOUSE_DEFAULTS.assets;
+      el('houseCostManual').value = HOUSE_DEFAULTS.manual;
+      manualPrincipalWon = 300000000;
+      syncHouseBtns();
       el('stressRate').value = '0';
       localStorage.removeItem(KEY('stressRate'));
       dsrLimit = 40;
