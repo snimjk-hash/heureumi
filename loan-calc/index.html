@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>통합 대출 상환·이자 계산기</title>
-  <meta name="description" content="사려는 집 가격과 내 자산으로 필요 대출금·LTV·매수 가능 금액을 자동 계산하고, 대출 성향 진단으로 원리금균등·원금균등·체증식·만기일시 4가지 상환방식 중 하나를 골라 비교하는 무료 대출 계산기입니다. 보유 기간(매도·대환 시점)별 누적 이자·남은 잔액, 거치기간·추가상환·금리 스트레스, 부부합산 DSR(40%·50%)까지 한 번에 계산합니다." />
+  <meta name="description" content="사려는 집 가격·내 자산과 지역(수도권 비규제·규제지역·지방 비규제)·차주 유형(일반·생애최초·서민실수요)으로 LTV 한도와 집값 구간별 금액 상한(6억·4억·2억), 매수 가능 금액을 자동 계산하는 무료 대출 계산기입니다. 원리금균등·원금균등·체증식·만기일시 4가지 상환방식 비교, 보유 기간별 누적 이자·남은 잔액, 거치기간·추가상환·금리 스트레스, 부부합산 DSR(40%·50%)까지 한 번에 계산합니다." />
   <meta name="theme-color" content="#1E6BFF" />
   <link rel="icon" href="../heoreumi.jpg" />
   <link rel="canonical" href="https://snimjk-hash.github.io/heureumi/loan-calc/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="통합 대출 상환·이자 계산기" />
-  <meta property="og:description" content="집 가격·내 자산으로 필요 대출금과 LTV(매수 가능 금액)를 자동 계산하고, 대출 성향 추천으로 상환방식을 고른 뒤 4방식 비교·보유 기간별 잔액·DSR까지 무료로 계산합니다." />
+  <meta property="og:description" content="지역·차주 유형별 LTV와 집값 구간별 금액 상한(6억·4억·2억)까지 반영해 필요 대출금과 매수 가능 금액을 자동 계산하고, 4가지 상환방식·보유 기간별 잔액·DSR을 무료로 계산합니다." />
   <meta property="og:url" content="https://snimjk-hash.github.io/heureumi/loan-calc/" />
   <meta property="og:image" content="https://snimjk-hash.github.io/heureumi/heoreumi.jpg" />
   <meta property="og:site_name" content="월급 밖 현금흐름 연구소" />
@@ -141,6 +141,12 @@
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .hint { margin-top: 6px; font-size: 11.5px; color: var(--muted); }
+    .hint.warn { color: var(--warn); font-weight: 700; }
+    .hint b { color: var(--text); }
+    .cap-tag {
+      display: inline-block; font-size: 10.5px; font-weight: 800; padding: 1px 7px; border-radius: 999px;
+      background: var(--primary-soft); color: var(--primary); margin-left: 4px; white-space: nowrap;
+    }
 
     .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .seg-btn {
@@ -471,7 +477,7 @@
       <div>
         <span class="badge">월급 밖 현금흐름 연구소</span>
         <h1>통합 대출 상환·이자 계산기</h1>
-        <p class="subtitle">집 가격·내 자산으로 필요 대출금과 LTV를 자동 계산하고, 성향 진단으로 상환방식을 고른 뒤 원리금균등·원금균등·체증식·만기일시 4방식과 매도·대환 시점별 시나리오, 부부합산 DSR까지 한 번에 진단합니다.</p>
+        <p class="subtitle">집 가격·내 자산·지역(수도권/규제지역/지방)·차주 유형으로 필요 대출금과 LTV·집값 구간 한도를 자동 계산하고, 성향 진단으로 상환방식을 고른 뒤 원리금균등·원금균등·체증식·만기일시 4방식과 매도·대환 시점별 시나리오, 부부합산 DSR까지 한 번에 진단합니다.</p>
       </div>
     </header>
 
@@ -489,6 +495,26 @@
 
         <div class="house-panel" id="housePanel">
           <div class="hp-head"><span>🏠 사려는 집 · 내 자산</span><span class="field-hint" id="houseHint">바꾸면 대출 원금이 자동으로 맞춰집니다</span></div>
+
+          <div class="field">
+            <div class="field-label">지역 <span class="field-hint" id="regionLtvHint">LTV 70%</span></div>
+            <div class="seg seg-3" id="regionSeg">
+              <button type="button" class="seg-btn active" data-region="metro">수도권 비규제<small>6억·4억·2억 상한</small></button>
+              <button type="button" class="seg-btn" data-region="regulated">규제지역<small>서울·경기 주요</small></button>
+              <button type="button" class="seg-btn" data-region="local">지방 비규제<small>생애최초 80%</small></button>
+            </div>
+            <div class="hint" id="regionHint">규제지역 = 서울 전역 + 경기 15곳(과천·광명·성남·수원 일부·안양 동안·용인 수지/기흥·의왕·하남·동탄·구리 등)</div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">차주 유형 <span class="field-hint" id="borrowerHint">부부합산 9천만·8억 이하</span></div>
+            <div class="seg seg-3" id="borrowerSeg">
+              <button type="button" class="seg-btn active" data-borrower="general">일반 무주택<small>1주택 처분조건 포함</small></button>
+              <button type="button" class="seg-btn" data-borrower="first">생애최초<small>구입자</small></button>
+              <button type="button" class="seg-btn" data-borrower="breadwin">서민·실수요자<small>9천만·8억 이하</small></button>
+            </div>
+            <div class="hint" id="ltvPolicyHint">수도권 LTV: 일반 70% · 생애최초 70% · 서민·실수요 70%</div>
+          </div>
 
           <div class="field">
             <label class="field-label" for="housePrice">사려는 집 가격 (매매가)</label>
@@ -890,7 +916,8 @@
     <p class="note">
       ※ <b>체증식은 매월 원금 상환액이 일정하게 늘어나는 선형 체증식 기준</b>입니다(금융사·상품별 체증률에 따라 소폭 차이 가능).
       집 가격 모드의 부대비용 2.0%는 취득세·중개보수·등기비를 아우른 <b>참고 추산치</b>이며, 실제 금액은 취득가액·주택 수·지역에 따라 달라집니다.
-      LTV 70%·DSR 40% 한도는 규제지역·생애최초·상품별 우대에 따라 달라지므로 실제 한도는 금융기관 심사로 확인하세요.
+      LTV 한도는 <b>2026년 금융위 10·15 대책·2026.07 규제지역 확대</b> 기준을 적용합니다 — 수도권 비규제 70%, 규제지역 일반 40%·생애최초 70%·서민·실수요 60%, 지방 비규제 일반 70%·생애최초 80%. 수도권·규제지역은 집값 15억 이하 6억, 15억 초과~25억 이하 4억, 25억 초과 2억의 <b>금액 상한</b>을 함께 보고, 지방 비규제는 금액 상한이 없습니다(LTV·DSR만).
+      규제지역은 서울 전역 + 경기 15곳(과천·광명·성남·수원 일부·안양 동안·용인 수지/기흥·의왕·하남·동탄·구리 등)이며, 서민·실수요 우대는 부부합산 연소득 9천만원·집값 8억원 이하일 때만 적용됩니다. 실제 한도는 금융기관 심사로 확인하세요.
       모든 결과는 입력한 조건에 따른 단순 시뮬레이션이며, 실제 금융사의 원 단위 절사·반올림, 인지세·중도상환수수료 등은 반영되지 않습니다.
       대출 실행 전에는 금융기관의 실제 상환 스케줄표를 확인하세요.
     </p>
@@ -1010,6 +1037,70 @@
       return Math.max(0, price || 0) * (ltvPct || 70) / 100;
     }
 
+    /* ===== 지역·차주별 LTV · 집값 구간별 금액 상한 =====
+       2026 금융위 10·15 대책 + 2026.07 규제지역 확대 기준.
+       집값 구간 상한(6억/4억/2억)은 수도권 비규제·규제지역에 함께 적용하고,
+       지방 비규제는 금액 상한 없이 LTV·DSR만 적용한다. */
+    const REGION_LABEL = {
+      metro: '수도권 비규제', regulated: '규제지역', local: '지방 비규제'
+    };
+    const BORROWER_LABEL = {
+      general: '일반 무주택·1주택 처분조건', first: '생애최초', breadwin: '서민·실수요'
+    };
+    const LTV_TABLE = {
+      metro: { general: 70, first: 70, breadwin: 70 },
+      regulated: { general: 40, first: 70, breadwin: 60 },
+      local: { general: 70, first: 80, breadwin: 70 }
+    };
+    const CAP_LIMIT = { under15: 600000000, under25: 400000000, over25: 200000000 };
+
+    function ltvRateOf(region, borrower) {
+      const t = LTV_TABLE[region] || LTV_TABLE.metro;
+      return t[borrower] || t.general;
+    }
+
+    /* 서민·실수요 요건: 부부합산 연소득 9천만원 이하 + 집값 8억원 이하 */
+    function breadwinEligible(incomeAnnual, price) {
+      return (Math.max(0, incomeAnnual || 0) <= 90000000 + 1) && (Math.max(0, price || 0) <= 800000000 + 1);
+    }
+
+    /* 실제 적용 LTV: 규제지역 서민·실수요가 요건을 넘으면 일반(40%)으로 되돌린다 */
+    function effectiveLtv(region, borrower, incomeAnnual, price) {
+      const base = ltvRateOf(region, borrower);
+      if (region === 'regulated' && borrower === 'breadwin' && !breadwinEligible(incomeAnnual, price)) {
+        return { rate: ltvRateOf('regulated', 'general'), base: base, reduced: true };
+      }
+      return { rate: base, base: base, reduced: false };
+    }
+
+    /* 집값 구간별 금액 상한: 지방 비규제는 null(무제한) */
+    function loanLimitByCap(price, region) {
+      if (region === 'local') return null;
+      const p = Math.max(0, price || 0);
+      if (p <= 1500000000) return CAP_LIMIT.under15;
+      if (p <= 2500000000) return CAP_LIMIT.under25;
+      return CAP_LIMIT.over25;
+    }
+
+    function capBandText(price, region) {
+      if (region === 'local') return '지방 비규제 · 금액 상한 없음 (LTV·DSR만 적용)';
+      const p = Math.max(0, price || 0);
+      if (p <= 1500000000) return '집값 15억 이하 · 상한 6억';
+      if (p <= 2500000000) return '집값 15억 초과~25억 이하 · 상한 4억';
+      return '집값 25억 초과 · 상한 2억';
+    }
+
+    function eokText(wonAmt) {
+      return (Math.round((wonAmt || 0) / 1e8 * 10) / 10).toLocaleString('ko-KR') + '억';
+    }
+
+    /* 병목 표시 문구 */
+    function bottleneckText(lim, region, borrower) {
+      if (lim.bottleneck === 'dsr') return 'DSR 40%';
+      if (lim.bottleneck === 'cap') return '집값 구간 상한 ' + eokText(lim.byCap);
+      return (REGION_LABEL[region] || '수도권 비규제') + ' LTV ' + (lim.ltvPct || 70) + '%';
+    }
+
     /* 첫 12개월 원리금 합계 */
     function annualPayFirst(P, ratePct, months, deferMonths, method) {
       const r = buildSchedule(P, ratePct, months, deferMonths, method, 0);
@@ -1038,17 +1129,39 @@
       return lo;
     }
 
-    /* LTV 한도와 DSR 한도 중 실제 가능한 금액과 병목 */
-    function loanLimitReal(price, incomeAnnual, existingAnnual, dsrPct, ltvPct, ratePct, months, deferMonths, method) {
+    /* LTV 한도와 DSR 한도, 집값 구간 상한 중 실제 가능한 금액과 병목 */
+    function loanLimitReal(price, incomeAnnual, existingAnnual, dsrPct, ltvPct, ratePct, months, deferMonths, method, region) {
+      const rg = region || 'metro';
       const byLtv = loanLimitByLtv(price, ltvPct);
+      const byCap = loanLimitByCap(price, rg);
       const byDsr = loanLimitByDsr(incomeAnnual, existingAnnual, dsrPct, ratePct, months, deferMonths, method);
-      const real = (byDsr === null) ? byLtv : Math.min(byLtv, byDsr);
+      const cand = [{ k: 'ltv', v: byLtv }];
+      if (byCap !== null) cand.push({ k: 'cap', v: byCap });
+      if (byDsr !== null) cand.push({ k: 'dsr', v: byDsr });
+      let real = cand[0].v;
+      let bk = cand[0].k;
+      for (let i = 1; i < cand.length; i++) {
+        if (cand[i].v < real) { real = cand[i].v; bk = cand[i].k; }
+      }
       return {
         byLtv: byLtv,
+        byCap: byCap,
         byDsr: byDsr,
         real: real,
-        bottleneck: (byDsr !== null && byDsr < byLtv) ? 'dsr' : 'ltv'
+        bottleneck: bk,
+        ltvPct: (ltvPct || 70),
+        region: rg
       };
+    }
+
+    /* 지역·차주 선택에서 LTV율을 끌어와 한도를 계산하는 화면용 진입점 */
+    function loanLimitPlan(price, incomeAnnual, existingAnnual, dsrPct, region, borrower, ratePct, months, deferMonths, method) {
+      const eff = effectiveLtv(region, borrower, incomeAnnual, price);
+      const lim = loanLimitReal(price, incomeAnnual, existingAnnual, dsrPct, eff.rate, ratePct, months, deferMonths, method, region);
+      lim.ltvBase = eff.base;
+      lim.ltvReduced = eff.reduced;
+      lim.borrower = borrower || 'general';
+      return lim;
     }
 
     /* 내 자산 + 실제 가능 대출금으로 필요 자금(집값+부대비용)을 충당할 수 있는지 */
@@ -1087,6 +1200,8 @@
     let inputMode = 'house';
     let houseCostMode = 'none';
     let manualPrincipalWon = 300000000;
+    let loanRegion = 'metro';
+    let loanBorrower = 'general';
 
     function el(id) { return document.getElementById(id); }
     function val(id) { return el(id).value; }
@@ -1153,6 +1268,15 @@
       });
     }
 
+    function syncRegionBtns() {
+      document.querySelectorAll('.seg-btn[data-region]').forEach(function (b) {
+        b.classList.toggle('active', b.dataset.region === loanRegion);
+      });
+      document.querySelectorAll('.seg-btn[data-borrower]').forEach(function (b) {
+        b.classList.toggle('active', b.dataset.borrower === loanBorrower);
+      });
+    }
+
     function setModeUI() {
       el('housePanel').classList.toggle('hidden', inputMode !== 'house');
       document.querySelectorAll('.mode-tab[data-mode]').forEach(function (b) {
@@ -1215,22 +1339,38 @@
 
       const income = (Math.max(0, num('incomeSelf')) + Math.max(0, num('incomeSpouse'))) * 10000;
       const existing = Math.max(0, num('debtExisting')) * 10000;
-      const lim = loanLimitReal(h.price, income, existing, 40, 70, s.rate, s.months, s.defer, s.method);
+      const lim = loanLimitPlan(h.price, income, existing, dsrLimit, loanRegion, loanBorrower, s.rate, s.months, s.defer, s.method);
       const pc = purchaseCheck(h.price, h.assets, h.cost, lim.real);
       const band = ltvBand(h.ltv);
       const bandTxt = band === 'safe' ? '60% 이하 · 안정'
         : (band === 'normal' ? '60~70% · 일반 주담대권' : '70% 초과 · 주의');
       const fillW = Math.min(100, Math.max(0, h.ltv));
 
+      /* 지역·차주 선택에 따른 LTV율 안내 */
+      el('regionLtvHint').textContent = 'LTV ' + lim.ltvPct + '%';
+      el('ltvPolicyHint').textContent = REGION_LABEL[loanRegion] + ' LTV: 일반 ' + ltvRateOf(loanRegion, 'general') +
+        '% · 생애최초 ' + ltvRateOf(loanRegion, 'first') + '% · 서민·실수요 ' + ltvRateOf(loanRegion, 'breadwin') + '%' +
+        (lim.ltvReduced ? ' → 요건 초과로 일반 ' + lim.ltvPct + '% 적용' : '');
+      el('ltvPolicyHint').className = lim.ltvReduced ? 'hint warn' : 'hint';
+      el('borrowerHint').textContent = lim.ltvReduced ? '⚠️ 요건 초과 → 일반 ' + lim.ltvPct + '% 적용' : '부부합산 9천만·8억 이하';
+      el('borrowerHint').className = lim.ltvReduced ? 'field-hint warn' : 'field-hint';
+
       let rows = '';
       rows += '<div class="impact-row"><span class="k">사려는 집 가격</span><span class="v">' + koAmt(h.price) + '</span></div>';
       rows += '<div class="impact-row"><span class="k">부대비용 (취득세·중개·등기)</span><span class="v">' + koAmt(h.cost) + '</span></div>';
       rows += '<div class="impact-row"><span class="k">내 보유 자산</span><span class="v">− ' + koAmt(h.assets) + '</span></div>';
-      rows += '<div class="impact-row"><span class="k">LTV 70% 한도</span><span class="v">' + koAmt(lim.byLtv) + '</span></div>';
-      rows += '<div class="impact-row"><span class="k">DSR 40% 한도</span><span class="v">' +
+      rows += '<div class="impact-row"><span class="k">① LTV ' + lim.ltvPct + '% 한도 <small>(' + REGION_LABEL[loanRegion] +
+        ' · ' + BORROWER_LABEL[loanBorrower] + ')</small></span><span class="v">' + koAmt(lim.byLtv) + '</span></div>';
+      rows += '<div class="impact-row"><span class="k">② 집값 구간 금액 상한 <small>(' + capBandText(h.price, loanRegion) +
+        ')</small></span><span class="v">' + (lim.byCap === null ? '무제한' : koAmt(lim.byCap)) + '</span></div>';
+      rows += '<div class="impact-row"><span class="k">③ DSR ' + dsrLimit + '% 한도</span><span class="v">' +
         (lim.byDsr === null ? '연봉 입력 시 계산' : koAmt(lim.byDsr)) + '</span></div>';
-      rows += '<div class="impact-row"><span class="k">실제 가능 대출 한도 (' +
-        (lim.bottleneck === 'dsr' ? 'DSR 병목' : 'LTV 병목') + ')</span><span class="v"><b>' + koAmt(lim.real) + '</b></span></div>';
+      rows += '<div class="impact-row"><span class="k">실제 가능 대출 한도 <small>(병목: ' + bottleneckText(lim, loanRegion) +
+        ')</small></span><span class="v"><b>' + koAmt(lim.real) + '</b></span></div>';
+      if (h.need > lim.real + 0.5) {
+        rows += '<div class="impact-row"><span class="k">필요 대출금 − 한도</span><span class="v">' +
+          koAmt(h.need - lim.real) + ' 초과 → 자기자금 추가 필요</span></div>';
+      }
 
       el('fundsBox').innerHTML =
         '<div class="funds-head">' +
@@ -1239,18 +1379,20 @@
           '<span class="ltv-badge ' + band + '">LTV ' + pct(h.ltv) + ' · ' + bandTxt + '</span>' +
         '</div>' +
         '<div class="ltv-bar"><div class="ltv-fill ' + band + '" style="width:' + fillW.toFixed(1) + '%"></div>' +
-          '<div class="ltv-mark" style="left:60%"></div><div class="ltv-mark" style="left:70%"></div></div>' +
-        '<div class="ltv-cap"><span>0%</span><span>LTV 60% 안정 · 70% 한도</span><span>100%</span></div>' +
+          '<div class="ltv-mark" style="left:60%"></div><div class="ltv-mark" style="left:' + Math.min(100, lim.ltvPct) + '%"></div></div>' +
+        '<div class="ltv-cap"><span>0%</span><span>LTV 한도 ' + lim.ltvPct + '% · 필요 대출 ' + pct(h.ltv) + '</span><span>100%</span></div>' +
         '<div class="impact">' + rows + '</div>' +
         '<div class="buy-line ' + (pc.ok ? 'ok' : 'no') + '">' +
           (pc.ok
             ? '✅ 이 집을 살 수 있습니다 — 내 자산 ' + koAmt(h.assets) + ' + 가능 대출 ' + koAmt(lim.real) + ' = ' + koAmt(pc.avail) + ' ≥ 필요 자금 ' + koAmt(pc.total)
             : '⚠️ ' + koAmt(pc.gap) + ' 부족합니다 — 내 자산 ' + koAmt(h.assets) + ' + 가능 대출 ' + koAmt(lim.real) + ' = ' + koAmt(pc.avail) + ' < 필요 자금 ' + koAmt(pc.total)) +
           '<small>' + (lim.byDsr === null
-            ? '연봉을 입력하면 DSR 40% 한도까지 함께 따져 실제 가능 금액을 보여줍니다.'
-            : 'LTV 70%(' + koAmt(lim.byLtv) + ')와 DSR 40%(' + koAmt(lim.byDsr) + ') 중 작은 값이 실제 한도입니다.') +
-          ' · LTV = 필요 대출금 ÷ 집 가격' +
-          (band === 'warn' ? ' · 70% 초과 구간은 생애최초(최대 80%)·보금자리론 등 상품에 따라 한도가 달라집니다.' : '') +
+            ? '연봉을 입력하면 DSR ' + dsrLimit + '% 한도까지 함께 따져 실제 가능 금액을 보여줍니다. '
+            : '') +
+          'LTV 한도 ' + koAmt(lim.byLtv) + ' · 집값 구간 상한 ' + (lim.byCap === null ? '무제한' : koAmt(lim.byCap)) +
+          ' · DSR 한도 ' + (lim.byDsr === null ? '미입력' : koAmt(lim.byDsr)) + ' 중 가장 작은 <b>' +
+          bottleneckText(lim, loanRegion) + '</b>이 실제 한도입니다. · LTV = 필요 대출금 ÷ 집 가격 · 상환 계산은 필요 대출금 기준' +
+          (band === 'warn' ? ' · 필요 LTV가 적용 한도(' + lim.ltvPct + '%)를 넘으면 자기자금을 더 넣거나 한도 내로 낮춰야 합니다.' : '') +
           '</small>' +
         '</div>';
     }
@@ -1955,7 +2097,7 @@
       if (inputMode === 'house') {
         const hL = houseState();
         const debtL = Math.max(0, num('debtExisting')) * 10000;
-        const limL = loanLimitReal(hL.price, inc, debtL, 40, 70, s.rate, s.months, s.defer, s.method);
+        const limL = loanLimitPlan(hL.price, inc, debtL, dsrLimit, loanRegion, loanBorrower, s.rate, s.months, s.defer, s.method);
         const pcL = purchaseCheck(hL.price, hL.assets, hL.cost, limL.real);
         const bandL = ltvBand(hL.ltv);
         evalHtml += '<li><span class="pill ' + (bandL === 'warn' ? 'p3' : 'p1') + '">LTV · 자금</span><b>집 ' + koAmt(hL.price) +
@@ -1964,10 +2106,12 @@
           (pcL.ok
             ? '내 자산 + 실제 가능 대출 ' + koAmt(pcL.avail) + '로 필요 자금 ' + koAmt(pcL.total) + '을 충당할 수 있습니다.'
             : '내 자산 + 실제 가능 대출 ' + koAmt(pcL.avail) + '로는 필요 자금 ' + koAmt(pcL.total) + '에 <b>' + koAmt(pcL.gap) + ' 부족</b>합니다.') +
-          ' 실제 한도는 ' + (limL.bottleneck === 'dsr'
-            ? 'DSR 40%(' + koAmt(limL.byDsr) + ')가 LTV 70%(' + koAmt(limL.byLtv) + ')보다 작아 <b>DSR이 병목</b>'
-            : 'LTV 70%(' + koAmt(limL.byLtv) + ')가 병목' +
-              (limL.byDsr === null ? ' (연봉을 입력하면 DSR 한도도 함께 따집니다)' : ' (DSR 40% 한도 ' + koAmt(limL.byDsr) + ')')) + '입니다.</li>';
+          ' 적용 기준은 ' + REGION_LABEL[loanRegion] + ' · ' + BORROWER_LABEL[loanBorrower] + '으로 LTV ' + limL.ltvPct + '%. ' +
+          '한도는 ① LTV ' + koAmt(limL.byLtv) + ' ② 집값 구간 상한 ' + (limL.byCap === null ? '무제한' : koAmt(limL.byCap)) +
+          ' ③ DSR ' + dsrLimit + '% ' + (limL.byDsr === null ? '미입력' : koAmt(limL.byDsr)) + ' 중 가장 작은 <b>' +
+          bottleneckText(limL, loanRegion) + '</b>이 실제 한도(' + koAmt(limL.real) + ')로 작용합니다.' +
+          (limL.ltvReduced ? ' ⚠️ 서민·실수요 요건(부부합산 9천만·8억 이하)을 넘어 일반 ' + limL.ltvPct + '%로 계산했습니다.' : '') +
+          '</li>';
         el('evalList').innerHTML = evalHtml;
       }
 
@@ -2026,14 +2170,14 @@
       if (inputMode === 'house') {
         const hV = houseState();
         const debtV = Math.max(0, num('debtExisting')) * 10000;
-        const limV = loanLimitReal(hV.price, inc, debtV, 40, 70, s.rate, s.months, s.defer, s.method);
+        const limV = loanLimitPlan(hV.price, inc, debtV, dsrLimit, loanRegion, loanBorrower, s.rate, s.months, s.defer, s.method);
         const pcV = purchaseCheck(hV.price, hV.assets, hV.cost, limV.real);
         verdict += ' <b>자금(LTV)</b>은 집 ' + koAmt(hV.price) + ' 대비 필요 대출금 ' + koAmt(hV.need) +
           '로 LTV ' + pct(hV.ltv) + '(' + ltvBandText(hV.ltv) + ')이고, ' +
           (pcV.ok
             ? '실제 가능 한도 ' + koAmt(limV.real) + '까지 받으면 이 집을 살 수 있습니다.'
             : '실제 가능 한도 ' + koAmt(limV.real) + '로는 ' + koAmt(pcV.gap) + ' 부족합니다.') +
-          ' (병목: ' + (limV.bottleneck === 'dsr' ? 'DSR 40%' : 'LTV 70%') + ')';
+          ' (병목: ' + bottleneckText(limV, loanRegion) + ')';
       }
       el('verdictBox').innerHTML = '<div class="v-head">🧭 이번 조건 종합 판정</div>' + verdict;
 
@@ -2116,6 +2260,10 @@
       el('houseCostManual').value = (hm !== null && hm !== '') ? hm : HOUSE_DEFAULTS.manual;
       const hc = localStorage.getItem(HOUSE_KEYS.cost);
       houseCostMode = (hc === 'pct' || hc === 'manual' || hc === 'none') ? hc : 'none';
+      const rg = localStorage.getItem(KEY('region'));
+      loanRegion = (rg === 'metro' || rg === 'regulated' || rg === 'local') ? rg : 'metro';
+      const bt = localStorage.getItem(KEY('borrower_type'));
+      loanBorrower = (bt === 'general' || bt === 'first' || bt === 'breadwin') ? bt : 'general';
       const im = localStorage.getItem(HOUSE_KEYS.mode);
       inputMode = im === 'principal' ? 'principal' : 'house';
 
@@ -2126,6 +2274,7 @@
 
       setModeUI();
       syncHouseBtns();
+      syncRegionBtns();
       setMethodButtons();
       setLimitButtons();
       setMbtiButtons();
@@ -2316,6 +2465,24 @@
       });
     });
 
+    document.querySelectorAll('.seg-btn[data-region]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        loanRegion = btn.dataset.region;
+        localStorage.setItem(KEY('region'), loanRegion);
+        syncRegionBtns();
+        render();
+      });
+    });
+
+    document.querySelectorAll('.seg-btn[data-borrower]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        loanBorrower = btn.dataset.borrower;
+        localStorage.setItem(KEY('borrower_type'), loanBorrower);
+        syncRegionBtns();
+        render();
+      });
+    });
+
     /* ---------- 보유 기간 이벤트 ---------- */
     document.querySelectorAll('.preset-btn[data-hold]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -2378,6 +2545,11 @@
       el('housePrice').value = HOUSE_DEFAULTS.price;
       el('houseAssets').value = HOUSE_DEFAULTS.assets;
       el('houseCostManual').value = HOUSE_DEFAULTS.manual;
+      loanRegion = 'metro';
+      loanBorrower = 'general';
+      localStorage.removeItem(KEY('region'));
+      localStorage.removeItem(KEY('borrower_type'));
+      syncRegionBtns();
       manualPrincipalWon = 300000000;
       syncHouseBtns();
       el('stressRate').value = '0';
