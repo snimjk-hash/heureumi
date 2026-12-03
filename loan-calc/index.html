@@ -1420,7 +1420,9 @@
 
     function mbtiType() {
       var sc = mbtiScores();
-      var order = ['saver', 'lever', 'budget', 'mover'];
+      var first = mbtiQ1 === 'leverage' ? 'lever' : (mbtiQ1 === 'budget' ? 'budget' : 'saver');
+      var order = [first];
+      ['saver', 'lever', 'budget', 'mover'].forEach(function (k) { if (k !== first) order.push(k); });
       var key = order[0];
       for (var j = 1; j < order.length; j++) if (sc[order[j]] > sc[key]) key = order[j];
       return key;
