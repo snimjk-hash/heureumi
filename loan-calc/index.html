@@ -1240,7 +1240,7 @@
         '</div>' +
         '<div class="ltv-bar"><div class="ltv-fill ' + band + '" style="width:' + fillW.toFixed(1) + '%"></div>' +
           '<div class="ltv-mark" style="left:60%"></div><div class="ltv-mark" style="left:70%"></div></div>' +
-        '<div class="ltv-cap"><span>0%</span><span>60% 안정</span><span>70% 한도</span><span>100%</span></div>' +
+        '<div class="ltv-cap"><span>0%</span><span>LTV 60% 안정 · 70% 한도</span><span>100%</span></div>' +
         '<div class="impact">' + rows + '</div>' +
         '<div class="buy-line ' + (pc.ok ? 'ok' : 'no') + '">' +
           (pc.ok
@@ -1249,7 +1249,9 @@
           '<small>' + (lim.byDsr === null
             ? '연봉을 입력하면 DSR 40% 한도까지 함께 따져 실제 가능 금액을 보여줍니다.'
             : 'LTV 70%(' + koAmt(lim.byLtv) + ')와 DSR 40%(' + koAmt(lim.byDsr) + ') 중 작은 값이 실제 한도입니다.') +
-          ' · LTV = 필요 대출금 ÷ 집 가격</small>' +
+          ' · LTV = 필요 대출금 ÷ 집 가격' +
+          (band === 'warn' ? ' · 70% 초과 구간은 생애최초(최대 80%)·보금자리론 등 상품에 따라 한도가 달라집니다.' : '') +
+          '</small>' +
         '</div>';
     }
 
