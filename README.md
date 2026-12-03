@@ -12,6 +12,7 @@ GitHub Pages로 서비스되는 정적 사이트이며, 서버·백엔드가 필
 | `index.html` | 메인 허브 (계산기 목록, 사이트 소개, 이용 유의사항, 개인정보처리방침) |
 | `solar-roi/index.html` | 태양광 수익성·회수기간 계산기 (발전소 100kW~1MW) |
 | `home-solar/index.html` | 3kW 주택 태양광 전기세 절감 계산기 (한전 주택용 누진제·상계거래) |
+| `loan-calc/index.html` | 통합 대출 상환 계산기 (4방식 비교·보유기간 시나리오·DSR·대출 성향 진단) |
 | `heoreumi.jpg` | 브랜드 캐릭터 이미지 |
 
 ## 기준 단가
