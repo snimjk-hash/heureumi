@@ -126,13 +126,13 @@
   .rh-label { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: -0.01em; }
   .rh-value {
     font-size: 20px; font-weight: 800; letter-spacing: -0.03em; margin-top: 2px;
-    word-break: break-all; line-height: 1.2;
+    word-break: normal; overflow-wrap: anywhere; line-height: 1.2;
   }
   .rh-cell.main .rh-value { font-size: 27px; color: var(--primary); }
   .rh-value.warn { color: var(--warn); }
   .rh-value.danger { color: var(--danger); }
   .rh-value.pos { color: var(--accent); }
-  .rh-sub { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.4; word-break: break-all; }
+  .rh-sub { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.4; overflow-wrap: anywhere; }
   .rh-sub.pos { color: var(--accent); font-weight: 700; }
   .rh-sub.neg { color: var(--danger); font-weight: 700; }
 
@@ -341,6 +341,15 @@
     .rh-value { font-size: 17px; }
     .chip { font-size: 11px; }
   }
+
+  /* 넓은 화면: 결론 3개를 한 줄에, 숫자는 더 크게 */
+  @media (min-width: 760px) {
+    .rh-grid { grid-template-columns: 1.08fr 1fr 1fr; }
+    .rh-cell.main { grid-column: auto; }
+    .rh-cell.main .rh-value { font-size: 30px; }
+    .rh-value { font-size: 23px; }
+    .rh-cell { padding: 12px 13px; }
+  }
 </style>
   <script type="application/ld+json">
   {
@@ -441,14 +450,14 @@
             <div class="field">
               <div class="field-label"><span>내 평단가</span></div>
               <div class="input-wrap">
-                <input type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" id="p0" data-k="p0" data-fmt="price" />
+                <input type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" id="p0" aria-label="내 평단가" data-k="p0" data-fmt="price" />
                 <span class="unit" data-unit>원</span>
               </div>
             </div>
             <div class="field">
               <div class="field-label"><span>보유 수량</span></div>
               <div class="input-wrap">
-                <input type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" id="q0" data-k="q0" data-fmt="qty" />
+                <input type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" id="q0" aria-label="보유 수량" data-k="q0" data-fmt="qty" />
                 <span class="unit" id="uQty0">주</span>
               </div>
             </div>
@@ -458,7 +467,7 @@
           <div class="field">
             <div class="field-label"><span id="lblBuyPrice">매수 단가</span><span class="field-hint" id="hintBuyPrice">지금 시세에 살 가격</span></div>
             <div class="input-wrap">
-              <input type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" id="buyPrice" data-k="buyPrice" data-fmt="price" />
+              <input type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" id="buyPrice" aria-label="매수 단가" data-k="buyPrice" data-fmt="price" />
               <span class="unit" data-unit>원</span>
             </div>
           </div>
@@ -471,14 +480,14 @@
             <div class="field" id="buyAmtWrap">
               <div class="field-label"><span>추가 매수 금액</span><span class="field-hint">쓸 돈</span></div>
               <div class="input-wrap">
-                <input type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" id="buyAmt" data-k="buyAmt" data-fmt="money" />
+                <input type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" id="buyAmt" aria-label="추가 매수 금액" data-k="buyAmt" data-fmt="money" />
                 <span class="unit" data-unit>원</span>
               </div>
             </div>
             <div class="field" id="buyQtyWrap" hidden>
               <div class="field-label"><span>추가 매수 수량</span><span class="field-hint">몇 주 살까</span></div>
               <div class="input-wrap">
-                <input type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" id="buyQty" data-k="buyQty" data-fmt="qty" />
+                <input type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" id="buyQty" aria-label="추가 매수 수량" data-k="buyQty" data-fmt="qty" />
                 <span class="unit" data-unit>주</span>
               </div>
             </div>
@@ -494,14 +503,14 @@
                   <div class="field">
                     <div class="field-label"><span style="font-size:11.5px;color:var(--muted)">매수 단가</span></div>
                     <div class="input-wrap" style="height:40px">
-                      <input type="text" inputmode="decimal" autocomplete="off" id="r2p" data-k="r2p" data-fmt="price" style="font-size:15px" />
+                      <input type="text" inputmode="decimal" autocomplete="off" id="r2p" aria-label="2차 매수 단가" data-k="r2p" data-fmt="price" style="font-size:15px" />
                       <span class="unit" data-unit>원</span>
                     </div>
                   </div>
                   <div class="field">
                     <div class="field-label"><span style="font-size:11.5px;color:var(--muted)">매수 금액</span></div>
                     <div class="input-wrap" style="height:40px">
-                      <input type="text" inputmode="decimal" autocomplete="off" id="r2a" data-k="r2a" data-fmt="money" style="font-size:15px" />
+                      <input type="text" inputmode="decimal" autocomplete="off" id="r2a" aria-label="2차 매수 금액" data-k="r2a" data-fmt="money" style="font-size:15px" />
                       <span class="unit" data-unit>원</span>
                     </div>
                   </div>
@@ -518,14 +527,14 @@
                   <div class="field">
                     <div class="field-label"><span style="font-size:11.5px;color:var(--muted)">매수 단가</span></div>
                     <div class="input-wrap" style="height:40px">
-                      <input type="text" inputmode="decimal" autocomplete="off" id="r3p" data-k="r3p" data-fmt="price" style="font-size:15px" />
+                      <input type="text" inputmode="decimal" autocomplete="off" id="r3p" aria-label="3차 매수 단가" data-k="r3p" data-fmt="price" style="font-size:15px" />
                       <span class="unit" data-unit>원</span>
                     </div>
                   </div>
                   <div class="field">
                     <div class="field-label"><span style="font-size:11.5px;color:var(--muted)">매수 금액</span></div>
                     <div class="input-wrap" style="height:40px">
-                      <input type="text" inputmode="decimal" autocomplete="off" id="r3a" data-k="r3a" data-fmt="money" style="font-size:15px" />
+                      <input type="text" inputmode="decimal" autocomplete="off" id="r3a" aria-label="3차 매수 금액" data-k="r3a" data-fmt="money" style="font-size:15px" />
                       <span class="unit" data-unit>원</span>
                     </div>
                   </div>
@@ -542,14 +551,14 @@
                   <div class="field">
                     <div class="field-label"><span style="font-size:11.5px;color:var(--muted)">매수 단가</span></div>
                     <div class="input-wrap" style="height:40px">
-                      <input type="text" inputmode="decimal" autocomplete="off" id="r4p" data-k="r4p" data-fmt="price" style="font-size:15px" />
+                      <input type="text" inputmode="decimal" autocomplete="off" id="r4p" aria-label="4차 매수 단가" data-k="r4p" data-fmt="price" style="font-size:15px" />
                       <span class="unit" data-unit>원</span>
                     </div>
                   </div>
                   <div class="field">
                     <div class="field-label"><span style="font-size:11.5px;color:var(--muted)">매수 금액</span></div>
                     <div class="input-wrap" style="height:40px">
-                      <input type="text" inputmode="decimal" autocomplete="off" id="r4a" data-k="r4a" data-fmt="money" style="font-size:15px" />
+                      <input type="text" inputmode="decimal" autocomplete="off" id="r4a" aria-label="4차 매수 금액" data-k="r4a" data-fmt="money" style="font-size:15px" />
                       <span class="unit" data-unit>원</span>
                     </div>
                   </div>
@@ -566,14 +575,14 @@
                   <div class="field">
                     <div class="field-label"><span style="font-size:11.5px;color:var(--muted)">매수 단가</span></div>
                     <div class="input-wrap" style="height:40px">
-                      <input type="text" inputmode="decimal" autocomplete="off" id="r5p" data-k="r5p" data-fmt="price" style="font-size:15px" />
+                      <input type="text" inputmode="decimal" autocomplete="off" id="r5p" aria-label="5차 매수 단가" data-k="r5p" data-fmt="price" style="font-size:15px" />
                       <span class="unit" data-unit>원</span>
                     </div>
                   </div>
                   <div class="field">
                     <div class="field-label"><span style="font-size:11.5px;color:var(--muted)">매수 금액</span></div>
                     <div class="input-wrap" style="height:40px">
-                      <input type="text" inputmode="decimal" autocomplete="off" id="r5a" data-k="r5a" data-fmt="money" style="font-size:15px" />
+                      <input type="text" inputmode="decimal" autocomplete="off" id="r5a" aria-label="5차 매수 금액" data-k="r5a" data-fmt="money" style="font-size:15px" />
                       <span class="unit" data-unit>원</span>
                     </div>
                   </div>
@@ -589,7 +598,7 @@
             <div class="field">
               <div class="field-label"><span>목표 평단가</span><span class="field-hint">평단을 여기까지 낮추고 싶다</span></div>
               <div class="input-wrap">
-                <input type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" id="target" data-k="target" data-fmt="price" />
+                <input type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" id="target" aria-label="목표 평단가" data-k="target" data-fmt="price" />
                 <span class="unit" data-unit>원</span>
               </div>
             </div>
@@ -602,14 +611,14 @@
               <div class="field">
                 <div class="field-label"><span>매수 수수료율</span><span class="field-hint">모르면 비워두세요</span></div>
                 <div class="input-wrap">
-                  <input type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" id="feeRate" data-k="feeRate" data-fmt="qty" placeholder="예) 0.015" />
+                  <input type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" id="feeRate" aria-label="매수 수수료율" data-k="feeRate" data-fmt="qty" placeholder="예) 0.015" />
                   <span class="unit">%</span>
                 </div>
               </div>
               <div class="field">
                 <div class="field-label"><span>현재가 (수익률 기준)</span><span class="field-hint">비우면 매수 단가 사용</span></div>
                 <div class="input-wrap">
-                  <input type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" id="curPrice" data-k="curPrice" data-fmt="price" />
+                  <input type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" id="curPrice" aria-label="현재가 (수익률 기준)" data-k="curPrice" data-fmt="price" />
                   <span class="unit" data-unit>원</span>
                 </div>
               </div>
@@ -930,6 +939,7 @@
     $('addHead').textContent = isMerge ? '추가 매수' : '목표 설정';
     $('lblBuyPrice').textContent = isMerge ? '매수 단가' : '현재 매수가';
     $('hintBuyPrice').textContent = isMerge ? '지금 시세에 살 가격' : '오늘 시세';
+    $('buyPrice').setAttribute('aria-label', isMerge ? '매수 단가' : '현재 매수가');
     $('buyAmtWrap').hidden = S.addMode !== 'amt';
     $('buyQtyWrap').hidden = S.addMode !== 'qty';
     $('uQty0').textContent = qtyUnit();
@@ -990,7 +1000,7 @@
   function emptyState(msg, hintMsg) {
     $('hAvg').textContent = '—';
     $('hAvg').className = 'rh-value';
-    $('hAvgSub').textContent = $('lblH1').textContent + '을 입력하면 표시됩니다';
+    $('hAvgSub').textContent = '값을 입력하면 표시됩니다';
     $('hAvgSub').className = 'rh-sub';
     $('hBE').textContent = '—';
     $('hBE').className = 'rh-value';
@@ -1089,9 +1099,8 @@
     if (!(mainPrice > 0)) miss.push('매수 단가');
 
     if (miss.length || !rounds.length) {
-      var m2 = miss.length ? miss.join('·') : (S.addMode === 'amt' ? '추가 매수 금액' : '추가 매수 수량');
-      var msg = miss.length ? (miss.join('·') + '을 입력하면 계산됩니다.') : ((S.addMode === 'amt' ? '추가 매수 금액' : '추가 매수 수량') + '을 입력하면 계산됩니다.');
-      emptyState(msg, '입력이 비어 있어요. ' + m2 + (miss.length > 1 ? ' 등' : '') + '을 넣거나 [예시 값]을 눌러보세요.');
+      var needTxt = miss.length ? miss.join(' · ') : (S.addMode === 'amt' ? '추가 매수 금액' : '추가 매수 수량');
+      emptyState('값을 입력하면 표시됩니다.', '입력이 비어 있어요. ' + needTxt + ' 값을 넣거나 [예시 값]을 눌러보세요.');
       setCommonNote();
       return;
     }
@@ -1218,7 +1227,7 @@
     if (!(price > 0)) miss.push('현재 매수가');
     if (!(target > 0)) miss.push('목표 평단가');
     if (miss.length) {
-      emptyState(miss.join('·') + '을 입력하면 계산됩니다.', '입력이 비어 있어요. ' + miss.join('·') + '을 넣거나 [예시 값]을 눌러보세요.');
+      emptyState('값을 입력하면 표시됩니다.', '입력이 비어 있어요. ' + miss.join(' · ') + ' 값을 넣거나 [예시 값]을 눌러보세요.');
       return;
     }
 
