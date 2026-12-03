@@ -451,6 +451,67 @@
       .kpi-grid .kpi.wide { grid-column: auto; }
     }
 
+    /* ==== 초보자용 심플 UI (2026-12-03) ==== */
+    .fold {
+      border: 1px dashed var(--border); border-radius: 14px; background: var(--bg);
+      margin-top: 14px;
+    }
+    .fold > summary {
+      list-style: none; cursor: pointer; padding: 13px 14px;
+      font-size: 13px; font-weight: 800;
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .fold > summary::-webkit-details-marker { display: none; }
+    .fold > summary::after { content: '▾'; margin-left: auto; color: var(--muted); font-size: 13px; }
+    .fold[open] > summary::after { content: '▴'; }
+    .fold .fold-sub { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+    .fold-body { padding: 2px 14px 14px; border-top: 1px solid var(--border); margin-top: 2px; }
+    .fold-body .field:first-child { margin-top: 14px; }
+    .fold-cards { padding-top: 2px; }
+    .fold-cards > .card { margin-top: 12px; }
+    .set-badge {
+      display: none; font-size: 10.5px; font-weight: 800;
+      color: var(--accent); background: var(--accent-soft);
+      border-radius: 999px; padding: 1px 8px;
+    }
+    .set-badge.on { display: inline-block; }
+
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .hero-stat { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 13px 14px; }
+    .hero-stat:first-child { grid-column: 1 / -1; }
+    .hero-stat.primary { background: var(--primary-soft); border-color: rgba(30, 107, 255, 0.32); }
+    .hero-k { font-size: 12px; font-weight: 800; color: var(--muted); }
+    .hero-v { font-size: 25px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.18; margin-top: 3px; word-break: keep-all; }
+    .hero-v.ok { color: var(--accent); }
+    .hero-v.no { color: var(--danger); }
+    .hero-sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+    @media (min-width: 760px) {
+      .hero-grid { grid-template-columns: 1fr 1fr 1.2fr; }
+      .hero-stat:first-child { grid-column: auto; }
+      .hero-v { font-size: 27px; }
+    }
+
+    .easy-note {
+      margin: 0 0 14px; padding: 12px 14px; border-radius: 12px;
+      background: var(--warn-soft); border: 1px solid rgba(217, 119, 6, 0.28);
+      font-size: 12.5px; line-height: 1.65;
+    }
+    .easy-note b { color: var(--text); }
+    .ltv-help { font-size: 11px; color: var(--muted); font-weight: 500; margin-top: 3px; line-height: 1.4; }
+    .m-sub { display: block; font-size: 10.5px; font-weight: 600; color: var(--muted); margin-top: 1px; white-space: normal; }
+    .mini-fold { margin-top: 10px; border-top: 1px dashed var(--border); padding-top: 6px; }
+    .mini-fold > summary { cursor: pointer; list-style: none; font-size: 12px; font-weight: 800; color: var(--muted); }
+    .mini-fold > summary::-webkit-details-marker { display: none; }
+    .mini-fold > summary::after { content: ' ▾'; }
+    .mini-fold[open] > summary::after { content: ' ▴'; }
+
+    .mbti-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .mbti-opts .mbti-opt { flex: none; padding: 8px 6px; font-size: 11.5px; text-align: center; }
+    .mbti-q { margin-bottom: 11px; }
+    .mbti-q-label { font-size: 12px; margin-bottom: 6px; }
+    .seg-1 { grid-template-columns: 1fr; }
+
+
     /* 정적 사이트용 내비게이션 */
     .site-nav {
       display: flex; justify-content: space-between; align-items: center;
@@ -476,48 +537,26 @@
       <img src="../heoreumi.jpg" alt="연구소장 흐름이" class="brand-avatar" />
       <div>
         <span class="badge">월급 밖 현금흐름 연구소</span>
-        <h1>통합 대출 상환·이자 계산기</h1>
-        <p class="subtitle">집 가격·내 자산·지역(수도권/규제지역/지방)·차주 유형으로 필요 대출금과 LTV·집값 구간 한도를 자동 계산하고, 성향 진단으로 상환방식을 고른 뒤 원리금균등·원금균등·체증식·만기일시 4방식과 매도·대환 시점별 시나리오, 부부합산 DSR까지 한 번에 진단합니다.</p>
+        <h1>대출 계산기</h1>
+        <p class="subtitle">집값과 내 돈만 넣으면 <b>얼마 빌리고, 이 집을 살 수 있는지, 한 달에 얼마 내는지</b> 바로 보여드려요. 금리 3.8%·30년은 미리 맞춰 두었으니 그대로 계산해 보세요.</p>
       </div>
     </header>
 
     <div class="layout">
       <section class="card">
         <div class="card-title">
-          <span>1. 집 가격 · 대출 조건</span>
+          <span>1. 내 집 살 수 있을까요?</span>
           <button type="button" class="preset-btn" id="resetBtn">초기화</button>
         </div>
 
         <div class="mode-tabs" id="modeTabs" role="tablist" aria-label="입력 방식">
-          <button type="button" class="mode-tab active" data-mode="house" role="tab">🏠 집 가격 · 내 자산으로 계산<small>필요 대출금·LTV 자동</small></button>
-          <button type="button" class="mode-tab" data-mode="principal" role="tab">💳 대출 원금만 직접 입력<small>기존 방식</small></button>
+          <button type="button" class="mode-tab active" data-mode="house" role="tab">🏠 집값·내 돈으로 계산<small>얼마 빌릴지 자동</small></button>
+          <button type="button" class="mode-tab" data-mode="principal" role="tab">💳 대출금만 직접 입력<small>금액을 아는 경우</small></button>
         </div>
 
         <div class="house-panel" id="housePanel">
-          <div class="hp-head"><span>🏠 사려는 집 · 내 자산</span><span class="field-hint" id="houseHint">바꾸면 대출 원금이 자동으로 맞춰집니다</span></div>
-
           <div class="field">
-            <div class="field-label">지역 <span class="field-hint" id="regionLtvHint">LTV 70%</span></div>
-            <div class="seg seg-3" id="regionSeg">
-              <button type="button" class="seg-btn active" data-region="metro">수도권 비규제<small>6억·4억·2억 상한</small></button>
-              <button type="button" class="seg-btn" data-region="regulated">규제지역<small>서울·경기 주요</small></button>
-              <button type="button" class="seg-btn" data-region="local">지방 비규제<small>생애최초 80%</small></button>
-            </div>
-            <div class="hint" id="regionHint">규제지역 = 서울 전역 + 경기 15곳(과천·광명·성남·수원 일부·안양 동안·용인 수지/기흥·의왕·하남·동탄·구리 등)</div>
-          </div>
-
-          <div class="field">
-            <div class="field-label">차주 유형 <span class="field-hint" id="borrowerHint">적용 LTV 70%</span></div>
-            <div class="seg seg-3" id="borrowerSeg">
-              <button type="button" class="seg-btn active" data-borrower="general">일반 무주택<small>1주택 처분조건 포함</small></button>
-              <button type="button" class="seg-btn" data-borrower="first">생애최초<small>구입자</small></button>
-              <button type="button" class="seg-btn" data-borrower="breadwin">서민·실수요자<small>9천만·8억 이하</small></button>
-            </div>
-            <div class="hint" id="ltvPolicyHint">수도권 LTV: 일반 70% · 생애최초 70% · 서민·실수요 70%</div>
-          </div>
-
-          <div class="field">
-            <label class="field-label" for="housePrice">사려는 집 가격 (매매가)</label>
+            <label class="field-label" for="housePrice">얼마짜리 집을 보시나요?</label>
             <div class="input-wrap">
               <input type="number" id="housePrice" value="50000" min="0" step="100" inputmode="numeric" />
               <span class="unit">만원</span>
@@ -533,7 +572,7 @@
           </div>
 
           <div class="field">
-            <label class="field-label" for="houseAssets">내 보유 자산 <span class="field-hint">현금·전세금·순자산</span></label>
+            <label class="field-label" for="houseAssets">지금 쓸 수 있는 내 돈은? <span class="field-hint">현금·전세보증금·순자산</span></label>
             <div class="input-wrap">
               <input type="number" id="houseAssets" value="20000" min="0" step="100" inputmode="numeric" />
               <span class="unit">만원</span>
@@ -549,24 +588,29 @@
           </div>
 
           <div class="field">
-            <div class="field-label">취득세·중개보수 등 부대비용 <span class="field-hint">참고 추산치</span></div>
-            <div class="seg seg-3" id="costSeg">
-              <button type="button" class="seg-btn active" data-cost="none">포함 안 함<small>0원</small></button>
-              <button type="button" class="seg-btn" data-cost="pct">약 2.0% 자동<small>취득세·중개·등기</small></button>
-              <button type="button" class="seg-btn" data-cost="manual">직접 입력<small>만원 단위</small></button>
+            <div class="field-label">어디에 사시나요? <span class="field-hint" id="regionLtvHint">LTV 70%</span></div>
+            <div class="seg seg-3" id="regionSeg">
+              <button type="button" class="seg-btn active" data-region="metro">수도권 일반<small>규제지역 아닌 곳</small></button>
+              <button type="button" class="seg-btn" data-region="regulated">서울·규제지역<small>서울 전역·경기 일부</small></button>
+              <button type="button" class="seg-btn" data-region="local">지방<small>수도권 밖</small></button>
             </div>
-            <div class="input-wrap" id="costManualWrap" style="margin-top:8px;display:none;">
-              <input type="number" id="houseCostManual" value="0" min="0" step="10" inputmode="numeric" />
-              <span class="unit">만원</span>
+            <div class="hint" id="regionHint">규제지역 = 서울 전역 + 경기 15곳(과천·광명·성남·수원 일부·안양 동안·용인 수지/기흥·의왕·하남·동탄·구리 등)</div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">생애 처음 집을 사시나요? <span class="field-hint" id="borrowerHint">적용 LTV 70%</span></div>
+            <div class="seg" id="borrowerSeg">
+              <button type="button" class="seg-btn" data-borrower="first">처음이에요<small>생애최초 혜택</small></button>
+              <button type="button" class="seg-btn active" data-borrower="general">아니요<small>일반</small></button>
             </div>
-            <div class="hint" id="costHint">부대비용 0원 (미포함)</div>
+            <div class="hint" id="ltvPolicyHint">수도권 LTV: 일반 70% · 생애최초 70% · 서민·실수요 70%</div>
           </div>
 
           <div class="funds-box" id="fundsBox"></div>
         </div>
 
-        <div class="field" id="principalField">
-          <label class="field-label" for="principal">대출 원금 <span class="field-hint" id="principalModeHint">자동 계산</span></label>
+        <div class="field hidden" id="principalField">
+          <label class="field-label" for="principal">대출금 <span class="field-hint" id="principalModeHint">직접 입력</span></label>
           <div class="input-wrap">
             <input type="number" id="principal" value="30000" min="0" step="100" inputmode="numeric" />
             <select id="principalUnit" class="unit-select" aria-label="원금 단위">
@@ -583,111 +627,166 @@
           <div class="hint" id="principalHint">3억 원</div>
         </div>
 
-        <div class="field">
-          <label class="field-label" for="rate">연 이자율</label>
-          <div class="input-wrap">
-            <input type="number" id="rate" value="3.8" min="0" max="30" step="0.01" inputmode="decimal" />
-            <span class="unit">%</span>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label" for="rate">예상 금리</label>
+            <div class="input-wrap">
+              <input type="number" id="rate" value="3.8" min="0" max="30" step="0.01" inputmode="decimal" />
+              <span class="unit">%</span>
+            </div>
+            <div class="presets">
+              <button type="button" class="preset-btn" data-rate="3">3.0%</button>
+              <button type="button" class="preset-btn active" data-rate="3.8">3.8%</button>
+              <button type="button" class="preset-btn" data-rate="4.5">4.5%</button>
+              <button type="button" class="preset-btn" data-rate="6">6.0%</button>
+            </div>
           </div>
-          <div class="presets">
-            <button type="button" class="preset-btn" data-rate="3">3.0%</button>
-            <button type="button" class="preset-btn active" data-rate="3.8">3.8%</button>
-            <button type="button" class="preset-btn" data-rate="4.5">4.5%</button>
-            <button type="button" class="preset-btn" data-rate="6">6.0%</button>
+          <div class="field">
+            <label class="field-label" for="term">대출 기간</label>
+            <div class="input-wrap">
+              <input type="number" id="term" value="30" min="1" step="1" inputmode="numeric" />
+              <select id="termUnit" class="unit-select" aria-label="기간 단위">
+                <option value="year">년</option>
+                <option value="month">개월</option>
+              </select>
+            </div>
+            <div class="presets">
+              <button type="button" class="preset-btn" data-years="5">5년</button>
+              <button type="button" class="preset-btn" data-years="10">10년</button>
+              <button type="button" class="preset-btn" data-years="20">20년</button>
+              <button type="button" class="preset-btn active" data-years="30">30년</button>
+            </div>
           </div>
         </div>
+        <p class="hint" style="margin-top:-4px;">기본값 3.8% · 30년 — 손대지 않아도 바로 계산돼요.</p>
 
-        <div class="field">
-          <label class="field-label" for="term">대출 기간</label>
-          <div class="input-wrap">
-            <input type="number" id="term" value="30" min="1" step="1" inputmode="numeric" />
-            <select id="termUnit" class="unit-select" aria-label="기간 단위">
-              <option value="year">년</option>
-              <option value="month">개월</option>
-            </select>
-          </div>
-          <div class="presets">
-            <button type="button" class="preset-btn" data-years="5">5년</button>
-            <button type="button" class="preset-btn" data-years="10">10년</button>
-            <button type="button" class="preset-btn" data-years="20">20년</button>
-            <button type="button" class="preset-btn active" data-years="30">30년</button>
-          </div>
-        </div>
+        <details class="fold" id="advDetails">
+          <summary>
+            <span>⚙️ 상세 설정 더보기</span>
+            <span class="fold-sub">거치기간·추가상환·부대비용·서민실수요</span>
+            <span class="set-badge" id="advBadge">설정됨</span>
+          </summary>
+          <div class="fold-body">
+            <div class="field">
+              <div class="field-label">취득세·중개보수 등 부대비용 <span class="field-hint">참고 추산치</span></div>
+              <div class="seg seg-3" id="costSeg">
+                <button type="button" class="seg-btn active" data-cost="none">포함 안 함<small>0원</small></button>
+                <button type="button" class="seg-btn" data-cost="pct">약 2.0% 자동<small>취득세·중개·등기</small></button>
+                <button type="button" class="seg-btn" data-cost="manual">직접 입력<small>만원 단위</small></button>
+              </div>
+              <div class="input-wrap" id="costManualWrap" style="margin-top:8px;display:none;">
+                <input type="number" id="houseCostManual" value="0" min="0" step="10" inputmode="numeric" />
+                <span class="unit">만원</span>
+              </div>
+              <div class="hint" id="costHint">부대비용 0원 (미포함)</div>
+            </div>
 
-        <div class="field">
-          <label class="field-label" for="defer">거치기간 <span class="field-hint">거치 중에는 이자만 납부</span></label>
-          <div class="input-wrap">
-            <input type="number" id="defer" value="0" min="0" step="1" inputmode="numeric" />
-            <span class="unit">개월</span>
-          </div>
-          <div class="hint" id="deferHint">0개월 (거치 없음)</div>
-        </div>
+            <div class="field">
+              <label class="field-label" for="defer">거치기간 <span class="field-hint">이자만 내는 기간</span></label>
+              <div class="input-wrap">
+                <input type="number" id="defer" value="0" min="0" step="1" inputmode="numeric" />
+                <span class="unit">개월</span>
+              </div>
+              <div class="hint" id="deferHint">0개월 (거치 없음)</div>
+            </div>
 
-        <div class="field">
-          <label class="field-label" for="extra">매월 추가 원금상환 <span class="field-hint">선택</span></label>
-          <div class="input-wrap">
-            <input type="number" id="extra" value="0" min="0" step="10" inputmode="numeric" />
-            <span class="unit">만원</span>
+            <div class="field">
+              <label class="field-label" for="extra">매월 추가 원금상환 <span class="field-hint">선택</span></label>
+              <div class="input-wrap">
+                <input type="number" id="extra" value="0" min="0" step="10" inputmode="numeric" />
+                <span class="unit">만원</span>
+              </div>
+              <div class="hint">0이면 추가상환 없음 · 입력하면 절약되는 이자를 계산합니다</div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">서민·실수요자 혜택 <span class="field-hint">부부합산 연소득 9천만·집값 8억 이하</span></div>
+              <div class="seg seg-1">
+                <button type="button" class="seg-btn" data-borrower="breadwin">서민·실수요자로 계산<small>생애최초가 아니어도 우대 LTV</small></button>
+              </div>
+              <div class="hint">누르면 위 ‘처음이에요/아니요’ 대신 이 기준으로 계산합니다. 다시 누르면 해제됩니다.</div>
+            </div>
           </div>
-          <div class="hint">0이면 추가상환 없음 · 입력 시 절감 이자와 단축 기간을 계산합니다</div>
-        </div>
+        </details>
       </section>
 
       <section class="card" id="mbtiSection">
         <div class="card-title">
-          <span>2. 나의 대출 성향 진단 <span class="field-hint" style="font-weight:600;">(대출 MBTI)</span></span>
+          <span>2. 어떤 갚는 방법이 편할까요?</span>
           <span class="field-hint">3문항 · 바로 결과</span>
         </div>
-        <p class="note" style="margin:-4px 0 14px;">돈 관리 스타일과 보유 계획을 고르면 1번에 입력한 <b>대출 원금·금리·기간·DSR 그대로</b> 어울리는 상환방식을 추천합니다. 결과 카드 아래에서 <b>추천 방식을 바로 적용</b>할 수 있고, 적용하면 3번부터 모든 계산이 그 방식으로 바뀝니다.</p>
+        <p class="note" style="margin:-4px 0 12px;">돈 쓰는 습관만 고르면 지금 조건에 맞는 갚는 방법을 골라 드려요. 아래 3번부터 모든 숫자가 그 방법으로 바뀝니다.</p>
 
         <div class="mbti-q">
-          <div class="mbti-q-label"><span class="qno">Q1</span>돈 관리 스타일</div>
+          <div class="mbti-q-label"><span class="qno">Q1</span>여유 돈이 생기면?</div>
           <div class="mbti-opts">
-            <button type="button" class="mbti-opt active" data-q="q1" data-v="saving">빚부터 빨리 갚아야 안심<small>안정·절약파</small></button>
-            <button type="button" class="mbti-opt" data-q="q1" data-v="leverage">남는 돈은 투자·사업에 굴림<small>현금흐름·레버리지파</small></button>
-            <button type="button" class="mbti-opt" data-q="q1" data-v="budget">매달 똑같이 나가는 게 최고<small>계획·예산파</small></button>
+            <button type="button" class="mbti-opt active" data-q="q1" data-v="saving">빚부터 갚기</button>
+            <button type="button" class="mbti-opt" data-q="q1" data-v="leverage">투자·굴리기</button>
+            <button type="button" class="mbti-opt" data-q="q1" data-v="budget">매달 똑같이</button>
           </div>
         </div>
 
         <div class="mbti-q">
-          <div class="mbti-q-label"><span class="qno">Q2</span>거주·보유 계획 <span class="field-hint">5번 보유기간과 연동</span></div>
+          <div class="mbti-q-label"><span class="qno">Q2</span>이 집에 얼마나 사시나요? <span class="field-hint">5번 보유기간과 연동</span></div>
           <div class="mbti-opts">
-            <button type="button" class="mbti-opt" data-q="q2" data-v="move">3~7년 내 매도·갈아타기<small>이동·유연</small></button>
-            <button type="button" class="mbti-opt" data-q="q2" data-v="mid">10년 전후 보유<small>중기 보유</small></button>
-            <button type="button" class="mbti-opt" data-q="q2" data-v="life">만기까지 평생 실거주<small>장기 안정</small></button>
+            <button type="button" class="mbti-opt" data-q="q2" data-v="move">3~7년</button>
+            <button type="button" class="mbti-opt" data-q="q2" data-v="mid">10년쯤</button>
+            <button type="button" class="mbti-opt" data-q="q2" data-v="life">평생</button>
           </div>
         </div>
 
         <div class="mbti-q">
-          <div class="mbti-q-label"><span class="qno">Q3</span>앞으로의 소득·부담 선호</div>
+          <div class="mbti-q-label"><span class="qno">Q3</span>매달 갚는 돈, 어떤 게 좋아요?</div>
           <div class="mbti-opts">
-            <button type="button" class="mbti-opt" data-q="q3" data-v="min">지금 당장 월 부담 최소화<small>현금흐름 우선</small></button>
-            <button type="button" class="mbti-opt active" data-q="q3" data-v="interest">초반에 더 내고 총 이자 아까기<small>이자 최소</small></button>
-            <button type="button" class="mbti-opt" data-q="q3" data-v="fixed">매달 동일한 금액 유지<small>예산 고정</small></button>
+            <button type="button" class="mbti-opt" data-q="q3" data-v="min">처음엔 적게</button>
+            <button type="button" class="mbti-opt active" data-q="q3" data-v="interest">총 이자 적게</button>
+            <button type="button" class="mbti-opt" data-q="q3" data-v="fixed">매달 똑같이</button>
           </div>
         </div>
 
         <div id="mbtiResult" class="mbti-result"></div>
 
         <div class="method-pick" id="methodPick">
-          <div class="rec-head" style="margin-top:0;">이 상환방식으로 계산하기 <span class="field-hint" id="methodRecHint"></span></div>
+          <div class="rec-head" style="margin-top:0;">이 방법으로 계산하기 <span class="field-hint" id="methodRecHint"></span></div>
           <div class="seg" id="methodSeg">
-            <button type="button" class="seg-btn active" data-method="equal">원리금균등<small>매월 같은 금액</small><span class="rec-badge">추천</span></button>
-            <button type="button" class="seg-btn" data-method="equalP">원금균등<small>원금 고정·이자 감소</small><span class="rec-badge">추천</span></button>
-            <button type="button" class="seg-btn" data-method="step">체증식<small>원금 상환액이 매월 증가</small><span class="rec-badge">추천</span></button>
-            <button type="button" class="seg-btn" data-method="bullet">만기일시<small>이자만 내다 만기 상환</small><span class="rec-badge">추천</span></button>
+            <button type="button" class="seg-btn active" data-method="equal">원리금균등<span class="rec-badge">추천</span><small>매달 똑같은 금액</small></button>
+            <button type="button" class="seg-btn" data-method="equalP">원금균등<span class="rec-badge">추천</span><small>이자 총액이 가장 적음</small></button>
+            <button type="button" class="seg-btn" data-method="step">체증식<span class="rec-badge">추천</span><small>처음엔 적고 갈수록 늘어남</small></button>
+            <button type="button" class="seg-btn" data-method="bullet">만기일시<span class="rec-badge">추천</span><small>매달 이자만 내고 만기에 갚음</small></button>
           </div>
-          <p class="hint" id="methodPickHint">방식을 누르면 3번 상환 요약부터 9번 종합평가까지 바로 다시 계산됩니다.</p>
+          <p class="hint" id="methodPickHint">방식을 누르면 3번 숫자부터 바로 다시 계산됩니다.</p>
         </div>
       </section>
     </div>
 
     <section class="card">
       <div class="card-title">
-        <span>3. 상환 요약</span>
+        <span>3. 그래서 얼마 빌리고, 한 달에 얼마 내나요?</span>
         <span class="field-hint" id="methodLabel">원리금균등</span>
       </div>
-      <div class="kpi-grid">
+
+      <div class="hero-grid">
+        <div class="hero-stat">
+          <div class="hero-k">빌리는 돈</div>
+          <div class="hero-v" id="heroLoan">-</div>
+          <div class="hero-sub" id="heroLoanSub"></div>
+        </div>
+        <div class="hero-stat primary">
+          <div class="hero-k">한 달에 내는 돈</div>
+          <div class="hero-v" id="heroPay">-</div>
+          <div class="hero-sub" id="heroPaySub"></div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-k" id="heroBuyLabel">이 집, 살 수 있나요?</div>
+          <div class="hero-v" id="heroBuy">-</div>
+          <div class="hero-sub" id="heroBuySub"></div>
+        </div>
+      </div>
+
+      <details class="fold">
+        <summary><span>숫자 자세히 보기</span><span class="fold-sub">첫 달·마지막 달·총 이자·원금 대비 이자 비율</span></summary>
+        <div class="fold-body">
+          <div class="kpi-grid">
             <div class="kpi">
               <div class="kpi-label">첫 달 상환액</div>
               <div class="kpi-value primary" id="kpiFirst">-</div>
@@ -715,11 +814,13 @@
             </div>
           </div>
           <div class="extra-box off" id="extraBox"></div>
+        </div>
+      </details>
     </section>
 
     <section class="card">
       <div class="card-title">
-        <span>4. 4가지 상환방식 비교</span>
+        <span>4. 갚는 방법 4가지 비교</span>
         <span class="field-hint">원금·금리·기간·거치 동일 조건</span>
       </div>
       <div class="table-wrap">
@@ -742,7 +843,7 @@
 
     <section class="card">
       <div class="card-title">
-        <span>5. 예상 보유 기간(매도·대환) 시나리오</span>
+        <span>5. 몇 년 뒤 집을 팔면?</span>
         <span class="field-hint" id="holdLabel">5년 보유</span>
       </div>
       <p class="note" style="margin:-4px 0 10px;">집을 팔거나 갈아타기할 시점을 고르면 <b>그때까지 실제로 낸 원리금</b>과 <b>그때 갚아야 할 남은 원금</b>을 4가지 방식으로 비교합니다.</p>
@@ -787,6 +888,9 @@
       <div class="verdict-box" id="holdVerdict"></div>
     </section>
 
+    <details class="fold" id="detailFold">
+      <summary><span>📈 상환 스케줄·그래프 자세히 보기</span><span class="fold-sub">연도별 그래프 · 월별 360개월 표</span></summary>
+      <div class="fold-cards">
     <section class="card">
       <div class="card-title">
         <span>6. 연도별 원금·이자 추이</span>
@@ -826,22 +930,28 @@
       <p class="note" style="margin-top:8px;" id="schedNote"></p>
     </section>
 
+      </div>
+    </details>
+
     <section class="card">
       <div class="card-title">
-        <span>8. DSR(총부채원리금상환비율) 진단</span>
+        <span>8. 내 연봉으로 얼마나 빌릴 수 있을까? (DSR 한도)</span>
         <span class="field-hint">부부합산 소득 기준</span>
       </div>
 
+      <p class="easy-note">💡 <b>쉽게 이해하는 DSR:</b> 1년에 용돈(연봉) 1,000만 원을 받으면, 은행은 그중 400만 원(40%)까지만 빚 갚는 데 쓰라고 허락해 줘요. 이미 갚고 있는 다른 빚이 있으면 새로 빌릴 수 있는 한도가 그만큼 줄어듭니다.</p>
+      <p class="hint" style="margin:-6px 0 12px;">DSR = 연봉 대비 1년 빚 갚는 비율(DSR) · 은행권 40%, 비은행 50%가 기준이에요.</p>
+
       <div class="grid-2">
         <div class="field">
-          <label class="field-label" for="incomeSelf">본인 연봉</label>
+          <label class="field-label" for="incomeSelf">내 1년 연봉 (세전)</label>
           <div class="input-wrap">
             <input type="number" id="incomeSelf" value="0" min="0" step="100" inputmode="numeric" />
             <span class="unit">만원</span>
           </div>
         </div>
         <div class="field">
-          <label class="field-label" for="incomeSpouse">배우자 연봉 <span class="field-hint">맞벌이</span></label>
+          <label class="field-label" for="incomeSpouse">배우자 1년 연봉 (맞벌이일 때)</label>
           <div class="input-wrap">
             <input type="number" id="incomeSpouse" value="0" min="0" step="100" inputmode="numeric" />
             <span class="unit">만원</span>
@@ -849,35 +959,39 @@
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="field">
-          <label class="field-label" for="debtExisting">기존 대출 연 원리금</label>
-          <div class="input-wrap">
-            <input type="number" id="debtExisting" value="0" min="0" step="10" inputmode="numeric" />
-            <span class="unit">만원</span>
-          </div>
+      <div class="field">
+        <label class="field-label" for="debtExisting">지금 갚고 있는 다른 빚 (1년 합계)</label>
+        <div class="input-wrap">
+          <input type="number" id="debtExisting" value="0" min="0" step="10" inputmode="numeric" />
+          <span class="unit">만원</span>
         </div>
-        <div class="field">
-          <label class="field-label" for="stressRate">스트레스 가산금리</label>
-          <div class="input-wrap">
-            <select id="stressRate">
-              <option value="0">없음</option>
-              <option value="0.5">+0.5%p</option>
-              <option value="1">+1.0%p</option>
-              <option value="1.5">+1.5%p</option>
-              <option value="3">+3.0%p (수도권 주담대 참고)</option>
-            </select>
-          </div>
-        </div>
+        <div class="hint">자동차 할부·신용대출의 1년 원리금 합계예요. 없으면 0</div>
       </div>
 
-      <div class="field">
-        <div class="field-label">DSR 기준</div>
-        <div class="seg-2">
-          <button type="button" class="seg-btn active" data-limit="40">은행권 40%</button>
-          <button type="button" class="seg-btn" data-limit="50">비은행 50%</button>
+      <details class="fold" style="margin-bottom:14px;">
+        <summary><span>세부 기준</span><span class="fold-sub">스트레스 가산금리 · 40/50% 기준</span></summary>
+        <div class="fold-body">
+          <div class="field">
+            <label class="field-label" for="stressRate">스트레스 가산금리</label>
+            <div class="input-wrap">
+              <select id="stressRate">
+                <option value="0">없음</option>
+                <option value="0.5">+0.5%p</option>
+                <option value="1">+1.0%p</option>
+                <option value="1.5">+1.5%p</option>
+                <option value="3">+3.0%p (수도권 주담대 참고)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label">DSR 기준</div>
+            <div class="seg-2">
+              <button type="button" class="seg-btn active" data-limit="40">은행권 40%</button>
+              <button type="button" class="seg-btn" data-limit="50">비은행 50%</button>
+            </div>
+          </div>
         </div>
-      </div>
+      </details>
 
       <div id="dsrResult"></div>
       <p class="note" style="margin-top:10px;">
@@ -889,7 +1003,7 @@
 
     <section class="card">
       <div class="card-title">
-        <span>9. 종합평가 — 상환방식 · LTV · DSR 통합 판정</span>
+        <span>9. 종합평가 — 어떤 방법이 유리한가</span>
       </div>
 
       <div class="rank-grid" id="rankGrid"></div>
@@ -1174,6 +1288,12 @@
     /* ==== CORE END ==== */
 
     const METHODS = { equal: '원리금균등', equalP: '원금균등', step: '체증식', bullet: '만기일시' };
+    const METHOD_EASY = {
+      equal: '매달 똑같은 금액',
+      equalP: '이자 총액이 가장 적음',
+      step: '처음엔 적고 갈수록 늘어남',
+      bullet: '매달 이자만 내고 만기에 갚음'
+    };
     const ORDER = ['equal', 'equalP', 'step', 'bullet'];
     const DEFAULTS = {
       principal: '30000', principalUnit: 'man', rate: '3.8', term: '30',
@@ -1286,6 +1406,7 @@
       el('principal').readOnly = inputMode === 'house';
       el('principalUnit').disabled = inputMode === 'house';
       el('principalPresets').classList.toggle('hidden', inputMode === 'house');
+      el('principalField').classList.toggle('hidden', inputMode === 'house');
       el('principalModeHint').textContent = inputMode === 'house' ? '집 가격·자산에서 자동 계산' : '직접 입력';
       setHouseCostUI();
     }
@@ -1325,6 +1446,47 @@
       render();
     }
 
+    /* ---------- 상단 요약 히어로 · 상세 설정 뱃지 ---------- */
+    function updateHero(s, cur) {
+      el('heroLoan').textContent = koAmt(s.P);
+      el('heroLoanSub').textContent = inputMode === 'house'
+        ? '집값 + 부대비용 − 내 돈' : '직접 입력한 금액';
+      el('heroPay').textContent = won(firstPay(cur));
+      el('heroPaySub').textContent = METHODS[s.method] +
+        (s.defer > 0 ? ' · 거치 ' + s.defer + '개월 뒤 상환 시작' : ' · 첫 달 기준');
+
+      if (inputMode === 'house') {
+        const h = houseState();
+        const inc = (Math.max(0, num('incomeSelf')) + Math.max(0, num('incomeSpouse'))) * 10000;
+        const debt = Math.max(0, num('debtExisting')) * 10000;
+        const lim = loanLimitPlan(h.price, inc, debt, dsrLimit, loanRegion, loanBorrower, s.rate, s.months, s.defer, s.method);
+        const pc = purchaseCheck(h.price, h.assets, h.cost, lim.real);
+        el('heroBuyLabel').textContent = '이 집, 살 수 있나요?';
+        el('heroBuy').textContent = pc.ok ? '살 수 있어요' : koAmt(pc.gap) + ' 부족';
+        el('heroBuy').className = 'hero-v ' + (pc.ok ? 'ok' : 'no');
+        el('heroBuySub').textContent = '내 돈 ' + koAmt(h.assets) + ' + 가능 대출 ' + koAmt(lim.real) +
+          ' = ' + koAmt(pc.avail) + ' · 필요 ' + koAmt(pc.total);
+      } else {
+        el('heroBuyLabel').textContent = '총 갚는 돈';
+        el('heroBuy').textContent = koAmt(s.P + cur.totalInterest);
+        el('heroBuy').className = 'hero-v';
+        el('heroBuySub').textContent = '원금 ' + koAmt(s.P) + ' + 이자 ' + koAmt(cur.totalInterest);
+      }
+    }
+
+    function syncAdvBadge() {
+      var n = 0;
+      if (num('defer') > 0) n++;
+      if (num('extra') > 0) n++;
+      if (houseCostMode !== 'none') n++;
+      if (loanBorrower === 'breadwin') n++;
+      var b = el('advBadge');
+      if (b) {
+        b.textContent = n > 0 ? '설정됨 ' + n : '설정됨';
+        b.classList.toggle('on', n > 0);
+      }
+    }
+
     function renderHouse(s) {
       const h = houseState();
       el('housePriceHint').textContent = koAmt(h.price);
@@ -1336,7 +1498,6 @@
         : '부대비용 ' + koAmt(h.cost) + (h.costMode === 'pct'
           ? ' (집값의 ' + HOUSE_COST_PCT.toFixed(1) + '% 자동 추산)'
           : ' (직접 입력)') + ' · 참고 추산치입니다';
-      el('houseHint').textContent = '바꾸면 대출 원금이 자동으로 맞춰집니다';
 
       const income = (Math.max(0, num('incomeSelf')) + Math.max(0, num('incomeSpouse'))) * 10000;
       const existing = Math.max(0, num('debtExisting')) * 10000;
@@ -1375,28 +1536,31 @@
 
       el('fundsBox').innerHTML =
         '<div class="funds-head">' +
-          '<div><div class="funds-k">필요 대출금 (집 가격 + 부대비용 − 내 자산)</div>' +
+          '<div><div class="funds-k">필요한 대출금 <span class="ltv-help">집값 + 부대비용 − 내 돈</span></div>' +
           '<div class="funds-v">' + koAmt(h.need) + '</div></div>' +
-          '<span class="ltv-badge ' + band + '">LTV ' + pct(h.ltv) + ' · ' + bandTxt + '</span>' +
+          '<div style="text-align:right"><span class="ltv-badge ' + band + '">LTV ' + pct(h.ltv) + ' · ' + bandTxt + '</span>' +
+            '<div class="ltv-help">집값 대비 대출 비율(LTV)<br>집 가격의 몇 %까지 빌리는지 보여주는 숫자예요</div></div>' +
         '</div>' +
         '<div class="ltv-bar"><div class="ltv-fill ' + band + '" style="width:' + fillW.toFixed(1) + '%"></div>' +
           '<div class="ltv-mark" style="left:60%"></div><div class="ltv-mark" style="left:' + Math.min(100, lim.ltvPct) + '%"></div></div>' +
         '<div class="ltv-cap"><span>0%</span><span>LTV 한도 ' + lim.ltvPct + '% · 필요 대출 ' + pct(h.ltv) + '</span><span>100%</span></div>' +
-        '<div class="impact">' + rows + '</div>' +
         '<div class="buy-line ' + (pc.ok ? 'ok' : 'no') + '">' +
           (pc.ok
-            ? '✅ 이 집을 살 수 있습니다 — 내 자산 ' + koAmt(h.assets) + ' + 가능 대출 ' + koAmt(lim.real) + ' = ' + koAmt(pc.avail) + ' ≥ 필요 자금 ' + koAmt(pc.total)
-            : '⚠️ ' + koAmt(pc.gap) + ' 부족합니다 — 내 자산 ' + koAmt(h.assets) + ' + 가능 대출 ' + koAmt(lim.real) + ' = ' + koAmt(pc.avail) + ' < 필요 자금 ' + koAmt(pc.total)) +
-          '<small>' + (lim.byDsr === null
-            ? '연봉을 입력하면 DSR ' + dsrLimit + '% 한도까지 함께 따져 실제 가능 금액을 보여줍니다.<br>'
-            : '') +
-          'LTV 한도 ' + koAmt(lim.byLtv) + ' · 집값 구간 상한 ' + (lim.byCap === null ? '무제한' : koAmt(lim.byCap)) +
-          ' · DSR 한도 ' + (lim.byDsr === null ? '미입력' : koAmt(lim.byDsr)) + ' 중 가장 작은 값으로 정해집니다. 실제 한도 <b>' +
-          koAmt(lim.real) + '</b>, 병목은 <b>' + bottleneckText(lim, loanRegion) + '</b>. · LTV = 필요 대출금 ÷ 집 가격 · 상환 계산은 필요 대출금 기준' +
-          (band === 'warn' ? ' · 필요 LTV가 적용 한도(' + lim.ltvPct + '%)를 넘으면 자기자금을 더 넣거나 한도 내로 낮춰야 합니다.' : '') +
-          '</small>' +
-        '</div>';
+            ? '✅ 이 집을 살 수 있습니다 — 내 돈 ' + koAmt(h.assets) + ' + 가능 대출 ' + koAmt(lim.real) + ' = ' + koAmt(pc.avail) + ' ≥ 필요 자금 ' + koAmt(pc.total)
+            : '⚠️ ' + koAmt(pc.gap) + ' 부족합니다 — 내 돈 ' + koAmt(h.assets) + ' + 가능 대출 ' + koAmt(lim.real) + ' = ' + koAmt(pc.avail) + ' < 필요 자금 ' + koAmt(pc.total)) +
+        '</div>' +
+        '<details class="mini-fold"><summary>한도는 어떻게 정해졌나요?</summary><div class="impact">' + rows +
+          '<div class="impact-row"><span class="k">계산 방식</span><span class="v" style="text-align:right">' +
+            'LTV 한도 · 집값 구간 상한 · DSR 한도 중 가장 작은 값<br>실제 한도 <b>' + koAmt(lim.real) +
+            '</b> · 병목 <b>' + bottleneckText(lim, loanRegion) + '</b><br>' +
+            '<span style="color:var(--muted);font-weight:500">LTV = 필요 대출금 ÷ 집 가격</span>' +
+            (band === 'warn' ? '<br><span style="color:var(--warn)">필요 LTV가 적용 한도(' + lim.ltvPct + '%)를 넘으면 자기자금을 더 넣거나 한도 안으로 낮춰야 합니다.</span>' : '') +
+            (lim.byDsr === null ? '<br><span style="color:var(--muted);font-weight:500">연봉을 입력하면 DSR 기준까지 함께 따져요.</span>' : '') +
+          '</span></div></div></details>';
+
+      syncAdvBadge();
     }
+
 
     function render() {
       setModeUI();
@@ -1442,6 +1606,12 @@
         el('recGrid').innerHTML = '';
         el('recHint').textContent = '';
         el('mbtiResult').innerHTML = '<div class="dsr-empty">대출 원금을 입력하면 성향에 맞는 상환방식을 추천합니다.</div>';
+        el('heroLoan').textContent = '-';
+        el('heroPay').textContent = '-';
+        el('heroBuy').textContent = '-';
+        el('heroLoanSub').textContent = '';
+        el('heroPaySub').textContent = '';
+        el('heroBuySub').textContent = '';
         return;
       }
 
@@ -1491,6 +1661,8 @@
         exBox.innerHTML = '매월 추가 원금상환액을 입력하면 절감되는 총 이자와 단축 개월 수를 계산합니다.';
       }
 
+      updateHero(s, cur);
+
       /* ---------- 비교표 ---------- */
       const eqInt = cmp.equal.totalInterest;
       let cmpHtml = '';
@@ -1503,7 +1675,7 @@
             ? '<span class="neg">+' + koAmt(diff) + '</span>'
             : '<span class="pos">−' + koAmt(-diff) + '</span>');
         cmpHtml += '<tr class="' + (m === s.method ? 'active' : '') + '">' +
-          '<td>' + METHODS[m] + (m === s.method ? '<span class="row-tag">선택</span>' : '') + '</td>' +
+          '<td>' + METHODS[m] + '<small class="m-sub">' + METHOD_EASY[m] + '</small>' + (m === s.method ? '<span class="row-tag">선택</span>' : '') + '</td>' +
           '<td>' + won(firstPay(r)) + '</td>' +
           '<td>' + won(lastPay(r)) + '</td>' +
           '<td>' + won(r.totalInterest) + '</td>' +
@@ -2477,7 +2649,9 @@
 
     document.querySelectorAll('.seg-btn[data-borrower]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        loanBorrower = btn.dataset.borrower;
+        var nextBorrower = btn.dataset.borrower;
+        if (nextBorrower === 'breadwin' && loanBorrower === 'breadwin') nextBorrower = 'general';
+        loanBorrower = nextBorrower;
         localStorage.setItem(KEY('borrower_type'), loanBorrower);
         syncRegionBtns();
         render();
