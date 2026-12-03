@@ -1096,7 +1096,7 @@
 
     /* 병목 표시 문구 */
     function bottleneckText(lim, region, borrower) {
-      if (lim.bottleneck === 'dsr') return 'DSR 40%';
+      if (lim.bottleneck === 'dsr') return 'DSR ' + (lim.dsrPct || 40) + '%';
       if (lim.bottleneck === 'cap') return '집값 구간 상한 ' + eokText(lim.byCap);
       return (REGION_LABEL[region] || '수도권 비규제') + ' LTV ' + (lim.ltvPct || 70) + '%';
     }
@@ -1150,6 +1150,7 @@
         real: real,
         bottleneck: bk,
         ltvPct: (ltvPct || 70),
+        dsrPct: (dsrPct || 40),
         region: rg
       };
     }
