@@ -511,6 +511,14 @@
     .mbti-q-label { font-size: 12px; margin-bottom: 6px; }
     .seg-1 { grid-template-columns: 1fr; }
 
+    /* 좁은 폰 화면: 큰 숫자가 카드 밖으로 넘치지 않게 */
+    @media (max-width: 480px) {
+      .hero-v { font-size: 22px; }
+      .hero-stat { padding: 12px; }
+      .funds-v { font-size: 20px; }
+      .ltv-badge { font-size: 11px; padding: 3px 8px; }
+    }
+
 
     /* 정적 사이트용 내비게이션 */
     .site-nav {
