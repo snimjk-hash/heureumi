@@ -1083,7 +1083,7 @@
     }
 
     function capBandText(price, region) {
-      if (region === 'local') return '지방 비규제 · 금액 상한 없음 (LTV·DSR만 적용)';
+      if (region === 'local') return '지방 비규제 · 상한 없음';
       const p = Math.max(0, price || 0);
       if (p <= 1500000000) return '집값 15억 이하 · 상한 6억';
       if (p <= 2500000000) return '집값 15억 초과~25억 이하 · 상한 4억';
@@ -1388,11 +1388,11 @@
             ? '✅ 이 집을 살 수 있습니다 — 내 자산 ' + koAmt(h.assets) + ' + 가능 대출 ' + koAmt(lim.real) + ' = ' + koAmt(pc.avail) + ' ≥ 필요 자금 ' + koAmt(pc.total)
             : '⚠️ ' + koAmt(pc.gap) + ' 부족합니다 — 내 자산 ' + koAmt(h.assets) + ' + 가능 대출 ' + koAmt(lim.real) + ' = ' + koAmt(pc.avail) + ' < 필요 자금 ' + koAmt(pc.total)) +
           '<small>' + (lim.byDsr === null
-            ? '연봉을 입력하면 DSR ' + dsrLimit + '% 한도까지 함께 따져 실제 가능 금액을 보여줍니다. '
+            ? '연봉을 입력하면 DSR ' + dsrLimit + '% 한도까지 함께 따져 실제 가능 금액을 보여줍니다.<br>'
             : '') +
           'LTV 한도 ' + koAmt(lim.byLtv) + ' · 집값 구간 상한 ' + (lim.byCap === null ? '무제한' : koAmt(lim.byCap)) +
-          ' · DSR 한도 ' + (lim.byDsr === null ? '미입력' : koAmt(lim.byDsr)) + ' 중 가장 작은 <b>' +
-          bottleneckText(lim, loanRegion) + '</b>이 실제 한도입니다. · LTV = 필요 대출금 ÷ 집 가격 · 상환 계산은 필요 대출금 기준' +
+          ' · DSR 한도 ' + (lim.byDsr === null ? '미입력' : koAmt(lim.byDsr)) + ' 중 가장 작은 값으로 정해집니다. 실제 한도 <b>' +
+          koAmt(lim.real) + '</b>, 병목은 <b>' + bottleneckText(lim, loanRegion) + '</b>. · LTV = 필요 대출금 ÷ 집 가격 · 상환 계산은 필요 대출금 기준' +
           (band === 'warn' ? ' · 필요 LTV가 적용 한도(' + lim.ltvPct + '%)를 넘으면 자기자금을 더 넣거나 한도 내로 낮춰야 합니다.' : '') +
           '</small>' +
         '</div>';
@@ -2109,8 +2109,8 @@
             : '내 자산 + 실제 가능 대출 ' + koAmt(pcL.avail) + '로는 필요 자금 ' + koAmt(pcL.total) + '에 <b>' + koAmt(pcL.gap) + ' 부족</b>합니다.') +
           ' 적용 기준은 ' + REGION_LABEL[loanRegion] + ' · ' + BORROWER_LABEL[loanBorrower] + '으로 LTV ' + limL.ltvPct + '%. ' +
           '한도는 ① LTV ' + koAmt(limL.byLtv) + ' ② 집값 구간 상한 ' + (limL.byCap === null ? '무제한' : koAmt(limL.byCap)) +
-          ' ③ DSR ' + dsrLimit + '% ' + (limL.byDsr === null ? '미입력' : koAmt(limL.byDsr)) + ' 중 가장 작은 <b>' +
-          bottleneckText(limL, loanRegion) + '</b>이 실제 한도(' + koAmt(limL.real) + ')로 작용합니다.' +
+          ' ③ DSR ' + dsrLimit + '% ' + (limL.byDsr === null ? '미입력' : koAmt(limL.byDsr)) + ' 중 가장 작은 값으로 정해집니다. 실제 한도 <b>' +
+          koAmt(limL.real) + '</b>, 병목은 <b>' + bottleneckText(limL, loanRegion) + '</b>입니다.' +
           (limL.ltvReduced ? ' ⚠️ 서민·실수요 요건(부부합산 9천만·8억 이하)을 넘어 일반 ' + limL.ltvPct + '%로 계산했습니다.' : '') +
           '</li>';
         el('evalList').innerHTML = evalHtml;
