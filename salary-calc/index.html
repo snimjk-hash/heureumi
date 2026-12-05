@@ -72,6 +72,8 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
+      word-break: keep-all;
+      overflow-wrap: break-word;
       padding: 14px 14px calc(30px + env(safe-area-inset-bottom));
       -webkit-text-size-adjust: 100%;
       overflow-x: hidden;
@@ -120,11 +122,13 @@
 
     /* ── 레이아웃 ───────────────────────────────────────── */
     .layout { display: grid; grid-template-columns: 1fr; gap: 14px; min-width: 0; }
+    .col { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
     @media (min-width: 880px) {
       .layout { grid-template-columns: 1fr 1.02fr; align-items: start; }
-      .col { min-width: 0; }
+      .col-inputs { grid-column: 1; grid-row: 1; }
+      .col-notes { grid-column: 1; grid-row: 2; }
+      .col-results { grid-column: 2; grid-row: 1 / span 3; }
     }
-    .col { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
 
     .card {
       background: var(--card); border: 1px solid var(--border);
@@ -345,7 +349,7 @@
     <!-- ══════════ 실수령액 ══════════ -->
     <section id="panelPay" class="panel" role="tabpanel" aria-labelledby="tabPay">
       <div class="layout">
-        <div class="col">
+        <div class="col col-inputs">
           <div class="card">
             <h2 class="card-title">내 급여 조건 <span class="cap">세전 기준</span></h2>
 
@@ -442,7 +446,9 @@
               </div>
             </div>
           </div>
+        </div>
 
+        <div class="col col-notes">
           <div class="card">
             <h2 class="card-title">적용한 2026년 요율</h2>
             <ul class="rate-list">
@@ -460,7 +466,7 @@
           </div>
         </div>
 
-        <div class="col">
+        <div class="col col-results">
           <div class="slip">
             <div class="slip-top">
               <div>
@@ -529,7 +535,7 @@
     <!-- ══════════ 퇴직금 ══════════ -->
     <section id="panelSev" class="panel" role="tabpanel" aria-labelledby="tabSev" hidden>
       <div class="layout">
-        <div class="col">
+        <div class="col col-inputs">
           <div class="card">
             <h2 class="card-title">재직·급여 조건</h2>
 
@@ -601,19 +607,9 @@
 
             <p class="hint" id="sevWarn" hidden></p>
           </div>
-
-          <div class="card">
-            <h2 class="card-title">퇴직금은 이렇게 계산합니다</h2>
-            <p class="hint" style="margin-top:0">
-              1일 평균임금 = (최근 3개월 임금총액 + 연간 상여금×3/12 + 연차수당×3/12) ÷ 3개월 일수<br />
-              퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)<br />
-              퇴직소득세 = (환산급여 × 세율 ÷ 12 × 근속연수) — 근속연수공제·환산급여공제 반영
-            </p>
-            <p class="hint">계속근로 1년(365일) 미만은 근로자퇴직급여보장법상 법정 퇴직금 대상이 아닙니다.</p>
-          </div>
         </div>
 
-        <div class="col">
+        <div class="col col-results">
           <div class="slip">
             <div class="slip-top">
               <div>
@@ -634,6 +630,18 @@
             <div class="slip-foot">
               퇴직금은 회사의 취업규칙·퇴직연금 규정과 평균임금 산정 방식에 따라 달라질 수 있습니다.
             </div>
+          </div>
+        </div>
+
+        <div class="col col-notes">
+          <div class="card">
+            <h2 class="card-title">퇴직금은 이렇게 계산합니다</h2>
+            <p class="hint" style="margin-top:0">
+              1일 평균임금 = (최근 3개월 임금총액 + 연간 상여금×3/12 + 연차수당×3/12) ÷ 3개월 일수<br />
+              퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)<br />
+              퇴직소득세 = (환산급여 × 세율 ÷ 12 × 근속연수) — 근속연수공제·환산급여공제 반영
+            </p>
+            <p class="hint">계속근로 1년(365일) 미만은 근로자퇴직급여보장법상 법정 퇴직금 대상이 아닙니다.</p>
           </div>
         </div>
       </div>
