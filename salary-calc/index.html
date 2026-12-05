@@ -874,8 +874,8 @@
 
   function daysBetween(a, b) { return Math.round((b - a) / 86400000); }
 
-  /* 역월 3개월 전 날짜 (말일 보정) */
-  function monthsBefore(t, months) {
+  /* 역월 이동 (말일 보정) */
+  function addMonthsClamped(t, months) {
     var d = new Date(t);
     var y = d.getUTCFullYear(), m = d.getUTCMonth() + months;
     var day = d.getUTCDate();
@@ -884,6 +884,20 @@
     var last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
     if (day > last) day = last;
     return Date.UTC(y, m, day);
+  }
+
+  function monthsBefore(t, months) { return addMonthsClamped(t, months); }
+
+  /* 근속월수: 만 개월 + 남은 일수가 1일 이상이면 1개월 (소득세법: 1월 미만 일수는 1월로) */
+  function serviceMonths(start, end) {
+    if (end < start) return 0;
+    var s = new Date(start), e = new Date(end);
+    var months = (e.getUTCFullYear() - s.getUTCFullYear()) * 12 + (e.getUTCMonth() - s.getUTCMonth());
+    if (e.getUTCDate() < s.getUTCDate()) months -= 1;   // 그 달이 아직 차지 않음
+    if (months < 0) months = 0;
+    var anchor = addMonthsClamped(start, months);
+    if (end > anchor) months += 1;                      // 남은 일수 → 1개월
+    return months;
   }
 
   function calcSeverance(o) {
@@ -903,7 +917,8 @@
     var avgDaily = days3 > 0 ? wageTotal / days3 : 0;
     var amount = Math.floor(avgDaily * 30 * days / 365);
 
-    var taxYears = Math.max(1, Math.ceil(days / 365));     // 1년 미만은 1년으로
+    var months = serviceMonths(start, end);                // 총근속월수
+    var taxYears = Math.max(1, Math.ceil(months / 12));    // 1년 미만의 월수는 1년으로
     var sevDed = Math.min(amount, Math.floor(serviceYearsDeduction(taxYears)));
     var converted = (amount - sevDed) / taxYears * 12;
     var convDed = Math.min(converted, convertedPayDeduction(converted));
@@ -920,6 +935,7 @@
       leave3: leave3,
       avgDaily: avgDaily,
       amount: amount,
+      months: months,
       taxYears: taxYears,
       serviceDed: sevDed,
       converted: converted,
