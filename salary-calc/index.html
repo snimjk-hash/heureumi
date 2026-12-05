@@ -1125,7 +1125,7 @@
     for (var i = 0; i < steps.length; i++) {
       var annual = Math.max(0, baseAnnual + steps[i]);
       var r = calcPay({
-        monthly: Math.round(annual / div),
+        monthly: Math.floor(annual / div),
         sevIncl: state.sevIncl,
         nonTaxable: state.nonTaxable,
         family: state.family,
@@ -1188,7 +1188,7 @@
     rows.push('<div class="srow sub"><span>3개월 일수</span><b>' + fmt(r.days3) + '일</b></div>');
     rows.push('<div class="srow"><span>1일 평균임금</span><b>' + fmt(r.avgDaily) + '</b></div>');
     rows.push('<div class="srow plus"><span>퇴직금 (세전)</span><b>' + fmt(r.amount) + '</b></div>');
-    rows.push('<div class="srow sub"><span>근속연수(과세)</span><b>' + r.taxYears + '년</b></div>');
+    rows.push('<div class="srow sub"><span>근속연수 (1년 미만 올림)</span><b>' + r.taxYears + '년</b></div>');
     rows.push('<div class="srow sub"><span>근속연수공제</span><b>-' + fmt(r.serviceDed) + '</b></div>');
     rows.push('<div class="srow sub"><span>환산급여</span><b>' + fmt(r.converted) + '</b></div>');
     rows.push('<div class="srow sub"><span>환산급여공제</span><b>-' + fmt(r.convDed) + '</b></div>');
