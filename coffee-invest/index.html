@@ -1102,7 +1102,7 @@
 
       /* 항목 합계 */
       setText("sumMonthly", fmtNum(p.monthly) + "원");
-      setText("sumYearly", "1년이면 " + fmtNum(p.monthly * 12) + "원 · " + p.years + "년 원금 " + fmtNum(p.monthly * 12 * p.years) + "원");
+      setText("sumYearly", "1년이면 " + fmtNum(p.monthly * 12) + "원 · " + p.years + "년 뒤 " + compact(p.total) + "원");
       var coffeeM = cfg.coffee.on ? monthlyFromWeekly(cfg.coffee.week, cfg.coffee.price) : 0;
       var ottM = cfg.ott.on ? Math.round(cfg.ott.amount) : 0;
       var delM = cfg.delivery.on ? monthlyFromWeekly(cfg.delivery.week, cfg.delivery.price) : 0;
