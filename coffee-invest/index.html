@@ -1381,10 +1381,20 @@
           if (ok) {
             done();
           } else {
+            var details = $("copyPreview").closest("details");
+            if (details) details.open = true;
+            var pre = $("copyPreview");
+            try {
+              var range = document.createRange();
+              range.selectNodeContents(pre);
+              var sel = window.getSelection();
+              sel.removeAllRanges();
+              sel.addRange(range);
+            } catch (selErr) {}
             var hint = $("copyHint");
             hint.hidden = false;
-            hint.textContent = "복사가 막혔어요. 아래 '복사될 내용 보기'를 펼쳐 직접 선택해 복사해 주세요.";
-            $("copyPreview").closest("details").open = true;
+            hint.textContent = "복사 버튼이 막혔어요. 아래 문구가 선택되어 있으니 길게 눌러 ‘복사’를 눌러 주세요.";
+            try { pre.scrollIntoView({ block: "nearest" }); } catch (e2) {}
           }
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
