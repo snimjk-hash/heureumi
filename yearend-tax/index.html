@@ -149,6 +149,12 @@
   .stamp.zero { border-color: var(--muted); color: var(--muted); background: transparent; }
 
   .pb-body { padding: 16px 16px 14px 20px; }
+  .pb-main { min-width: 0; }
+  @media (min-width: 720px) {
+    .pb-body { display: grid; grid-template-columns: 1.04fr 1fr; gap: 0 22px; align-items: start; padding: 18px 20px 16px 22px; }
+    .pb-main { grid-column: 1; }
+    .pb-rows { grid-column: 2; margin-top: 0; border-top: none; border-left: 1px dashed var(--paper-line); padding: 3px 0 0 20px; }
+  }
   .pb-label { font-size: 12px; font-weight: 800; color: var(--muted); }
   .pb-amount {
     font-family: var(--mono); font-weight: 700; letter-spacing: -0.04em;
@@ -238,7 +244,8 @@
   input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
   .unit { font-size: 11.5px; color: var(--muted); font-weight: 700; margin-left: 8px; white-space: nowrap; }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  @media (min-width: 540px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
 
   .chips { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 7px; }
   .chip {
@@ -273,12 +280,12 @@
   }
   details.acc > summary {
     list-style: none; cursor: pointer; padding: 15px 16px;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    font-size: 14px; font-weight: 800;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px 10px;
+    flex-wrap: wrap; font-size: 14px; font-weight: 800;
   }
   details.acc > summary::-webkit-details-marker { display: none; }
   details.acc > summary .sum-l { display: flex; align-items: center; gap: 8px; }
-  details.acc > summary .sum-r { font-size: 11px; font-weight: 700; color: var(--primary); }
+  details.acc > summary .sum-r { font-size: 11px; font-weight: 700; color: var(--primary); white-space: nowrap; }
   details.acc > summary .sum-r::after { content: " ▾"; }
   details.acc[open] > summary .sum-r::after { content: " ▴"; }
   details.acc[open] > summary { border-bottom: 1px dashed var(--border); }
@@ -433,6 +440,7 @@
       <div class="stamp" id="stamp">환 급</div>
     </div>
     <div class="pb-body">
+      <div class="pb-main">
       <div class="pb-label" id="resultLabel">예상 환급액</div>
       <div class="pb-amount plus" id="refundBig">0<span class="won">원</span></div>
       <div class="pb-sub" id="refundSub">지방소득세 포함</div>
@@ -444,6 +452,7 @@
       <div class="pb-key">
         <span><i style="background:var(--primary)"></i>결정세액</span>
         <span><i style="background:var(--yellow)"></i>기납부세액</span>
+      </div>
       </div>
 
       <div class="pb-rows" id="miniRows"></div>
@@ -1648,29 +1657,29 @@ function buildDiagnosis(r) {
     /* ── 산출 과정 ── */
     var rows = "";
     rows += procRow("총급여", r.gross, "head");
-    rows += procRow("－ 근로소득공제", -r.wageDed);
-    rows += procRow("＝ 근로소득금액", r.wageIncome, "head");
-    rows += procRow("－ 인적공제 (" + r.family + "명)", -Math.min(r.personal, r.wageIncome));
-    rows += procRow("－ 연금보험료 (국민연금 4.75%)", -r.npDed);
+    rows += procRow("근로소득공제", -r.wageDed);
+    rows += procRow("근로소득금액", r.wageIncome, "head");
+    rows += procRow("인적공제 (" + r.family + "명)", -Math.min(r.personal, r.wageIncome));
+    rows += procRow("연금보험료 (국민연금 4.75%)", -r.npDed);
     if (r.scenario === "special") {
-      rows += procRow("－ 건강·장기요양·고용보험료", -r.health.total);
-      if (r.housing.total > 0) rows += procRow("－ 주택자금 (청약·주담대·전세)", -r.housing.total);
+      rows += procRow("건강·장기요양·고용보험료", -r.health.total);
+      if (r.housing.total > 0) rows += procRow("주택자금 (청약·주담대·전세)", -r.housing.total);
     }
-    rows += procRow("－ 신용카드 등 소득공제", -r.cardDed);
-    rows += procRow("＝ 과세표준", r.taxable, "head");
+    rows += procRow("신용카드 등 소득공제", -r.cardDed);
+    rows += procRow("과세표준", r.taxable, "head");
     rows += procRow("산출세액 (기본세율 " + Math.round(r.marginal * 100) + "% 구간)", r.sevTax);
-    if (r.reduction > 0) rows += procRow("－ 중소기업 취업자 감면", -r.reduction);
-    rows += procRow("－ 근로소득세액공제", -r.labor);
-    if (r.child > 0) rows += procRow("－ 자녀세액공제", -r.child);
-    if (r.birth > 0) rows += procRow("－ 출산·입양 세액공제", -r.birth);
-    if (r.marriage > 0) rows += procRow("－ 혼인세액공제", -r.marriage);
-    if (r.pension.credit > 0) rows += procRow("－ 연금계좌 세액공제", -r.pension.credit);
-    if (r.specialCredits > 0) rows += procRow("－ 보험·의료비·교육비·기부금·월세", -r.specialCredits);
-    if (r.standard > 0) rows += procRow("－ 표준세액공제", -r.standard);
-    rows += procRow("＝ 결정세액 (소득세)", r.decided, "result");
+    if (r.reduction > 0) rows += procRow("중소기업 취업자 감면", -r.reduction);
+    rows += procRow("근로소득세액공제", -r.labor);
+    if (r.child > 0) rows += procRow("자녀세액공제", -r.child);
+    if (r.birth > 0) rows += procRow("출산·입양 세액공제", -r.birth);
+    if (r.marriage > 0) rows += procRow("혼인세액공제", -r.marriage);
+    if (r.pension.credit > 0) rows += procRow("연금계좌 세액공제", -r.pension.credit);
+    if (r.specialCredits > 0) rows += procRow("보험·의료비·교육비·기부금·월세", -r.specialCredits);
+    if (r.standard > 0) rows += procRow("표준세액공제", -r.standard);
+    rows += procRow("결정세액 (소득세)", r.decided, "result");
     rows += procRow("지방소득세 (결정세액의 10%)", r.localTax, "dim");
     rows += procRow("기납부세액" + (r.paidIsEstimate ? " (추정)" : ""), r.paid, "dim");
-    rows += procRow(total >= 0 ? "＝ 돌려받을 세액 (지방세 포함)" : "＝ 더 낼 세액 (지방세 포함)", total, "result");
+    rows += procRow(total >= 0 ? "돌려받을 세액 (지방세 포함)" : "더 낼 세액 (지방세 포함)", total, "result");
     $("procRows").innerHTML = rows;
 
     /* 시나리오 안내 */
