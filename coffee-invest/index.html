@@ -434,10 +434,14 @@
     footer a { color: var(--muted); text-decoration: none; }
     footer a:hover { color: var(--primary); }
 
+    @media (max-width: 430px) {
+      .ctl-row { display: grid; grid-template-columns: 1fr; gap: 6px; }
+      .ctl-row .input-wrap { width: 100%; }
+      .ctl-row .chips { justify-content: flex-start; }
+    }
     @media (max-width: 360px) {
       .preset b { font-size: 11px; }
       .preset .p-rate { font-size: 12px; }
-      .ctl-row .input-wrap { width: 92px; }
     }
   </style>
   <script type="application/ld+json">
@@ -866,6 +870,18 @@
     return fmtNum(n);
   }
 
+  /* 표처럼 자리가 있는 곳에서는 억+만까지 보여준다 */
+  function compactDetailed(n) {
+    n = Math.round(n);
+    if (n >= 100000000) {
+      var eok = Math.floor(n / 100000000);
+      var man = Math.round((n % 100000000) / 10000);
+      if (man >= 10000) { eok += 1; man = 0; }
+      return eok + "억" + (man > 0 ? " " + fmtNum(man) + "만" : "");
+    }
+    return compact(n);
+  }
+
   var ANALOGY = [
     { u: 300000000, name: "아파트 전세 보증금", unit: "채", note: "수도권 기준 약 3억" },
     { u: 35000000, name: "중형차", unit: "대", note: "약 3,500만원" },
@@ -1121,7 +1137,7 @@
 
       /* 차트 */
       renderChart(cfg, p);
-      setText("chartNote", p.principal > 0 ? p.years + "년이면 원금의 " + (Math.round(p.multiple * 10) / 10) + "배" : "");
+      setText("chartNote", p.principal > 0 ? p.years + "년이면 원금의 " + (Math.round(p.multiple * 10) / 10) + "배" : "항목을 고르면 차트가 채워집니다");
 
       /* 진단 */
       var g = gradeOf(p.monthly);
@@ -1149,8 +1165,8 @@
         var isNow = yy === p.years;
         tb += '<tr class="' + (isNow ? "now" : "") + '">' +
           "<td>" + yy + "년" + (isNow ? '<span class="row-badge">지금</span>' : "") + "</td>" +
-          '<td class="num">' + compact(fv.principal) + "</td>" +
-          '<td class="num">' + compact(tot) + "</td>" +
+          '<td class="num">' + compactDetailed(fv.principal) + "</td>" +
+          '<td class="num">' + compactDetailed(tot) + "</td>" +
           '<td class="num">' + (fv.principal > 0 ? (Math.round(tot / fv.principal * 10) / 10) + "배" : "-") + "</td>" +
           "</tr>";
       }
@@ -1174,8 +1190,8 @@
         pb += "<tr" + (cur ? ' class="now"' : "") + ">" +
           "<td>" + pr.name + (cur ? '<span class="row-badge">선택</span>' : "") + "</td>" +
           '<td class="num">' + pr.rate.toFixed(1) + "%</td>" +
-          '<td class="num">' + compact(ptot) + "</td>" +
-          '<td class="num">' + compact(pgr) + "</td>" +
+          '<td class="num">' + compactDetailed(ptot) + "</td>" +
+          '<td class="num">' + compactDetailed(pgr) + "</td>" +
           "</tr>";
       }
       $("productBody").innerHTML = pb;
@@ -1301,6 +1317,7 @@
         var raw = $("rateCustom").value.replace(/[^0-9.]/g, "");
         var dot = raw.indexOf(".");
         if (dot !== -1) raw = raw.slice(0, dot + 1) + raw.slice(dot + 1).replace(/\./g, "");
+        if (parseFloat(raw) > 20) raw = "20";
         $("rateCustom").value = raw;
         recalc();
       });
