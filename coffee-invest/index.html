@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>커피값·구독료 절약 투자 시뮬레이터 | 10년 복리 계산 무료</title>
+  <meta name="description" content="매일 마시는 커피와 안 보는 구독료를 아껴 S&P500·배당 ETF에 10년 투자하면 얼마가 될까요? 월 절약액, 원금과 복리 수익, 세후 금액, 연 4% 인출 시 매달 들어오는 현금흐름까지 무료로 계산합니다." />
+  <meta name="theme-color" content="#1E6BFF" />
+  <link rel="icon" href="heoreumi.jpg" />
+  <link rel="canonical" href="https://snimjk-hash.github.io/heureumi/coffee-invest/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="커피값·구독료 절약 투자 시뮬레이터 | 10년 복리 계산" />
+  <meta property="og:description" content="커피·구독료·배달비를 아껴 5·10·20·30년 투자하면 얼마가 될까? 원금과 복리 수익, 세후 금액, 월 현금흐름까지 한 번에 계산하는 무료 시뮬레이터." />
+  <meta property="og:url" content="https://snimjk-hash.github.io/heureumi/coffee-invest/" />
+  <meta property="og:image" content="https://snimjk-hash.github.io/heureumi/heoreumi.jpg" />
+  <meta property="og:site_name" content="월급 밖 현금흐름 연구소" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #1e6bff;
+      --primary-soft: #eaf1ff;
+      --accent: #059669;
+      --accent-soft: #ecfdf5;
+      --yellow: #ffd54f;
+      --warn: #b45309;
+      --warn-soft: #fff7ed;
+      --paper: #fffdf6;
+      --paper-line: #efe6d2;
+      --shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
+      --shadow-lift: 0 12px 30px rgba(17, 24, 39, 0.10);
+      --radius: 16px;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #334155;
+        --primary: #3b82f6;
+        --primary-soft: rgba(59, 130, 246, 0.16);
+        --accent: #10b981;
+        --accent-soft: rgba(16, 185, 129, 0.14);
+        --yellow: #fbbf24;
+        --warn: #fbbf24;
+        --warn-soft: rgba(251, 191, 36, 0.12);
+        --paper: #1a2438;
+        --paper-line: #2c3a52;
+        --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+        --shadow-lift: 0 14px 34px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      padding: 14px 14px calc(30px + env(safe-area-inset-bottom));
+      -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+
+    .container { max-width: 1060px; margin: 0 auto; }
+
+    .site-nav {
+      display: flex; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px; font-size: 12px; font-weight: 700;
+    }
+    .site-nav a { color: var(--primary); text-decoration: none; }
+
+    /* ── 상단 배너 ───────────────────────────────────────── */
+    header.brand-hero {
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #1E6BFF 0%, #3B82F6 65%, #60A5FA 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 8px 22px rgba(30, 107, 255, 0.22);
+      overflow: hidden;
+    }
+    .brand-avatar {
+      width: 62px; height: 62px; border-radius: 14px; object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.85); flex-shrink: 0; background: #EAF4FF;
+    }
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 800;
+      color: #111827; background: #FFD54F;
+      padding: 2px 9px; border-radius: 999px; margin-bottom: 5px;
+    }
+    h1 { margin: 0 0 3px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: #fff; line-height: 1.3; }
+    .subtitle { margin: 0; font-size: 12px; color: rgba(255, 255, 255, 0.9); line-height: 1.45; }
+
+    /* ── 한눈에 보는 3칸 ─────────────────────────────────── */
+    .glance {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; margin-bottom: 14px; box-shadow: var(--shadow);
+    }
+    .g-cell { background: var(--card); padding: 10px 8px 9px; text-align: center; min-width: 0; }
+    .g-cell > span {
+      display: block; font-size: 10px; font-weight: 700; color: var(--muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .g-cell > b {
+      display: inline-block; margin-top: 3px; font-family: var(--mono);
+      font-size: clamp(14px, 4.4vw, 19px); font-weight: 700; letter-spacing: -0.03em;
+      line-height: 1.15; color: var(--text); white-space: nowrap;
+      max-width: calc(100% - 14px); overflow: hidden; text-overflow: ellipsis; vertical-align: bottom;
+    }
+    .g-cell > em { font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--muted); margin-left: 1px; }
+    .g-cell.hi > b { color: var(--primary); }
+    .g-cell.money > b { color: var(--accent); }
+
+    /* ── 레이아웃 ───────────────────────────────────────── */
+    .layout { display: grid; grid-template-columns: 1fr; gap: 14px; min-width: 0; }
+    .col { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+    @media (min-width: 900px) {
+      .layout { grid-template-columns: 1fr 1.02fr; align-items: start; }
+    }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 15px; box-shadow: var(--shadow);
+    }
+    .card-title {
+      font-size: 14.5px; font-weight: 800; margin: 0 0 4px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .card-title .cap { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+    .card-desc { margin: 0 0 12px; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+    .step-no {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px; border-radius: 7px; margin-right: 6px;
+      background: var(--primary); color: #fff; font-size: 11px; font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* ── 입력 공통 ──────────────────────────────────────── */
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+    .field-label {
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-size: 12.5px; font-weight: 700; margin-bottom: 6px;
+    }
+    .field-hint { font-size: 10.5px; font-weight: 500; color: var(--muted); }
+
+    .input-wrap {
+      display: flex; align-items: center; border: 1px solid var(--border);
+      border-radius: 10px; background: var(--bg); padding: 0 11px; height: 42px;
+    }
+    .input-wrap:focus-within { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); }
+    input[type="text"], input[type="number"] {
+      width: 100%; border: none; background: transparent; color: var(--text);
+      font-size: 15px; font-weight: 700; outline: none; font-family: inherit; min-width: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .unit { font-size: 11.5px; color: var(--muted); font-weight: 700; margin-left: 6px; white-space: nowrap; }
+
+    .chips { display: flex; gap: 5px; flex-wrap: wrap; }
+    .chip {
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      padding: 5px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; font-family: inherit; white-space: nowrap; line-height: 1.3;
+    }
+    .chip:active { transform: scale(0.97); }
+    .chip.on { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+
+    .seg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .seg.four { grid-template-columns: repeat(4, 1fr); }
+    .seg-btn {
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      border-radius: 10px; padding: 9px 4px; font-size: 12px; font-weight: 700;
+      cursor: pointer; font-family: inherit; line-height: 1.3; text-align: center;
+    }
+    .seg-btn small { display: block; font-size: 9.5px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+    .seg-btn.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .seg-btn.active small { color: var(--primary); }
+
+    /* ── 새는 돈 항목 ───────────────────────────────────── */
+    .item {
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 11px; background: var(--card);
+    }
+    .item + .item { margin-top: 8px; }
+    .item-head { display: flex; align-items: center; gap: 9px; }
+    .item-emoji {
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+      background: var(--primary-soft); display: flex; align-items: center;
+      justify-content: center; font-size: 17px; line-height: 1;
+    }
+    .item-name { flex: 1; min-width: 0; font-size: 13px; font-weight: 800; line-height: 1.3; }
+    .item-name small { display: block; font-size: 10.5px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+    .switch {
+      position: relative; width: 44px; height: 26px; border-radius: 999px;
+      border: none; background: var(--border); cursor: pointer; flex-shrink: 0;
+      transition: background 0.18s ease; padding: 0;
+    }
+    .switch span {
+      position: absolute; top: 3px; left: 3px; width: 20px; height: 20px;
+      border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      transition: left 0.18s ease;
+    }
+    .switch.on { background: var(--primary); }
+    .switch.on span { left: 21px; }
+    .switch:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .item-body {
+      margin-top: 10px; display: flex; flex-direction: column; gap: 7px;
+      transition: opacity 0.15s ease;
+    }
+    .item.off .item-body { opacity: 0.4; pointer-events: none; }
+    .item.off .item-name { color: var(--muted); }
+    .ctl-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .ctl-row .input-wrap { width: 104px; flex: 0 0 auto; height: 36px; }
+    .ctl-row .input-wrap input { font-size: 13.5px; }
+    .ctl-row .chips { flex: 1; min-width: 0; }
+    .item-sum { font-size: 11.5px; color: var(--muted); text-align: right; }
+    .item-sum b { color: var(--text); font-family: var(--mono); font-weight: 700; }
+    .item.off .item-sum b { color: var(--muted); }
+    .mini-label { font-size: 10.5px; font-weight: 700; color: var(--muted); min-width: 46px; }
+
+    .save-total {
+      margin-top: 11px; padding: 11px 13px; border-radius: 12px;
+      background: var(--primary-soft); display: flex; align-items: baseline;
+      justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .save-total span { font-size: 11.5px; font-weight: 800; color: var(--primary); }
+    .save-total b { font-family: var(--mono); font-size: 19px; font-weight: 700; letter-spacing: -0.03em; }
+    .save-total small { flex-basis: 100%; font-size: 10.5px; color: var(--muted); }
+
+    /* ── 투자처 프리셋 ──────────────────────────────────── */
+    .presets { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .preset {
+      text-align: left; border: 1px solid var(--border); background: var(--bg);
+      border-radius: 11px; padding: 9px 10px; cursor: pointer; font-family: inherit;
+      color: var(--text); line-height: 1.3; position: relative;
+    }
+    .preset b { display: block; font-size: 12px; font-weight: 800; }
+    .preset .p-rate { display: block; font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--primary); margin-top: 1px; }
+    .preset small { display: block; font-size: 9.5px; color: var(--muted); font-weight: 600; margin-top: 1px; }
+    .preset.active { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 1px var(--primary) inset; }
+    .preset .p-icon { font-size: 12px; margin-right: 2px; }
+
+    .tax-row { margin-top: 12px; display: grid; grid-template-columns: 1fr; gap: 7px; }
+    .hint { margin-top: 6px; font-size: 10.5px; color: var(--muted); line-height: 1.45; }
+    .hint b { color: var(--text); }
+
+    /* ── 영수증 ─────────────────────────────────────────── */
+    .receipt-wrap { filter: drop-shadow(0 10px 22px rgba(17, 24, 39, 0.12)); }
+    @media (prefers-color-scheme: dark) {
+      .receipt-wrap { filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.5)); }
+    }
+    .receipt {
+      position: relative; background: var(--paper);
+      padding: 15px 15px 13px;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), 97.5% 100%, 95% calc(100% - 7px), 92.5% 100%, 90% calc(100% - 7px), 87.5% 100%, 85% calc(100% - 7px), 82.5% 100%, 80% calc(100% - 7px), 77.5% 100%, 75% calc(100% - 7px), 72.5% 100%, 70% calc(100% - 7px), 67.5% 100%, 65% calc(100% - 7px), 62.5% 100%, 60% calc(100% - 7px), 57.5% 100%, 55% calc(100% - 7px), 52.5% 100%, 50% calc(100% - 7px), 47.5% 100%, 45% calc(100% - 7px), 42.5% 100%, 40% calc(100% - 7px), 37.5% 100%, 35% calc(100% - 7px), 32.5% 100%, 30% calc(100% - 7px), 27.5% 100%, 25% calc(100% - 7px), 22.5% 100%, 20% calc(100% - 7px), 17.5% 100%, 15% calc(100% - 7px), 12.5% 100%, 10% calc(100% - 7px), 7.5% 100%, 5% calc(100% - 7px), 2.5% 100%, 0 calc(100% - 7px));
+      padding-bottom: 18px;
+    }
+    .r-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .r-kicker {
+      font-family: var(--mono); font-size: 9.5px; font-weight: 700;
+      letter-spacing: 0.16em; color: var(--muted);
+    }
+    .r-no { font-family: var(--mono); font-size: 9.5px; color: var(--muted); }
+    .r-title { margin: 3px 0 0; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; }
+    .r-dash { border-top: 1px dashed var(--paper-line); margin: 12px 0; }
+    .r-amount-label { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-top: 12px; }
+    .r-amount {
+      font-family: var(--mono); font-size: clamp(25px, 7.6vw, 36px); font-weight: 700;
+      letter-spacing: -0.035em; line-height: 1.12; margin: 1px 0 0;
+      word-break: break-all; color: var(--text);
+    }
+    .r-amount .won { font-size: 0.46em; font-weight: 700; color: var(--muted); margin-left: 3px; letter-spacing: 0; }
+    .r-amount-sub { margin: 5px 0 0; font-size: 10.5px; color: var(--muted); line-height: 1.5; }
+    .r-amount-sub b { color: var(--text); }
+
+    .r-bar {
+      display: flex; height: 12px; border-radius: 999px; overflow: hidden;
+      margin: 12px 0 7px; background: var(--bg); gap: 2px;
+    }
+    .r-bar i { display: block; height: 100%; transition: width 0.25s ease; }
+    .rb-p { background: var(--primary); }
+    .rb-g { background: var(--yellow); }
+    .r-key { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--muted); }
+    .r-key > span { display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; }
+    .r-key i { width: 7px; height: 7px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
+    .r-key b { font-family: var(--mono); font-size: 12px; color: var(--text); font-weight: 700; }
+    .r-key em { font-style: normal; font-family: var(--mono); font-size: 10.5px; }
+
+    .cf { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .cf-label { font-size: 11.5px; font-weight: 800; line-height: 1.35; }
+    .cf-label span { display: block; font-size: 10px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+    .cf-val { font-size: 12px; color: var(--muted); text-align: right; }
+    .cf-val b { display: block; font-family: var(--mono); font-size: 17px; color: var(--accent); font-weight: 700; letter-spacing: -0.03em; }
+    .cf-sub { flex-basis: 100%; font-size: 10px; color: var(--muted); }
+    .cf-sub b { color: var(--text); }
+
+    .analogy { text-align: center; padding: 2px 0; }
+    .an-main { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; }
+    .an-main b { color: var(--primary); }
+    .an-sub { font-size: 10.5px; color: var(--muted); margin-top: 3px; line-height: 1.5; }
+
+    .r-foot {
+      margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--paper-line);
+      font-size: 9.5px; color: var(--muted); line-height: 1.5; display: flex;
+      justify-content: space-between; gap: 8px; align-items: flex-end;
+    }
+    .barcode {
+      width: 74px; height: 22px; flex-shrink: 0; opacity: 0.55; border-radius: 1px;
+      background: repeating-linear-gradient(90deg,
+        var(--text) 0 1.5px, transparent 1.5px 3.5px,
+        var(--text) 3.5px 4.5px, transparent 4.5px 7.5px,
+        var(--text) 7.5px 10px, transparent 10px 11.5px);
+    }
+
+    /* ── 연도별 차트 ────────────────────────────────────── */
+    .ychart { display: flex; align-items: flex-end; gap: 2px; height: 108px; margin-top: 10px; }
+    .ycol { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
+    .ycol i { display: block; width: 100%; transition: height 0.25s ease; }
+    .ycol .seg-g { background: var(--yellow); border-radius: 2px 2px 0 0; }
+    .ycol .seg-p { background: var(--primary); opacity: 0.88; }
+    .ycol.last .seg-g { background: var(--yellow); }
+    .chart-legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 10px; color: var(--muted); font-weight: 700; margin-top: 7px; }
+    .chart-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; }
+
+    /* ── 진단 ───────────────────────────────────────────── */
+    .grade-row { display: flex; align-items: center; gap: 12px; margin: 10px 0 12px; }
+    .stamp {
+      flex-shrink: 0; width: 70px; height: 70px; border: 2.5px solid var(--primary);
+      border-radius: 50%; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; color: var(--primary); transform: rotate(-8deg);
+      box-shadow: inset 0 0 0 2.5px var(--paper), inset 0 0 0 4px var(--primary);
+      background: transparent;
+    }
+    .stamp span { font-size: 7.5px; font-weight: 800; letter-spacing: 0.1em; margin-bottom: 1px; }
+    .stamp b { font-family: var(--mono); font-size: 25px; line-height: 1; }
+    .grade-text { min-width: 0; }
+    .grade-text b { display: block; font-size: 15px; font-weight: 800; }
+    .grade-text p { margin: 3px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+    .grade-text p b { display: inline; font-size: inherit; color: var(--text); }
+
+    .diag { display: flex; flex-direction: column; gap: 8px; }
+    .dtip {
+      border: 1px solid var(--border); border-left: 4px solid var(--primary);
+      border-radius: 11px; padding: 9px 11px; background: var(--card);
+    }
+    .dtip.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+    .dtip.good { border-left-color: var(--accent); background: var(--accent-soft); }
+    .dtip .k { font-size: 9.5px; font-weight: 800; color: var(--primary); letter-spacing: 0.03em; }
+    .dtip.warn .k { color: var(--warn); }
+    .dtip.good .k { color: var(--accent); }
+    .dtip .t { font-size: 12.3px; font-weight: 800; margin: 1px 0 2px; line-height: 1.35; }
+    .dtip .d { font-size: 11px; color: var(--muted); line-height: 1.55; }
+    .dtip .d b { color: var(--text); }
+    .dtip .d .em { color: var(--primary); font-weight: 800; }
+    .dtip.good .d .em { color: var(--accent); }
+
+    /* ── 복사 ───────────────────────────────────────────── */
+    .copy-box { margin-top: 14px; }
+    .copy-btn {
+      width: 100%; border: none; border-radius: 12px; padding: 13px 14px;
+      background: var(--primary); color: #fff; font-family: inherit;
+      font-size: 14px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 6px 16px rgba(30, 107, 255, 0.28);
+      transition: background 0.18s ease, transform 0.12s ease;
+    }
+    .copy-btn:active { transform: scale(0.99); }
+    .copy-btn.done { background: var(--accent); box-shadow: 0 6px 16px rgba(5, 150, 105, 0.28); }
+    .copy-btn[disabled] { background: var(--border); color: var(--muted); box-shadow: none; cursor: default; }
+    .copy-hint { margin: 6px 0 0; font-size: 10.5px; color: var(--muted); text-align: center; }
+    .copy-preview { margin-top: 8px; font-size: 11px; color: var(--muted); }
+    .copy-preview summary { cursor: pointer; font-weight: 700; color: var(--primary); }
+    .copy-preview pre {
+      margin: 7px 0 0; padding: 10px 11px; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; font-family: var(--mono); font-size: 10.5px; line-height: 1.65;
+      white-space: pre-wrap; word-break: break-all; color: var(--text);
+    }
+
+    /* ── 표 ─────────────────────────────────────────────── */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    th, td { padding: 8px 8px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; }
+    thead th { background: var(--bg); color: var(--muted); font-weight: 700; font-size: 10px; }
+    tbody tr:last-child td { border-bottom: none; }
+    td.num { font-family: var(--mono); letter-spacing: -0.02em; }
+    tr.now td { background: var(--primary-soft); font-weight: 800; }
+    tr.now td:first-child { color: var(--primary); }
+    .row-badge { font-size: 9px; font-weight: 800; color: var(--primary); border: 1px solid var(--primary); border-radius: 5px; padding: 0 4px; margin-left: 4px; vertical-align: 1px; }
+
+    /* ── 안내 ───────────────────────────────────────────── */
+    .notes { margin-top: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .note-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 15px 16px; box-shadow: var(--shadow);
+    }
+    .note-card h3 { margin: 0 0 8px; font-size: 13px; font-weight: 800; }
+    .note-card p, .note-card li { font-size: 11.5px; color: var(--muted); line-height: 1.65; margin: 0 0 6px; }
+    .note-card ul { margin: 0 0 6px; padding-left: 17px; }
+    .note-card ul:last-child, .note-card p:last-child { margin-bottom: 0; }
+    .note-card b { color: var(--text); }
+    .formula {
+      margin: 8px 0 0; padding: 10px 11px; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 9px; font-family: var(--mono); font-size: 10.5px; line-height: 1.7;
+      color: var(--text); white-space: pre-wrap; word-break: break-all;
+    }
+
+    footer {
+      margin-top: 18px; padding-top: 13px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+      font-size: 11px; color: var(--muted);
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--primary); }
+
+    @media (max-width: 360px) {
+      .preset b { font-size: 11px; }
+      .preset .p-rate { font-size: 12px; }
+      .ctl-row .input-wrap { width: 92px; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "커피값·구독료 절약 투자 시뮬레이터",
+    "url": "https://snimjk-hash.github.io/heureumi/coffee-invest/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "ko",
+    "description": "커피·구독료·배달비 등 새는 돈을 아껴 적립식으로 투자할 때의 원금과 복리 수익, 세후 금액, 월 현금흐름을 계산하는 무료 시뮬레이터입니다.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "provider": { "@type": "Organization", "name": "월급 밖 현금흐름 연구소", "url": "https://snimjk-hash.github.io/heureumi/" }
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <nav class="site-nav">
+      <a href="../">← 전체 계산기 목록</a>
+      <a href="https://blog.naver.com/heureumi_lab" target="_blank" rel="noopener">월급 밖 현금흐름 연구소</a>
+    </nav>
+
+    <header class="brand-hero">
+      <img src="heoreumi.jpg" alt="연구소장 흐름이" class="brand-avatar" />
+      <div>
+        <span class="badge">무료 · 회원가입 없음</span>
+        <h1>커피값·구독료 절약 투자 시뮬레이터</h1>
+        <p class="subtitle">매달 새는 돈을 아껴 10년 굴리면 얼마가 될까요? 원금과 복리 수익, 세후 금액, 월 현금흐름까지 바로 보여드립니다.</p>
+      </div>
+    </header>
+
+    <div class="glance">
+      <div class="g-cell hi">
+        <span>매달 아끼는 돈</span>
+        <b id="gMonthly">12.3만</b><em>원</em>
+      </div>
+      <div class="g-cell">
+        <span id="gTotalLabel">10년 뒤 자산</span>
+        <b id="gTotal">2,509만</b><em>원</em>
+      </div>
+      <div class="g-cell money">
+        <span>매달 현금흐름(4%)</span>
+        <b id="gCash">8.4만</b><em>원</em>
+      </div>
+    </div>
+
+    <main class="layout">
+      <div class="col">
+        <!-- ══ 1. 새는 돈 고르기 ══ -->
+        <section class="card">
+          <h2 class="card-title"><span><span class="step-no">1</span>새는 돈 고르기</span><span class="cap">켜고 끄기만 하세요</span></h2>
+          <p class="card-desc">지금 나에게 해당하는 항목만 켜면 매달 아끼는 돈이 바로 계산됩니다.</p>
+
+          <!-- 커피 -->
+          <div class="item" id="itemCoffee">
+            <div class="item-head">
+              <div class="item-emoji" aria-hidden="true">☕</div>
+              <div class="item-name">매일 마시는 커피<small id="coffeeMeta">주 5회 · 한 잔 4,500원</small></div>
+              <button class="switch on" id="coffeeOn" role="switch" aria-checked="true" aria-label="커피 절약 포함"><span></span></button>
+            </div>
+            <div class="item-body">
+              <div class="ctl-row">
+                <div class="input-wrap"><input type="text" id="coffeePrice" inputmode="numeric" autocomplete="off" aria-label="커피 한 잔 가격" value="4,500" /><span class="unit">원/잔</span></div>
+                <div class="chips" id="coffeeWeekChips">
+                  <button class="chip" data-v="2">주 2회</button>
+                  <button class="chip" data-v="3">주 3회</button>
+                  <button class="chip on" data-v="5">주 5회</button>
+                  <button class="chip" data-v="7">매일</button>
+                </div>
+              </div>
+              <div class="item-sum">월 <b id="coffeeMonth">97,500</b>원</div>
+            </div>
+          </div>
+
+          <!-- 구독료 -->
+          <div class="item" id="itemOtt">
+            <div class="item-head">
+              <div class="item-emoji" aria-hidden="true">🎬</div>
+              <div class="item-name">안 보는 OTT·구독료<small id="ottMeta">월 25,000원</small></div>
+              <button class="switch on" id="ottOn" role="switch" aria-checked="true" aria-label="구독료 절약 포함"><span></span></button>
+            </div>
+            <div class="item-body">
+              <div class="ctl-row">
+                <div class="input-wrap"><input type="text" id="ottAmount" inputmode="numeric" autocomplete="off" aria-label="월 구독료" value="25,000" /><span class="unit">원/월</span></div>
+                <div class="chips" id="ottChips">
+                  <button class="chip" data-v="15000">1.5만</button>
+                  <button class="chip on" data-v="25000">2.5만</button>
+                  <button class="chip" data-v="45000">4.5만</button>
+                </div>
+              </div>
+              <div class="item-sum">월 <b id="ottMonth">25,000</b>원</div>
+            </div>
+          </div>
+
+          <!-- 배달 -->
+          <div class="item off" id="itemDelivery">
+            <div class="item-head">
+              <div class="item-emoji" aria-hidden="true">🛵</div>
+              <div class="item-name">습관성 배달비·야식<small id="deliveryMeta">주 2회 · 1회 20,000원</small></div>
+              <button class="switch" id="deliveryOn" role="switch" aria-checked="false" aria-label="배달비 절약 포함"><span></span></button>
+            </div>
+            <div class="item-body">
+              <div class="ctl-row">
+                <div class="input-wrap"><input type="text" id="deliveryPrice" inputmode="numeric" autocomplete="off" aria-label="배달 1회 금액" value="20,000" /><span class="unit">원/회</span></div>
+                <div class="chips" id="deliveryWeekChips">
+                  <button class="chip" data-v="1">주 1회</button>
+                  <button class="chip on" data-v="2">주 2회</button>
+                  <button class="chip" data-v="3">주 3회</button>
+                </div>
+              </div>
+              <div class="item-sum">월 <b id="deliveryMonth">173,333</b>원</div>
+            </div>
+          </div>
+
+          <!-- 택시 -->
+          <div class="item off" id="itemTaxi">
+            <div class="item-head">
+              <div class="item-emoji" aria-hidden="true">🚕</div>
+              <div class="item-name">택시비·기타 소액<small id="taxiMeta">월 30,000원</small></div>
+              <button class="switch" id="taxiOn" role="switch" aria-checked="false" aria-label="택시비 절약 포함"><span></span></button>
+            </div>
+            <div class="item-body">
+              <div class="ctl-row">
+                <div class="input-wrap"><input type="text" id="taxiAmount" inputmode="numeric" autocomplete="off" aria-label="월 택시비·기타" value="30,000" /><span class="unit">원/월</span></div>
+                <div class="chips" id="taxiChips">
+                  <button class="chip on" data-v="30000">3만</button>
+                  <button class="chip" data-v="50000">5만</button>
+                  <button class="chip" data-v="100000">10만</button>
+                </div>
+              </div>
+              <div class="item-sum">월 <b id="taxiMonth">30,000</b>원</div>
+            </div>
+          </div>
+
+          <div class="save-total">
+            <span>매달 아끼는 돈</span>
+            <b id="sumMonthly">122,500원</b>
+            <small id="sumYearly">1년이면 1,470,000원 · 10년 원금 14,700,000원</small>
+          </div>
+        </section>
+
+        <!-- ══ 2. 어디에 굴릴까요 ══ -->
+        <section class="card">
+          <h2 class="card-title"><span><span class="step-no">2</span>어디에 굴릴까요?</span><span class="cap">수익률은 가정값</span></h2>
+          <p class="card-desc">같은 돈이라도 어디에 넣고 얼마나 두느냐에 따라 결과가 크게 달라집니다.</p>
+
+          <div class="presets" id="presetWrap" role="group" aria-label="투자처 선택">
+            <button class="preset" data-rate="3" data-label="은행 적금">
+              <b><span class="p-icon">🏦</span>은행 적금</b>
+              <span class="p-rate">연 3.0%</span>
+              <small>원금 보장 · 안전</small>
+            </button>
+            <button class="preset" data-rate="7.5" data-label="배당 ETF">
+              <b><span class="p-icon">💰</span>배당 ETF</b>
+              <span class="p-rate">연 7.5%</span>
+              <small>배당 재투자 가정</small>
+            </button>
+            <button class="preset active" data-rate="10" data-label="미국 S&amp;P500">
+              <b><span class="p-icon">🇺🇸</span>미국 S&amp;P500</b>
+              <span class="p-rate">연 10.0%</span>
+              <small>장기 평균 가정</small>
+            </button>
+            <button class="preset" data-rate="custom" data-label="직접 입력">
+              <b><span class="p-icon">✏️</span>직접 입력</b>
+              <span class="p-rate">0~20%</span>
+              <small>내 조건으로</small>
+            </button>
+          </div>
+
+          <div class="field" id="rateCustomWrap" hidden style="margin-top:9px;">
+            <div class="field-label"><span>연 수익률 직접 입력</span><span class="field-hint">0 ~ 20%</span></div>
+            <div class="input-wrap">
+              <input type="text" id="rateCustom" inputmode="decimal" autocomplete="off" aria-label="연 수익률" value="10" />
+              <span class="unit">%</span>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:12px;">
+            <div class="field-label"><span>얼마나 둘까요?</span><span class="field-hint">10년이 기본</span></div>
+            <div class="seg four" id="segYears" role="group" aria-label="투자 기간">
+              <button class="seg-btn" data-years="5">5년</button>
+              <button class="seg-btn active" data-years="10">10년<small>기본</small></button>
+              <button class="seg-btn" data-years="20">20년</button>
+              <button class="seg-btn" data-years="30">30년</button>
+            </div>
+          </div>
+
+          <div class="tax-row">
+            <div class="seg" id="segTax" role="group" aria-label="세전·세후">
+              <button class="seg-btn active" data-tax="pre">세전<small>세금 빼기 전</small></button>
+              <button class="seg-btn" data-tax="after">세후<small>15.4% 차감</small></button>
+            </div>
+            <p class="hint" id="taxHint">이자·배당소득세 <b>15.4%</b>(지방세 포함)를 수익에 적용합니다. 적금 이자와 배당 ETF 배당에 적용되는 기준입니다.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="col">
+        <!-- ══ 결과 영수증 ══ -->
+        <div class="receipt-wrap">
+        <section class="receipt" id="receipt" aria-live="polite">
+          <div class="r-top">
+            <span class="r-kicker">SAVINGS · RECEIPT</span>
+            <span class="r-no" id="rNo">NO. 2026-1207</span>
+          </div>
+          <h2 class="r-title" id="rTitle">10년 절약 결산</h2>
+
+          <div class="r-amount-label">예상 최종 자산</div>
+          <div class="r-amount" id="totalBig">25,093,510<span class="won">원</span></div>
+          <p class="r-amount-sub" id="totalSub">매달 <b>122,500원</b> × 120개월 · S&amp;P500 연 10.0%</p>
+
+          <div class="r-bar" aria-hidden="true">
+            <i class="rb-p" id="barPrincipal" style="width:58.6%"></i>
+            <i class="rb-g" id="barGrowth" style="width:41.4%"></i>
+          </div>
+          <div class="r-key">
+            <span><i class="rb-p" style="background:var(--primary)"></i>내가 낸 원금 <b id="rowPrincipal">14,700,000원</b> <em id="pctP">58.6%</em></span>
+            <span><i style="background:var(--yellow)"></i>복리로 불어난 수익 <b id="rowGrowth">10,393,510원</b> <em id="pctG">41.4%</em></span>
+          </div>
+
+          <div class="r-dash"></div>
+          <div class="cf">
+            <div class="cf-label">월급 밖 현금흐름<span>연 4%씩 꺼내 쓴다면</span></div>
+            <div class="cf-val">매달<b id="cfMonth">83,645원</b></div>
+            <div class="cf-sub">이 자산이 만드는 <b id="cfYear">연 1,003,740원</b>의 현금흐름</div>
+          </div>
+
+          <div class="r-dash"></div>
+          <div class="analogy">
+            <div class="an-main" id="analogyMain">경차 <b>약 2.1대</b> 값</div>
+            <div class="an-sub" id="analogySub">아메리카노 5,576잔 · 매달 치킨 3.6마리 값이 들어옵니다</div>
+          </div>
+
+          <div class="r-foot">
+            <span id="calcNote">월말 적립 · 월 복리 · 세전 기준</span>
+            <span class="barcode" aria-hidden="true"></span>
+          </div>
+        </section>
+        </div>
+
+        <!-- ══ 차트 ══ -->
+        <section class="card">
+          <h2 class="card-title">이렇게 불어납니다 <span class="cap">막대 하나가 1년</span></h2>
+          <div class="ychart" id="ychart" aria-hidden="true"></div>
+          <div class="chart-legend">
+            <span><i style="background:var(--primary)"></i>내 원금</span>
+            <span><i style="background:var(--yellow)"></i>복리 수익</span>
+            <span id="chartNote" style="margin-left:auto;">10년이면 원금의 1.7배</span>
+          </div>
+        </section>
+
+        <!-- ══ 진단 ══ -->
+        <section class="card" id="diagCard">
+          <h2 class="card-title">연구소장 흐름이의 종합 진단</h2>
+          <div class="grade-row">
+            <div class="stamp" aria-label="절약 파워 등급"><span>절약 파워</span><b id="gradeLetter">A</b></div>
+            <div class="grade-text">
+              <b id="gradeName">절약 고수</b>
+              <p id="gradeDesc">—</p>
+            </div>
+          </div>
+          <div class="diag" id="diagList"></div>
+
+          <div class="copy-box">
+            <button class="copy-btn" id="copyBtn" type="button">📋 내 결과 복사하기</button>
+            <p class="copy-hint">카톡·블로그 댓글에 그대로 붙여넣을 수 있어요</p>
+            <p class="copy-hint" id="copyHint" hidden></p>
+            <details class="copy-preview">
+              <summary>복사될 내용 보기</summary>
+              <pre id="copyPreview">—</pre>
+            </details>
+          </div>
+        </section>
+
+        <!-- ══ 기간별 ══ -->
+        <section class="card">
+          <h2 class="card-title">기간만 바꿔도 <span class="cap">같은 조건</span></h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>기간</th><th>내 원금</th><th>최종 자산</th><th>불어난 배수</th></tr></thead>
+              <tbody id="yearsBody"></tbody>
+            </table>
+          </div>
+          <p class="hint">지금 고른 수익률 <b id="yearsRate">연 10.0%</b> · <b id="yearsTax">세전</b> 기준입니다. 기간이 길어질수록 수익 비중이 빠르게 커집니다.</p>
+        </section>
+
+        <!-- ══ 투자처 비교 ══ -->
+        <section class="card">
+          <h2 class="card-title">같은 돈, 어디에 넣을까? <span class="cap">기간·세금 동일</span></h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>투자처</th><th>가정 수익률</th><th>최종 자산</th><th>불어난 수익</th></tr></thead>
+              <tbody id="productBody"></tbody>
+            </table>
+          </div>
+          <p class="hint">수익률은 시뮬레이션용 <b>가정값</b>이며 실제 상품 금리·수익률이 아닙니다. 투자에는 원금 손실 위험이 있습니다.</p>
+        </section>
+      </div>
+    </main>
+
+    <div class="notes">
+      <div class="note-card">
+        <h3>이렇게 계산했어요</h3>
+        <p>매달 같은 금액을 <b>월말</b>에 넣고, 매달 복리로 불어나는 적립식으로 계산합니다.</p>
+        <div class="formula">최종 자산 = 월 적립액 × ((1 + 연이율 ÷ 12)^(12 × 기간) − 1) ÷ (연이율 ÷ 12)
+내 원금   = 월 적립액 × 12 × 기간
+세후 금액 = 내 원금 + (최종 자산 − 내 원금) × (1 − 15.4%)</div>
+        <p>예를 들어 매달 122,500원을 연 10.0%로 10년 넣으면, 120회 적립으로 원금 14,700,000원이 25,093,510원이 됩니다. 세후로는 23,492,909원입니다.</p>
+      </div>
+
+      <div class="note-card">
+        <h3>계산에 반영한 것과 반영하지 않은 것</h3>
+        <ul>
+          <li><b>반영:</b> 월말 적립, 월 복리, 기간별(5·10·20·30년) 결과, 이자·배당소득세 15.4%(지방소득세 포함), 연 4% 인출 가정의 월 현금흐름.</li>
+          <li><b>미반영:</b> 물가상승률, 수수료·거래비용, 환율 변동, 금융소득 종합과세(연 2,000만원 초과), ISA·연금저축 세제혜택, 배당 지급 시점 차이.</li>
+          <li>배당 ETF의 분배금은 연 1회 재투자로, S&amp;P500은 배당 재투자 총수익 기준으로 단순화했습니다.</li>
+          <li>세후 계산은 <b>수익 전체에 15.4%</b>를 한 번에 적용한 근사치입니다. 실제로는 이자·배당이 발생할 때마다 원천징수되어 결과가 조금 달라질 수 있습니다.</li>
+          <li>연 3.0%·7.5%·10.0%는 사용자가 고른 <b>가정 수익률</b>입니다. S&amp;P500의 장기 평균 수익률은 약 연 10%(명목·배당 재투자) 수준으로 알려져 있지만, 이는 과거 통계이며 미래 수익을 보장하지 않습니다. 실제로는 해마다 큰 폭으로 오르내립니다.</li>
+        </ul>
+      </div>
+
+      <div class="note-card">
+        <h3>이용 시 유의사항</h3>
+        <p>이 시뮬레이터는 입력한 금액과 가정 수익률로 계산한 <b>참고용 결과</b>이며, 투자 권유나 금융 자문이 아닙니다. 실제 투자 결과는 시장 상황, 세금, 수수료, 환율에 따라 크게 달라질 수 있습니다.</p>
+        <p>절약 금액을 아끼지 않고 그대로 쓰면 당연히 결과는 0원입니다. 이 계산기는 “아낀 돈을 꾸준히 투자했다면”이라는 가정 위에서만 의미가 있습니다.</p>
+        <p>기준일 2026-12-07 · 월급 밖 현금흐름 연구소</p>
+      </div>
+    </div>
+
+    <footer>
+      <span>© 2026 월급 밖 현금흐름 연구소</span>
+      <span><a href="../">계산기 전체 보기</a> · <a href="https://blog.naver.com/heureumi_lab" target="_blank" rel="noopener">블로그</a></span>
+    </footer>
+  </div>
+
+  <script>
+  /*__CORE_START__*/
+  var SITE_URL = "https://snimjk-hash.github.io/heureumi/coffee-invest/";
+  var TAX_RATE = 0.154;
+
+  function fmtNum(n) {
+    n = Math.round(n);
+    var s = String(Math.abs(n));
+    var out = "";
+    for (var i = 0; i < s.length; i++) {
+      if (i > 0 && (s.length - i) % 3 === 0) out += ",";
+      out += s.charAt(i);
+    }
+    return (n < 0 ? "-" : "") + out;
+  }
+
+  function monthlyFromWeekly(perWeek, price) {
+    return Math.round(perWeek * price * 52 / 12);
+  }
+
+  function annuityFactor(annualPct, years) {
+    var i = annualPct / 100 / 12;
+    var n = years * 12;
+    if (i === 0) return n;
+    return (Math.pow(1 + i, n) - 1) / i;
+  }
+
+  function fvOfMonthly(monthly, annualPct, years) {
+    var factor = annuityFactor(annualPct, years);
+    var principal = monthly * years * 12;
+    var pre = monthly * factor;
+    return { total: pre, principal: principal, growth: pre - principal, factor: factor };
+  }
+
+  function project(cfg) {
+    var items = [];
+    var monthly = 0;
+    if (cfg.coffee.on) {
+      var cm = monthlyFromWeekly(cfg.coffee.week, cfg.coffee.price);
+      items.push({ key: "coffee", name: "커피", monthly: cm });
+      monthly += cm;
+    }
+    if (cfg.ott.on) {
+      var om = Math.round(cfg.ott.amount);
+      items.push({ key: "ott", name: "구독료", monthly: om });
+      monthly += om;
+    }
+    if (cfg.delivery.on) {
+      var dm = monthlyFromWeekly(cfg.delivery.week, cfg.delivery.price);
+      items.push({ key: "delivery", name: "배달·야식", monthly: dm });
+      monthly += dm;
+    }
+    if (cfg.taxi.on) {
+      var tm = Math.round(cfg.taxi.amount);
+      items.push({ key: "taxi", name: "택시·기타", monthly: tm });
+      monthly += tm;
+    }
+
+    var fv = fvOfMonthly(monthly, cfg.rate, cfg.years);
+    var growthShown = cfg.tax === "after" ? fv.growth * (1 - TAX_RATE) : fv.growth;
+    var total = fv.principal + growthShown;
+    var p = {
+      items: items,
+      monthly: monthly,
+      principal: Math.round(fv.principal),
+      preTotal: Math.round(fv.total),
+      preGrowth: Math.round(fv.growth),
+      growth: Math.round(growthShown),
+      total: Math.round(total),
+      rate: cfg.rate,
+      years: cfg.years,
+      tax: cfg.tax,
+      factor: fv.factor,
+      principalPct: total > 0 ? fv.principal / total * 100 : 0,
+      growthPct: total > 0 ? growthShown / total * 100 : 0,
+      multiple: fv.principal > 0 ? total / fv.principal : 0,
+      cashMonthly: Math.round(total * 0.04 / 12),
+      cashYearly: Math.round(total * 0.04)
+    };
+    return p;
+  }
+
+  function compact(n) {
+    n = Math.round(n);
+    function trim(x) { return String(x).replace(/\.0$/, ""); }
+    if (n >= 100000000) return trim((n / 100000000).toFixed(1)) + "억";
+    if (n >= 10000000) return fmtNum(Math.round(n / 10000)) + "만";
+    if (n >= 10000) return trim((n / 10000).toFixed(1)) + "만";
+    return fmtNum(n);
+  }
+
+  var ANALOGY = [
+    { u: 300000000, name: "아파트 전세 보증금", unit: "채", note: "수도권 기준 약 3억" },
+    { u: 35000000, name: "중형차", unit: "대", note: "약 3,500만원" },
+    { u: 12000000, name: "경차", unit: "대", note: "약 1,200만원" },
+    { u: 8000000, name: "유럽여행", unit: "번", note: "1회 약 800만원" },
+    { u: 3000000, name: "해외여행", unit: "번", note: "1회 약 300만원" },
+    { u: 1500000, name: "최신 스마트폰", unit: "대", note: "약 150만원" },
+    { u: 23000, name: "치킨", unit: "마리", note: "한 마리 약 2.3만원" },
+    { u: 4500, name: "아메리카노", unit: "잔", note: "한 잔 4,500원" }
+  ];
+
+  function analogy(amount, cash) {
+    if (amount <= 0) {
+      return { main: "아직 <b>0원</b>이에요", sub: "위에서 절약할 항목을 하나만 켜면 계산이 시작됩니다." };
+    }
+    var pick = null;
+    for (var i = 0; i < ANALOGY.length; i++) {
+      if (amount >= ANALOGY[i].u * 1.5) { pick = ANALOGY[i]; break; }
+    }
+    if (!pick) {
+      var cups = Math.max(1, Math.round(amount / 4500));
+      return { main: "아메리카노 <b>" + fmtNum(cups) + "잔</b> 값", sub: "금액은 작아도 10년이면 제법 불어납니다." };
+    }
+    var cnt = amount / pick.u;
+    var cntText = cnt >= 10 ? fmtNum(Math.round(cnt)) : String(Math.round(cnt * 10) / 10).replace(/\.0$/, "");
+    var chicken = cash > 0 ? (Math.round(cash / 23000 * 10) / 10) : 0;
+    return {
+      main: pick.name + " <b>약 " + cntText + pick.unit + "</b> 값",
+      sub: "아메리카노 " + fmtNum(Math.round(amount / 4500)) + "잔 · 매달 치킨 " + chicken + "마리 값이 들어옵니다"
+    };
+  }
+
+  function gradeOf(monthly) {
+    if (monthly >= 300000) return { letter: "S", name: "현금흐름 마스터" };
+    if (monthly >= 120000) return { letter: "A", name: "절약 고수" };
+    if (monthly >= 60000) return { letter: "B", name: "알뜰 실천가" };
+    if (monthly >= 20000) return { letter: "C", name: "절약 새싹" };
+    return { letter: "D", name: "새는 돈 점검" };
+  }
+
+  function gradeDesc(g, p) {
+    if (p.monthly <= 0) {
+      return "아직 아끼는 돈이 <b>0원</b>이에요. 커피 한 항목만 켜도 10년 뒤 결과가 달라집니다.";
+    }
+    var head;
+    if (g.letter === "S") head = "이 정도면 월급을 하나 더 만드는 속도예요.";
+    else if (g.letter === "A") head = "꽤 강한 절약 파워예요. 이 습관이 10년 쌓이면 큽니다.";
+    else if (g.letter === "B") head = "좋은 출발이에요. 한 항목만 더 줄이면 체감이 확 달라집니다.";
+    else if (g.letter === "C") head = "새는 돈을 찾아낸 것부터가 시작이에요.";
+    else head = "지금은 금액이 작지만, 0원보다는 훨씬 낫습니다.";
+    return head + " 매달 <b>" + fmtNum(p.monthly) + "원</b>을 " + p.years + "년 넣으면 <b>" + fmtNum(p.total) + "원</b>, 매달 " + fmtNum(p.cashMonthly) + "원이 굴러옵니다.";
+    }
+
+  function buildTips(cfg, p) {
+    var tips = [];
+    if (p.monthly <= 0) {
+      return [{ tone: "warn", k: "먼저", t: "절약할 항목을 하나 골라주세요", d: "커피·구독료 스위치를 켜면 바로 계산됩니다." }];
+    }
+
+    if (cfg.coffee.on && cfg.coffee.week > 1) {
+      var extraM = monthlyFromWeekly(1, cfg.coffee.price);
+      var extra = fvOfMonthly(extraM, cfg.rate, cfg.years).total;
+      var shown = cfg.tax === "after" ? extra * 0.846 : extra;
+      tips.push({
+        tone: "good", k: "한 잔만 더 줄이면",
+        t: "커피 주 " + cfg.coffee.week + "회 → " + (cfg.coffee.week - 1) + "회",
+        d: "매달 <b>" + fmtNum(extraM) + "원</b>이 더 모여 " + cfg.years + "년 뒤 <b>+" + fmtNum(Math.round(shown)) + "원</b>이 붙습니다."
+      });
+    }
+    if (cfg.delivery.on && cfg.delivery.week > 1) {
+      var exM = monthlyFromWeekly(1, cfg.delivery.price);
+      var ex = fvOfMonthly(exM, cfg.rate, cfg.years).total;
+      var exShown = cfg.tax === "after" ? ex * 0.846 : ex;
+      tips.push({
+        tone: "good", k: "배달 한 번만 참으면",
+        t: "배달 주 " + cfg.delivery.week + "회 → " + (cfg.delivery.week - 1) + "회",
+        d: "매달 <b>" + fmtNum(exM) + "원</b>이 더 남아 " + cfg.years + "년 뒤 <b>+" + fmtNum(Math.round(exShown)) + "원</b>이 됩니다."
+      });
+    }
+    if (cfg.years < 30 && tips.length < 3) {
+      var longerYears = cfg.years < 20 ? cfg.years * 2 : 30;
+      var fv2 = fvOfMonthly(p.monthly, cfg.rate, longerYears);
+      var g2 = cfg.tax === "after" ? fv2.growth * (1 - TAX_RATE) : fv2.growth;
+      var t2 = fv2.principal + g2;
+      tips.push({
+        tone: "", k: "기간의 힘",
+        t: "같은 돈을 " + longerYears + "년 굴리면 " + compact(Math.round(t2)) + "원",
+        d: "지금 결과(" + compact(p.total) + "원)의 <b>약 " + (p.total > 0 ? Math.round(t2 / p.total * 10) / 10 : 0) + "배</b>입니다. 수익률보다 <b>기간</b>이 더 강할 때가 많습니다."
+      });
+    }
+    if (cfg.tax === "after" && tips.length < 3) {
+      var diff = p.preTotal - p.total;
+      tips.push({
+        tone: "", k: "세금",
+        t: "세후로 " + compact(p.total) + "원, 세금 " + compact(diff) + "원",
+        d: "배당·이자소득세 15.4%를 뺀 금액입니다. <b>ISA·연금저축</b>을 쓰면 세금을 더 줄일 수 있어요."
+      });
+    } else if (cfg.tax !== "after" && tips.length < 3) {
+      var diff2 = p.preTotal - Math.round(p.principal + p.preGrowth * 0.846);
+      tips.push({
+        tone: "warn", k: "세금",
+        t: "세후로 보면 " + compact(diff2) + "원 줄어듭니다",
+        d: "이자·배당에는 <b>15.4%</b>가 붙습니다. 실제 통장에 들어오는 돈은 세후 기준으로 보세요."
+      });
+    }
+    if (tips.length < 3) {
+      if (cfg.rate >= 9) {
+        tips.push({
+          tone: "warn", k: "주의",
+          t: "연 " + cfg.rate + "%는 보장된 수익률이 아니에요",
+          d: "주식은 해마다 -20%~+30%를 오갑니다. 중간에 흔들려도 <b>10년 이상</b> 길게 가는 게 핵심입니다."
+        });
+      } else if (cfg.rate <= 4) {
+        tips.push({
+          tone: "", k: "참고",
+          t: "적금은 안전하지만 물가를 빼면 수익이 작아요",
+          d: "물가상승률을 연 2% 안팎으로 보면 실질 수익은 1% 안팎입니다. <b>기간</b>을 늘리는 쪽이 유리합니다."
+        });
+      }
+    }
+    return tips.slice(0, 3);
+  }
+
+  function rateLabelOf(cfg) {
+    if (cfg.custom) return "직접 입력";
+    if (cfg.rate === 3) return "은행 적금";
+    if (cfg.rate === 7.5) return "배당 ETF";
+    if (cfg.rate === 10) return "미국 S&P500";
+    return "직접 입력";
+  }
+
+  function copyText(cfg, p) {
+    var lines = [];
+    lines.push("☕ 커피·구독료 절약 " + p.years + "년 투자 시뮬레이션");
+    lines.push("");
+    lines.push("매달 아끼는 돈: " + fmtNum(p.monthly) + "원");
+    if (p.items.length) {
+      var parts = [];
+      for (var i = 0; i < p.items.length; i++) parts.push(p.items[i].name + " " + fmtNum(p.items[i].monthly) + "원");
+      lines.push("(" + parts.join(" + ") + ")");
+    }
+    lines.push(p.years + "년 뒤 예상 자산: " + fmtNum(p.total) + "원");
+    lines.push("· 내 원금 " + fmtNum(p.principal) + "원");
+    lines.push("· 복리 수익 " + fmtNum(p.growth) + "원");
+    lines.push(rateLabelOf(cfg) + " 연 " + Number(cfg.rate).toFixed(1) + "% · " + (cfg.tax === "after" ? "세후(15.4%)" : "세전") + " 기준");
+    lines.push("연 4% 인출 시 매달 +" + fmtNum(p.cashMonthly) + "원");
+    lines.push("");
+    lines.push("나도 계산해보기 → " + SITE_URL);
+    return lines.join("\n");
+  }
+  /*__CORE_END__*/
+  </script>
+
+  <script>
+  (function () {
+    var S = {
+      coffee: { on: true, week: 5 },
+      ott: { on: true },
+      delivery: { on: false, week: 2 },
+      taxi: { on: false },
+      rate: 10,
+      custom: false,
+      years: 10,
+      tax: "pre"
+    };
+    var currentCopy = "";
+    var copyTimer = null;
+
+    function $(id) { return document.getElementById(id); }
+    function numVal(id) {
+      var el = $(id);
+      if (!el) return 0;
+      var raw = String(el.value).replace(/[^0-9]/g, "");
+      var n = parseInt(raw, 10);
+      return isNaN(n) ? 0 : n;
+    }
+    function readCfg() {
+      var rate = S.rate;
+      if (S.custom) {
+        var raw = String($("rateCustom").value).replace(/[^0-9.]/g, "");
+        var dot = raw.indexOf(".");
+        if (dot !== -1) raw = raw.slice(0, dot + 1) + raw.slice(dot + 1).replace(/\./g, "");
+        rate = parseFloat(raw);
+        if (isNaN(rate)) rate = 0;
+        if (rate < 0) rate = 0;
+        if (rate > 20) rate = 20;
+      }
+      return {
+        coffee: { on: S.coffee.on, price: numVal("coffeePrice"), week: S.coffee.week },
+        ott: { on: S.ott.on, amount: numVal("ottAmount") },
+        delivery: { on: S.delivery.on, price: numVal("deliveryPrice"), week: S.delivery.week },
+        taxi: { on: S.taxi.on, amount: numVal("taxiAmount") },
+        rate: rate,
+        custom: S.custom,
+        years: S.years,
+        tax: S.tax
+      };
+    }
+
+    function setText(id, text) { var el = $(id); if (el) el.textContent = text; }
+    function setHTML(id, html) { var el = $(id); if (el) el.innerHTML = html; }
+
+    function recalc() {
+      var cfg = readCfg();
+      var p = project(cfg);
+      window.__p = p;
+      window.__cfg = cfg;
+      render(cfg, p);
+      return p;
+    }
+
+    function render(cfg, p) {
+      /* 한눈에 */
+      setText("gMonthly", compact(p.monthly));
+      setText("gTotalLabel", p.years + "년 뒤 자산");
+      setText("gTotal", compact(p.total));
+      setText("gCash", compact(p.cashMonthly));
+
+      /* 항목 합계 */
+      setText("sumMonthly", fmtNum(p.monthly) + "원");
+      setText("sumYearly", "1년이면 " + fmtNum(p.monthly * 12) + "원 · " + p.years + "년 원금 " + fmtNum(p.monthly * 12 * p.years) + "원");
+      var coffeeM = cfg.coffee.on ? monthlyFromWeekly(cfg.coffee.week, cfg.coffee.price) : 0;
+      var ottM = cfg.ott.on ? Math.round(cfg.ott.amount) : 0;
+      var delM = cfg.delivery.on ? monthlyFromWeekly(cfg.delivery.week, cfg.delivery.price) : 0;
+      var taxiM = cfg.taxi.on ? Math.round(cfg.taxi.amount) : 0;
+      setText("coffeeMonth", fmtNum(coffeeM));
+      setText("ottMonth", fmtNum(ottM));
+      setText("deliveryMonth", fmtNum(delM));
+      setText("taxiMonth", fmtNum(taxiM));
+      setText("coffeeMeta", "주 " + (cfg.coffee.week === 7 ? "7회(매일)" : cfg.coffee.week + "회") + " · 한 잔 " + fmtNum(cfg.coffee.price) + "원");
+      setText("ottMeta", "월 " + fmtNum(Math.round(cfg.ott.amount)) + "원");
+      setText("deliveryMeta", "주 " + cfg.delivery.week + "회 · 1회 " + fmtNum(cfg.delivery.price) + "원");
+      setText("taxiMeta", "월 " + fmtNum(Math.round(cfg.taxi.amount)) + "원");
+
+      /* 영수증 */
+      setText("rTitle", p.years + "년 절약 결산");
+      $("totalBig").innerHTML = fmtNum(p.total) + '<span class="won">원</span>';
+      var parts = [];
+      for (var i = 0; i < p.items.length; i++) parts.push(p.items[i].name + " " + fmtNum(p.items[i].monthly) + "원");
+      $("totalSub").innerHTML = "매달 <b>" + fmtNum(p.monthly) + "원</b> × " + (p.years * 12) + "개월 · " + rateLabelOf(cfg) + " 연 " + Number(cfg.rate).toFixed(1) + "%";
+      $("barPrincipal").style.width = (p.total > 0 ? p.principalPct : 0) + "%";
+      $("barGrowth").style.width = (p.total > 0 ? p.growthPct : 0) + "%";
+      setText("rowPrincipal", fmtNum(p.principal) + "원");
+      setText("rowGrowth", fmtNum(p.growth) + "원");
+      setText("pctP", (Math.round(p.principalPct * 10) / 10) + "%");
+      setText("pctG", (Math.round(p.growthPct * 10) / 10) + "%");
+      setText("cfMonth", fmtNum(p.cashMonthly) + "원");
+      $("cfYear").innerHTML = "연 " + fmtNum(p.cashYearly) + "원";
+      var an = analogy(p.total, p.cashMonthly);
+      $("analogyMain").innerHTML = an.main;
+      setText("analogySub", an.sub);
+      setText("calcNote", "월말 적립 · 월 복리 · " + (cfg.tax === "after" ? "세후(15.4%)" : "세전") + " 기준");
+
+      /* 차트 */
+      renderChart(cfg, p);
+      setText("chartNote", p.principal > 0 ? p.years + "년이면 원금의 " + (Math.round(p.multiple * 10) / 10) + "배" : "");
+
+      /* 진단 */
+      var g = gradeOf(p.monthly);
+      setText("gradeLetter", g.letter);
+      setText("gradeName", g.name);
+      setHTML("gradeDesc", gradeDesc(g, p));
+      var tips = buildTips(cfg, p);
+      var html = "";
+      for (var j = 0; j < tips.length; j++) {
+        html += '<div class="dtip ' + tips[j].tone + '">' +
+          '<div class="k">' + tips[j].k + "</div>" +
+          '<div class="t">' + tips[j].t + "</div>" +
+          '<div class="d">' + tips[j].d + "</div></div>";
+      }
+      $("diagList").innerHTML = html;
+
+      /* 기간별 표 */
+      var rows = [5, 10, 20, 30];
+      var tb = "";
+      for (var k = 0; k < rows.length; k++) {
+        var yy = rows[k];
+        var fv = fvOfMonthly(p.monthly, cfg.rate, yy);
+        var gr = cfg.tax === "after" ? fv.growth * (1 - TAX_RATE) : fv.growth;
+        var tot = fv.principal + gr;
+        var isNow = yy === p.years;
+        tb += '<tr class="' + (isNow ? "now" : "") + '">' +
+          "<td>" + yy + "년" + (isNow ? '<span class="row-badge">지금</span>' : "") + "</td>" +
+          '<td class="num">' + compact(fv.principal) + "</td>" +
+          '<td class="num">' + compact(tot) + "</td>" +
+          '<td class="num">' + (fv.principal > 0 ? (Math.round(tot / fv.principal * 10) / 10) + "배" : "-") + "</td>" +
+          "</tr>";
+      }
+      $("yearsBody").innerHTML = tb;
+      setText("yearsRate", "연 " + Number(cfg.rate).toFixed(1) + "%");
+      setText("yearsTax", cfg.tax === "after" ? "세후" : "세전");
+
+      /* 투자처 표 */
+      var products = [
+        { name: "은행 적금", rate: 3 },
+        { name: "배당 ETF", rate: 7.5 },
+        { name: "미국 S&P500", rate: 10 }
+      ];
+      var pb = "";
+      for (var q = 0; q < products.length; q++) {
+        var pr = products[q];
+        var pfv = fvOfMonthly(p.monthly, pr.rate, cfg.years);
+        var pgr = cfg.tax === "after" ? pfv.growth * (1 - TAX_RATE) : pfv.growth;
+        var ptot = pfv.principal + pgr;
+        var cur = !cfg.custom && Math.abs(cfg.rate - pr.rate) < 0.001;
+        pb += "<tr" + (cur ? ' class="now"' : "") + ">" +
+          "<td>" + pr.name + (cur ? '<span class="row-badge">선택</span>' : "") + "</td>" +
+          '<td class="num">' + pr.rate.toFixed(1) + "%</td>" +
+          '<td class="num">' + compact(ptot) + "</td>" +
+          '<td class="num">' + compact(pgr) + "</td>" +
+          "</tr>";
+      }
+      $("productBody").innerHTML = pb;
+
+      /* 복사 */
+      currentCopy = copyText(cfg, p);
+      window.__copyText = currentCopy;
+      setText("copyPreview", currentCopy);
+      var btn = $("copyBtn");
+      if (p.monthly <= 0) {
+        btn.disabled = true;
+        btn.textContent = "항목을 먼저 골라주세요";
+      } else {
+        btn.disabled = false;
+        if (!btn.classList.contains("done")) btn.textContent = "📋 내 결과 복사하기";
+      }
+    }
+
+    function renderChart(cfg, p) {
+      var wrap = $("ychart");
+      var years = p.years;
+      var max = 0, data = [], y;
+      for (y = 1; y <= years; y++) {
+        var fv = fvOfMonthly(p.monthly, cfg.rate, y);
+        var gr = cfg.tax === "after" ? fv.growth * (1 - TAX_RATE) : fv.growth;
+        var row = { p: fv.principal, g: gr, t: fv.principal + gr };
+        if (row.t > max) max = row.t;
+        data.push(row);
+      }
+      var html = "";
+      for (y = 0; y < data.length; y++) {
+        var d = data[y];
+        var ph = max > 0 ? d.p / max * 100 : 0;
+        var gh = max > 0 ? d.g / max * 100 : 0;
+        html += '<div class="ycol' + (y === data.length - 1 ? " last" : "") + '" title="' + (y + 1) + "년: " + fmtNum(d.t) + '원">' +
+          '<i class="seg-g" style="height:' + gh.toFixed(2) + '%"></i>' +
+          '<i class="seg-p" style="height:' + ph.toFixed(2) + '%"></i>' +
+          "</div>";
+      }
+      wrap.innerHTML = html;
+    }
+
+    /* ── 입력 이벤트 ── */
+    function bindNum(el) {
+      el.addEventListener("input", function () {
+        var raw = el.value.replace(/[^0-9]/g, "");
+        el.value = raw === "" ? "" : fmtNum(parseInt(raw, 10));
+        recalc();
+      });
+      el.addEventListener("blur", function () {
+        if (el.value === "" || parseInt(el.value.replace(/[^0-9]/g, ""), 10) === 0) {
+          el.value = "0";
+          recalc();
+        }
+      });
+    }
+
+    function bindChips(containerId, onPick) {
+      var box = $(containerId);
+      if (!box) return;
+      box.addEventListener("click", function (e) {
+        var btn = e.target.closest(".chip");
+        if (!btn || !box.contains(btn)) return;
+        var chips = box.querySelectorAll(".chip");
+        for (var i = 0; i < chips.length; i++) chips[i].classList.remove("on");
+        btn.classList.add("on");
+        onPick(btn.getAttribute("data-v"));
+      });
+    }
+
+    function bindSwitch(id, key) {
+      var el = $(id);
+      el.addEventListener("click", function () {
+        var on = !(el.getAttribute("aria-checked") === "true");
+        el.setAttribute("aria-checked", on ? "true" : "false");
+        el.classList.toggle("on", on);
+        S[key].on = on;
+        var item = el.closest(".item");
+        if (item) item.classList.toggle("off", !on);
+        recalc();
+      });
+    }
+
+    function init() {
+      var ids = ["coffeePrice", "ottAmount", "deliveryPrice", "taxiAmount"];
+      for (var i = 0; i < ids.length; i++) {
+        var el = $(ids[i]);
+        el.value = fmtNum(parseInt(el.value.replace(/[^0-9]/g, ""), 10) || 0);
+        bindNum(el);
+      }
+
+      bindSwitch("coffeeOn", "coffee");
+      bindSwitch("ottOn", "ott");
+      bindSwitch("deliveryOn", "delivery");
+      bindSwitch("taxiOn", "taxi");
+
+      bindChips("coffeeWeekChips", function (v) { S.coffee.week = parseInt(v, 10); recalc(); });
+      bindChips("ottChips", function (v) { $("ottAmount").value = fmtNum(parseInt(v, 10)); recalc(); });
+      bindChips("deliveryWeekChips", function (v) { S.delivery.week = parseInt(v, 10); recalc(); });
+      bindChips("taxiChips", function (v) { $("taxiAmount").value = fmtNum(parseInt(v, 10)); recalc(); });
+
+      /* 투자처 */
+      $("presetWrap").addEventListener("click", function (e) {
+        var btn = e.target.closest(".preset");
+        if (!btn) return;
+        var all = $("presetWrap").querySelectorAll(".preset");
+        for (var i = 0; i < all.length; i++) all[i].classList.remove("active");
+        btn.classList.add("active");
+        var v = btn.getAttribute("data-rate");
+        if (v === "custom") {
+          S.custom = true;
+          $("rateCustomWrap").hidden = false;
+          $("rateCustom").value = String(S.rate);
+        } else {
+          S.custom = false;
+          S.rate = parseFloat(v);
+          $("rateCustomWrap").hidden = true;
+        }
+        recalc();
+      });
+
+      $("rateCustom").addEventListener("input", function () {
+        var raw = $("rateCustom").value.replace(/[^0-9.]/g, "");
+        var dot = raw.indexOf(".");
+        if (dot !== -1) raw = raw.slice(0, dot + 1) + raw.slice(dot + 1).replace(/\./g, "");
+        $("rateCustom").value = raw;
+        recalc();
+      });
+      $("rateCustom").addEventListener("blur", function () {
+        var v = parseFloat($("rateCustom").value);
+        if (isNaN(v)) v = 0;
+        if (v < 0) v = 0;
+        if (v > 20) v = 20;
+        $("rateCustom").value = String(v);
+        recalc();
+      });
+
+      $("segYears").addEventListener("click", function (e) {
+        var btn = e.target.closest(".seg-btn");
+        if (!btn) return;
+        var all = $("segYears").querySelectorAll(".seg-btn");
+        for (var i = 0; i < all.length; i++) all[i].classList.remove("active");
+        btn.classList.add("active");
+        S.years = parseInt(btn.getAttribute("data-years"), 10);
+        recalc();
+      });
+
+      $("segTax").addEventListener("click", function (e) {
+        var btn = e.target.closest(".seg-btn");
+        if (!btn) return;
+        var all = $("segTax").querySelectorAll(".seg-btn");
+        for (var i = 0; i < all.length; i++) all[i].classList.remove("active");
+        btn.classList.add("active");
+        S.tax = btn.getAttribute("data-tax");
+        recalc();
+      });
+
+      /* 복사 */
+      $("copyBtn").addEventListener("click", function () {
+        if (!currentCopy) return;
+        var btn = $("copyBtn");
+        var done = function () {
+          btn.classList.add("done");
+          btn.textContent = "✅ 복사 완료! 카톡에 붙여넣기 하세요";
+          var hint = $("copyHint");
+          hint.hidden = false;
+          hint.textContent = "클립보드에 저장했습니다. 붙여넣기(Ctrl+V / 길게 눌러 붙여넣기)로 사용하세요.";
+          if (copyTimer) clearTimeout(copyTimer);
+          copyTimer = setTimeout(function () {
+            btn.classList.remove("done");
+            btn.textContent = "📋 내 결과 복사하기";
+          }, 2600);
+        };
+        var fallback = function () {
+          var ta = document.createElement("textarea");
+          ta.value = currentCopy;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-1000px";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+          document.body.removeChild(ta);
+          if (ok) {
+            done();
+          } else {
+            var hint = $("copyHint");
+            hint.hidden = false;
+            hint.textContent = "복사가 막혔어요. 아래 '복사될 내용 보기'를 펼쳐 직접 선택해 복사해 주세요.";
+            $("copyPreview").closest("details").open = true;
+          }
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(currentCopy).then(done, fallback);
+        } else {
+          fallback();
+        }
+      });
+
+      recalc();
+    }
+
+    /* 테스트용 노출 */
+    window.CoffeeCalc = {
+      project: project,
+      analogy: analogy,
+      gradeOf: gradeOf,
+      buildTips: buildTips,
+      copyText: copyText,
+      fvOfMonthly: fvOfMonthly,
+      monthlyFromWeekly: monthlyFromWeekly,
+      recalc: recalc,
+      state: S
+    };
+
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+    else init();
+  })();
+  </script>
+</body>
+</html>
