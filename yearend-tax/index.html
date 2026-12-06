@@ -390,6 +390,7 @@
   .dock-b {
     flex: 0 0 auto; text-decoration: none; background: var(--primary); color: #fff;
     font-size: 12px; font-weight: 800; padding: 9px 13px; border-radius: 10px; white-space: nowrap;
+    border: none; font-family: inherit; cursor: pointer;
   }
   @media (min-width: 900px) { .dock { display: none; } body { padding-bottom: 30px; } }
 
@@ -893,7 +894,7 @@
     <span class="dock-k" id="dockLabel">예상 환급액</span>
     <span class="dock-amount plus" id="dockAmount">0원</span>
   </div>
-  <a class="dock-b" href="#passbook">산출 내역</a>
+  <button type="button" class="dock-b" id="dockGo">산출 내역</button>
 </div>
 
 <script>
@@ -1777,6 +1778,11 @@ function buildDiagnosis(r) {
         });
       })(SELECTS[i]);
     }
+
+    $("dockGo").addEventListener("click", function () {
+      var target = $("passbook");
+      if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
 
     /* 총급여 칩 */
     var chipBox = $("grossChips");
