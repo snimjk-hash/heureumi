@@ -465,7 +465,7 @@
     <div class="col col-in">
       <section class="card">
         <h2 class="card-title"><span class="num">1</span>내 급여 정보</h2>
-        <p class="card-desc">원천징수영수증(또는 급여명세서)을 보면 그대로 넣을 수 있어요. 모르는 항목은 비워 두세요.</p>
+        <p class="card-desc">원천징수영수증(또는 급여명세서)을 보면 그대로 넣을 수 있어요. 부양가족 수는 <b>본인을 포함</b>해 넣고, 모르는 항목은 비워 두세요.</p>
 
         <div class="field">
           <label class="fl" for="gross">총급여 <span class="hint">비과세(식대 등) 빼고, 연간</span></label>
@@ -499,7 +499,7 @@
 
         <div class="grid-2">
           <div class="field">
-            <label class="fl" for="family">부양가족 수 <span class="hint">본인 포함</span></label>
+            <label class="fl" for="family">부양가족 수</label>
             <div class="iw">
               <select id="family" aria-label="부양가족 수(본인 포함)">
                 <option value="1">1명 (본인만)</option>
@@ -514,7 +514,7 @@
             </div>
           </div>
           <div class="field">
-            <label class="fl" for="children">자녀 수 <span class="hint">기본공제 대상</span></label>
+            <label class="fl" for="children">자녀 수</label>
             <div class="iw">
               <select id="children" aria-label="자녀 수">
                 <option value="0">없음</option>
@@ -1676,6 +1676,7 @@ function buildDiagnosis(r) {
     if (r.pension.credit > 0) rows += procRow("연금계좌 세액공제", -r.pension.credit);
     if (r.specialCredits > 0) rows += procRow("보험·의료비·교육비·기부금·월세", -r.specialCredits);
     if (r.standard > 0) rows += procRow("표준세액공제", -r.standard);
+    if (r.credits > r.appliedCredits) rows += procRow("세액공제 미적용 (산출세액 한도)", -(r.credits - r.appliedCredits), "dim");
     rows += procRow("결정세액 (소득세)", r.decided, "result");
     rows += procRow("지방소득세 (결정세액의 10%)", r.localTax, "dim");
     rows += procRow("기납부세액" + (r.paidIsEstimate ? " (추정)" : ""), r.paid, "dim");
