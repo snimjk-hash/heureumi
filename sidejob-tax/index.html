@@ -570,8 +570,8 @@
         <div class="field">
           <label class="fl">사업자등록 <span class="hint">판정에서 가장 크게 갈려요</span></label>
           <div class="seg" id="depRegSeg">
-            <button type="button" class="seg-btn" data-reg="0">등록 안 함<small>3.3%로 받는 중</small></button>
-            <button type="button" class="seg-btn active" data-reg="1">등록함<small>사업자등록증 있음</small></button>
+            <button type="button" class="seg-btn active" data-reg="0">등록 안 함<small>3.3%로 받는 중</small></button>
+            <button type="button" class="seg-btn" data-reg="1">등록함<small>사업자등록증 있음</small></button>
           </div>
         </div>
 
@@ -880,7 +880,7 @@ function bizIncomeOf(revenue, rate) {
   } else {
     expense = revenue * base;
   }
-  expense = Math.floor(expense);
+  expense = Math.round(expense);
   if (expense > revenue) expense = revenue;
   return { expense: expense, income: Math.max(0, revenue - expense) };
 }
@@ -1132,7 +1132,7 @@ var state = {
   mode: "employee",
   emp:  { salary: 50000000, family: 1, revenue: 12000000, preset: "content", rate: 0.641, over: 0.497, ps: true },
   free: { revenue: 30000000, family: 1, preset: "content", rate: 0.641, over: 0.497, ps: true },
-  dep:  { registered: true, revenue: 10000000, preset: "content", rate: 0.641, over: 0.497, ps: true, other: 0, property: 0 }
+  dep:  { registered: false, revenue: 10000000, preset: "content", rate: 0.641, over: 0.497, ps: true, other: 0, property: 0 }
 };
 
 var $ = function (id) { return document.getElementById(id); };
