@@ -959,7 +959,7 @@ function calcSingle(input) {
     kind: kind, method: method, tax: taxKey, taxName: ENG.TAX[taxKey].name, taxRate: taxRate,
     rate: rate, amount: amount, months: months, years: years,
     principal: principal,
-    grossExact: grossExact, gross: st.gross, tax: st.tax, after: st.after, afterExact: afterExact,
+    grossExact: grossExact, gross: st.gross, taxAmount: st.tax, after: st.after, afterExact: afterExact,
     total: principal + st.after,
     effAnnual: effAnnual,
     taxGeneral: taxGeneral, taxSaved: taxSaved,
@@ -1291,7 +1291,7 @@ function diagCompare(a, cmp) {
     else say += " 상품 A와 B의 세후 이자가 같아요.";
   }
 
-  items.push("세전 이자 " + comma(a.gross) + "원에서 " + taxRatePct(a.tax) + " 세금 " + comma(a.tax) + "원을 떼고 " + comma(a.after) + "원을 받아요.");
+  items.push("세전 이자 " + comma(a.gross) + "원에서 " + taxRatePct(a.tax) + " 세금 " + comma(a.taxAmount) + "원을 떼고 " + comma(a.after) + "원을 받아요.");
   if (a.tax !== "general") {
     items.push("같은 이자를 일반과세(15.4%)로 받았다면 세금이 " + comma(a.taxGeneral) + "원 — 지금보다 " + comma(a.taxSaved) + "원을 덜 냈어요. 세제 혜택만큼 세후 수익이 커진 거예요.");
   } else {
@@ -1402,7 +1402,7 @@ function buildCopyCompare(a, cmp) {
   lines.push(a.kind === "deposit"
     ? "원금: " + comma(a.principal) + "원 · " + a.months + "개월"
     : "월 납입: " + comma(a.amount) + "원 × " + a.months + "개월 = 원금 " + comma(a.principal) + "원");
-  lines.push("세전 이자: " + comma(a.gross) + "원 → 세금 " + comma(a.tax) + "원 → 세후 이자 " + comma(a.after) + "원");
+  lines.push("세전 이자: " + comma(a.gross) + "원 → 세금 " + comma(a.taxAmount) + "원 → 세후 이자 " + comma(a.after) + "원");
   lines.push("만기 총 실수령액: " + comma(a.total) + "원 · 실질 세후 연이율 " + f2(a.effAnnual) + "%");
   lines.push("동일 세후 역산: 일반과세 기준 연 " + f2(a.equivGeneral * 100) + "% / 비과세 기준 연 " + f2(a.equivExempt * 100) + "%");
   if (cmp) {
@@ -1541,7 +1541,7 @@ function renderCompare() {
   $("resLabel").textContent = "세후 실수령 이자";
   $("resBig").className = "s-amt" + (a.after > 0 ? "" : " zero");
   $("resBig").innerHTML = comma(a.after) + "<em>원</em>";
-  $("resSub").textContent = "세전 이자 " + comma(a.gross) + "원에서 세금 " + comma(a.tax) + "원을 뗀 금액이에요.";
+  $("resSub").textContent = "세전 이자 " + comma(a.gross) + "원에서 세금 " + comma(a.taxAmount) + "원을 뗀 금액이에요.";
 
   var rows = [];
   function row(k, small, v, cls) {
@@ -1549,7 +1549,7 @@ function renderCompare() {
   }
   row("원금 합계", a.kind === "deposit" ? "목돈 한 번에" : "월 " + comma(a.amount) + "원 × " + a.months + "개월", comma(a.principal) + "원");
   row("세전 이자", "연 " + f2(a.rate * 100) + "% · " + methTxt, comma(a.gross) + "원");
-  row("이자소득세·지방세", taxRatePct(a.tax) + " 원천징수", "−" + comma(a.tax) + "원");
+  row("이자소득세·지방세", taxRatePct(a.tax) + " 원천징수", "−" + comma(a.taxAmount) + "원");
   row("세후 실수령 이자", "실제로 받는 이자", comma(a.after) + "원", "minus");
   row("만기 총 실수령액", "원금 + 세후 이자", comma(a.total) + "원");
   row("실질 세후 연이율", "세후 이자 ÷ 원금 ÷ 운용연수", f2(a.effAnnual) + "%");
