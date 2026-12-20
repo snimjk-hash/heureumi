@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>예적금 실수령 이자·풍차돌리기 비교기 | 세후 이자·세금 계산</title>
+  <meta name="description" content="예금·적금 세후 실수령 이자를 계산합니다. 일반과세 15.4%·세금우대 9.5%·조합저율과세 1.4%·비과세 0%, 단리·월복리, 정기예금·정기적금을 비교하고 동일 세후 수익률 역산·금융소득 2,000만 원 종합과세까지 확인하세요. 12·24·36개월 풍차돌리기 시뮬레이터 포함." />
+  <meta name="theme-color" content="#1E6BFF" />
+  <link rel="icon" href="../heoreumi.jpg" />
+  <link rel="canonical" href="https://snimjk-hash.github.io/heureumi/deposit-calc/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="예적금 실수령 이자·풍차돌리기 비교기 | 세후 이자·세금 계산" />
+  <meta property="og:description" content="세전 금리가 아니에요 — 세금을 떼고 실제로 받는 세후 이자를 계산하세요. 일반 15.4% vs 비과세 0%, 단리 vs 월복리, 정기예금 vs 정기적금을 나란히 비교하고 풍차돌리기 12·24·36개월을 시뮬레이션합니다." />
+  <meta property="og:url" content="https://snimjk-hash.github.io/heureumi/deposit-calc/" />
+  <meta property="og:image" content="https://snimjk-hash.github.io/heureumi/heoreumi.jpg" />
+  <meta property="og:site_name" content="월급 밖 현금흐름 연구소" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #1e6bff;
+      --primary-soft: #eaf1ff;
+      --accent: #059669;
+      --accent-soft: #ecfdf5;
+      --yellow: #ffd54f;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warn: #b45309;
+      --warn-soft: #fff7ed;
+      --paper: #fffdf6;
+      --paper-line: #e9dfc8;
+      --shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
+      --shadow-lift: 0 12px 30px rgba(17, 24, 39, 0.10);
+      --radius: 16px;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #334155;
+        --primary: #3b82f6;
+        --primary-soft: rgba(59, 130, 246, 0.16);
+        --accent: #10b981;
+        --accent-soft: rgba(16, 185, 129, 0.14);
+        --yellow: #fbbf24;
+        --danger: #f87171;
+        --danger-soft: rgba(248, 113, 113, 0.12);
+        --warn: #fbbf24;
+        --warn-soft: rgba(251, 191, 36, 0.12);
+        --paper: #1a2438;
+        --paper-line: #2c3a52;
+        --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+        --shadow-lift: 0 14px 34px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      padding: 14px 14px calc(88px + env(safe-area-inset-bottom));
+      -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+
+    .container { max-width: 1040px; margin: 0 auto; }
+
+    .site-nav {
+      display: flex; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px; font-size: 12px; font-weight: 700;
+    }
+    .site-nav a { color: var(--primary); text-decoration: none; }
+
+    /* ── 상단 배너 ───────────────────────────────────────── */
+    header.brand-hero {
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #1E6BFF 0%, #3B82F6 65%, #60A5FA 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 8px 22px rgba(30, 107, 255, 0.22);
+      overflow: hidden;
+    }
+    .brand-avatar {
+      width: 62px; height: 62px; border-radius: 14px; object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.85); flex-shrink: 0; background: #EAF4FF;
+    }
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 800;
+      color: #111827; background: #FFD54F;
+      padding: 2px 9px; border-radius: 999px; margin-bottom: 5px;
+    }
+    h1 { margin: 0 0 3px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: #fff; line-height: 1.3; }
+    .subtitle { margin: 0; font-size: 12px; color: rgba(255, 255, 255, 0.9); line-height: 1.45; }
+
+    /* ── 모드 선택 ───────────────────────────────────────── */
+    .mode-wrap { margin-bottom: 12px; }
+    .seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .seg.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .seg.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 640px) { .seg.four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .seg-btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      border-radius: 12px; padding: 9px 5px; font-size: 12px; font-weight: 800;
+      cursor: pointer; font-family: inherit; line-height: 1.3; text-align: center;
+      box-shadow: var(--shadow); min-width: 0;
+    }
+    .seg-btn small { display: block; font-size: 9.5px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+    .seg-btn.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .seg-btn.active small { color: var(--primary); }
+
+    /* ── 정산서(결과) ────────────────────────────────────── */
+    .stmt {
+      position: relative; background: var(--paper); border: 1px solid var(--paper-line);
+      border-radius: 18px; padding: 15px 16px 13px; margin-bottom: 14px;
+      box-shadow: var(--shadow-lift);
+    }
+    .stmt::before, .stmt::after {
+      content: ""; position: absolute; left: 12px; right: 12px; height: 6px;
+      background-image: radial-gradient(circle at 3px 3px, var(--bg) 3px, transparent 3.2px);
+      background-size: 10px 6px; background-repeat: repeat-x;
+    }
+    .stmt::before { top: -2px; }
+    .stmt::after { bottom: -2px; }
+    .stmt-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .stmt-kicker { font-size: 10px; font-weight: 800; letter-spacing: 0.06em; color: var(--muted); }
+    .stmt-title { margin: 2px 0 0; font-size: 14px; font-weight: 800; letter-spacing: -0.02em; }
+    .stmt-title small { display: block; font-size: 10px; font-weight: 600; color: var(--muted); margin-top: 1px; line-height: 1.45; }
+    .stamp {
+      transform: rotate(-9deg); border: 2px solid var(--accent); color: var(--accent);
+      font-weight: 900; font-size: 11.5px; letter-spacing: 0.1em; padding: 5px 9px;
+      border-radius: 7px; white-space: nowrap; flex-shrink: 0; margin-top: 2px; background: var(--accent-soft);
+    }
+    .stamp.plus { border-color: var(--danger); color: var(--danger); background: var(--danger-soft); }
+    .stamp.zero { border-color: var(--muted); color: var(--muted); background: transparent; }
+
+    .stmt-amt { padding: 2px 0 10px; border-bottom: 1px solid var(--paper-line); }
+    .stmt-amt > span { display: block; font-size: 11.5px; font-weight: 800; color: var(--muted); }
+    .s-amt {
+      font-family: var(--mono); font-size: clamp(25px, 8.2vw, 36px); font-weight: 800;
+      letter-spacing: -0.045em; line-height: 1.1; margin-top: 2px; color: var(--accent);
+      display: flex; align-items: baseline; gap: 3px; flex-wrap: wrap;
+    }
+    .s-amt.plus { color: var(--danger); }
+    .s-amt.zero { color: var(--text); }
+    .s-amt em { font-style: normal; font-size: 0.5em; font-weight: 700; color: var(--muted); letter-spacing: 0; }
+    .s-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    .stmt-rows { padding: 4px 0 2px; }
+    .s-row {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+      padding: 6px 0; border-bottom: 1px dashed var(--paper-line); font-size: 12px;
+    }
+    .s-row:last-child { border-bottom: none; }
+    .s-row > span { color: var(--muted); font-weight: 600; min-width: 0; }
+    .s-row > span small { display: block; font-size: 9.5px; font-weight: 500; opacity: 0.85; }
+    .s-row b { font-family: var(--mono); font-weight: 700; white-space: nowrap; font-size: 12.5px; }
+    .s-row b.plus { color: var(--danger); }
+    .s-row b.minus { color: var(--accent); }
+    .stmt-foot {
+      margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--paper-line);
+      font-size: 10.5px; color: var(--muted); line-height: 1.5;
+    }
+
+    /* ── 레이아웃 ───────────────────────────────────────── */
+    .layout { display: grid; grid-template-columns: 1fr; gap: 14px; min-width: 0; }
+    .col { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+    @media (min-width: 900px) {
+      .layout { grid-template-columns: 1fr 1fr; align-items: start; }
+    }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 15px; box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .card-title {
+      font-size: 14.5px; font-weight: 800; margin: 0 0 4px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .card-title .cap { font-size: 10.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .card-desc { margin: 0 0 12px; font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+    .num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px; border-radius: 7px; margin-right: 6px;
+      background: var(--primary); color: #fff; font-size: 11px; font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* ── 입력 공통 ──────────────────────────────────────── */
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+    .fl {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 6px;
+      font-size: 12.5px; font-weight: 700; margin-bottom: 6px;
+    }
+    .hint { font-size: 10.5px; font-weight: 500; color: var(--muted); text-align: right; }
+    .iw {
+      display: flex; align-items: center; border: 1px solid var(--border);
+      border-radius: 10px; background: var(--bg); padding: 0 11px; height: 42px;
+    }
+    .iw:focus-within { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); }
+    input[type="text"], select {
+      width: 100%; border: none; background: transparent; color: var(--text);
+      font-size: 15px; font-weight: 700; outline: none; font-family: inherit; min-width: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    select { font-size: 14px; }
+    .unit { font-size: 11.5px; color: var(--muted); font-weight: 700; margin-left: 6px; white-space: nowrap; }
+
+    .chips { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
+    .chip {
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      padding: 5px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; font-family: inherit; white-space: nowrap; line-height: 1.3;
+    }
+    .chip:active { transform: scale(0.97); }
+    .chip.on { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 380px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .toggle { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+    .toggle input { margin: 3px 0 0; width: 16px; height: 16px; accent-color: var(--primary); flex-shrink: 0; }
+
+    .presets { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .preset {
+      text-align: left; border: 1px solid var(--border); background: var(--bg);
+      border-radius: 10px; padding: 8px 9px; cursor: pointer; font-family: inherit;
+      color: var(--text); line-height: 1.3; min-width: 0;
+    }
+    .preset b { display: block; font-size: 12px; font-weight: 800; }
+    .preset small { display: block; font-size: 9.5px; font-weight: 600; color: var(--muted); margin-top: 2px; font-family: var(--mono); }
+    .preset.on { background: var(--primary-soft); border-color: var(--primary); }
+    .preset.on b { color: var(--primary); }
+    .preset.on small { color: var(--primary); }
+
+    .biz-line {
+      margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: var(--bg);
+      font-size: 11px; color: var(--muted); line-height: 1.55;
+    }
+    .biz-line b { color: var(--text); font-family: var(--mono); font-weight: 700; }
+
+    /* ── A vs B 비교 ────────────────────────────────────── */
+    .vs-item {
+      border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px;
+      margin-bottom: 8px; background: var(--bg); min-width: 0;
+    }
+    .vs-item.win { border-color: var(--accent); background: var(--accent-soft); }
+    .vs-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12px; font-weight: 800; }
+    .vs-head .tag { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--primary); color: #fff; white-space: nowrap; }
+    .vs-head .tag.b { background: var(--accent); }
+    .vs-sub { font-size: 10.5px; color: var(--muted); margin: 2px 0 7px; line-height: 1.45; }
+    .vs-amt { font-family: var(--mono); font-size: 18px; font-weight: 800; letter-spacing: -0.03em; }
+    .vs-amt small { font-size: 10px; font-weight: 700; color: var(--muted); margin-left: 5px; font-family: inherit; letter-spacing: 0; }
+    .vs-bar { height: 9px; border-radius: 999px; background: var(--border); overflow: hidden; margin-top: 6px; }
+    .vs-bar i { display: block; height: 100%; border-radius: 999px; background: var(--primary); }
+    .vs-item.win .vs-bar i { background: var(--accent); }
+    .vs-say { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--primary-soft); font-size: 12.5px; font-weight: 700; line-height: 1.55; }
+    .vs-say b { color: var(--primary); }
+    .vs-note { margin: 8px 0 0; font-size: 11px; color: var(--muted); line-height: 1.6; }
+    .vs-note b { color: var(--text); font-family: var(--mono); }
+    .vs-empty { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.6; }
+
+    /* ── 풍차 통계·차트·표 ──────────────────────────────── */
+    .wm-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .wm-stat { border: 1px solid var(--border); border-radius: 12px; padding: 9px 10px; background: var(--bg); min-width: 0; }
+    .wm-stat small { display: block; font-size: 10px; font-weight: 700; color: var(--muted); line-height: 1.35; }
+    .wm-stat b { display: block; font-family: var(--mono); font-size: 13.5px; font-weight: 800; letter-spacing: -0.03em; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wm-stat b.green { color: var(--accent); }
+
+    .legend-row { display: flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 700; color: var(--muted); margin: 6px 0 4px; flex-wrap: wrap; }
+    .lg { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+    .lg-blue { background: #1E6BFF; }
+    .lg-green { background: #059669; }
+    .lg-yellow { background: #F59E0B; }
+    .chart-wrap { width: 100%; min-width: 0; overflow: hidden; }
+    .chart-wrap svg { display: block; width: 100%; height: auto; }
+    .chart-wrap svg text { fill: var(--muted); font-family: Pretendard, -apple-system, sans-serif; }
+    .chart-wrap svg .grid { stroke: var(--border); }
+    .chart-wrap svg .bar-c { fill: #1E6BFF; }
+    .chart-wrap svg .bar-m { fill: #059669; }
+    .chart-wrap svg .line-i { fill: none; stroke: #F59E0B; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+    .chart-wrap svg .area-i { fill: rgba(245, 158, 11, 0.16); }
+    .chart-wrap svg .dot-i { fill: #F59E0B; }
+
+    .wm-scroll { margin-top: 12px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 12px; max-width: 100%; }
+    .wm-table { width: 100%; min-width: 580px; border-collapse: collapse; font-size: 11px; }
+    .wm-table th { position: sticky; top: 0; background: var(--card); color: var(--muted); font-weight: 800; font-size: 10.5px; text-align: right; padding: 8px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    .wm-table th:first-child, .wm-table td:first-child { text-align: left; }
+    .wm-table td { padding: 6px 8px; text-align: right; border-bottom: 1px dashed var(--border); font-family: var(--mono); white-space: nowrap; }
+    .wm-table td:first-child { font-family: inherit; font-weight: 700; }
+    .wm-table td small { font-family: inherit; font-size: 9.5px; font-weight: 600; color: var(--muted); }
+    .wm-table tr:last-child td { border-bottom: none; }
+    .wm-table tr.ms td { background: var(--primary-soft); font-weight: 800; }
+    .wm-table td.mat { color: var(--accent); font-weight: 700; }
+    .wm-note { margin: 8px 0 0; font-size: 10px; color: var(--muted); line-height: 1.6; }
+
+    /* ── 종합진단 ───────────────────────────────────────── */
+    .diag-hero {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
+      font-size: 14.5px; font-weight: 800;
+    }
+    .diag-hero img { width: 30px; height: 30px; border-radius: 9px; object-fit: cover; border: 1px solid var(--border); }
+    .diag-say {
+      margin: 0 0 10px; padding: 11px 12px; border-radius: 12px;
+      background: var(--primary-soft); color: var(--text); font-size: 12.5px; line-height: 1.6; font-weight: 600;
+    }
+    .diag-say b { color: var(--primary); }
+    .diag-say .danger-t { color: var(--danger); }
+    .diag-list { list-style: none; padding: 0; margin: 0; }
+    .diag-list li {
+      position: relative; padding-left: 15px; font-size: 11.5px; line-height: 1.6;
+      color: var(--text); margin-bottom: 6px;
+    }
+    .diag-list li::before { content: "·"; position: absolute; left: 4px; color: var(--primary); font-weight: 900; }
+    .diag-list li:last-child { margin-bottom: 0; }
+    .diag-tips { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .diag-tips h3 { margin: 0 0 6px; font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: 0.02em; }
+    .diag-tips ul { list-style: none; padding: 0; margin: 0; }
+    .diag-tips li {
+      position: relative; padding-left: 16px; font-size: 11px; line-height: 1.6;
+      color: var(--muted); margin-bottom: 5px;
+    }
+    .diag-tips li::before { content: "→"; position: absolute; left: 0; color: var(--yellow); font-weight: 900; }
+
+    /* ── 복사 ───────────────────────────────────────────── */
+    .copy-btn {
+      width: 100%; border: none; border-radius: 12px; background: var(--primary); color: #fff;
+      font-family: inherit; font-size: 13.5px; font-weight: 800; padding: 12px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px;
+    }
+    .copy-btn:active { transform: scale(0.99); }
+    .copy-hint { margin: 7px 0 0; font-size: 10px; color: var(--muted); text-align: center; line-height: 1.5; }
+    .copy-preview { margin-top: 9px; }
+    .copy-preview summary { font-size: 11px; font-weight: 700; color: var(--muted); cursor: pointer; }
+    .copy-preview pre {
+      white-space: pre-wrap; word-break: break-all; font-family: var(--mono); font-size: 10.5px;
+      line-height: 1.6; background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px; margin: 8px 0 0; max-height: 240px; overflow: auto; user-select: text;
+    }
+
+    /* ── 하단 콘텐츠 ────────────────────────────────────── */
+    h2.sec { font-size: 16px; font-weight: 800; margin: 22px 0 10px; letter-spacing: -0.02em; }
+    .notes { display: flex; flex-direction: column; gap: 12px; }
+    .note-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 15px; box-shadow: var(--shadow); }
+    .note-card h3 { margin: 0 0 8px; font-size: 13.5px; font-weight: 800; }
+    .note-card p { margin: 0 0 8px; font-size: 12px; color: var(--text); line-height: 1.65; }
+    .note-card ul { margin: 0; padding-left: 17px; }
+    .note-card li { font-size: 11.5px; line-height: 1.65; margin-bottom: 5px; }
+    .note-card li:last-child { margin-bottom: 0; }
+    .note-card b { font-weight: 800; }
+    .src-list { font-size: 10.5px !important; color: var(--muted) !important; line-height: 1.65; }
+    .src-list a { color: var(--primary); text-decoration: none; }
+    .rate-table { width: 100%; border-collapse: collapse; margin: 4px 0 8px; font-size: 11px; }
+    .rate-table th, .rate-table td { border-bottom: 1px solid var(--border); padding: 6px 4px; text-align: left; vertical-align: top; }
+    .rate-table th { color: var(--muted); font-weight: 700; font-size: 10.5px; }
+    .rate-table td:last-child { font-family: var(--mono); text-align: right; white-space: nowrap; }
+    .rate-table td.comp { font-family: inherit; text-align: left; white-space: normal; color: var(--muted); font-size: 10.5px; }
+
+    details.faq { border-bottom: 1px solid var(--border); padding: 9px 0; }
+    details.faq:last-child { border-bottom: none; }
+    details.faq summary { font-size: 12.5px; font-weight: 700; cursor: pointer; list-style: none; position: relative; padding-left: 18px; }
+    details.faq summary::before { content: "Q"; position: absolute; left: 0; top: 1px; font-size: 11px; font-weight: 900; color: var(--primary); }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq p { margin: 7px 0 0 18px; font-size: 11.5px; line-height: 1.7; color: var(--muted); }
+    details.faq p b { color: var(--text); }
+
+    footer {
+      margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 5px; font-size: 10.5px; color: var(--muted);
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    @media (min-width: 640px) { footer { flex-direction: row; justify-content: space-between; } }
+
+    /* ── 모바일 하단 요약 ───────────────────────────────── */
+    .dock {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+      display: flex; align-items: center; gap: 10px;
+      background: var(--card); border-top: 1px solid var(--border);
+      padding: 9px 14px calc(9px + env(safe-area-inset-bottom));
+      box-shadow: 0 -6px 18px rgba(17, 24, 39, 0.08);
+    }
+    .dock-l { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .dock-k { font-size: 10px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .dock-amount { font-family: var(--mono); font-size: 17px; font-weight: 800; letter-spacing: -0.03em; color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dock-amount.plus { color: var(--danger); }
+    .dock-amount.zero { color: var(--text); }
+    .dock-b {
+      border: none; border-radius: 10px; background: var(--primary); color: #fff;
+      font-family: inherit; font-size: 12px; font-weight: 800; padding: 9px 13px;
+      cursor: pointer; white-space: nowrap;
+    }
+    @media (min-width: 900px) { .dock { display: none; } body { padding-bottom: 30px; } }
+  </style>
+</head>
+<body>
+<div class="container">
+  <nav class="site-nav">
+    <a href="../">← 계산기 목록</a>
+    <a href="https://blog.naver.com/heureumi_lab" target="_blank" rel="noopener">블로그</a>
+  </nav>
+
+  <header class="brand-hero">
+    <img src="../heoreumi.jpg" alt="연구소장 흐름이" class="brand-avatar" />
+    <div>
+      <span class="badge">월급 밖 현금흐름 연구소</span>
+      <h1>예적금 실수령 이자·풍차돌리기 비교기</h1>
+      <p class="subtitle">일반 15.4% · 세금우대 9.5% · 조합 1.4% · 비과세 0% · 단리·월복리 · 12·24·36개월 풍차돌리기</p>
+    </div>
+  </header>
+
+  <div class="mode-wrap">
+    <div class="seg" id="modeSeg" role="tablist" aria-label="계산 모드">
+      <button type="button" class="seg-btn active" data-mode="compare" role="tab" aria-selected="true">예적금 실수령 비교<small>예금·적금 세후 이자</small></button>
+      <button type="button" class="seg-btn" data-mode="windmill" role="tab" aria-selected="false">풍차돌리기<small>12·24·36개월</small></button>
+    </div>
+  </div>
+
+  <!-- ═══ 정산서 ═══ -->
+  <section class="stmt" id="stmt" aria-label="예적금 계산 결과">
+    <div class="stmt-head">
+      <div>
+        <div class="stmt-kicker" id="stmtKicker">예적금 세후 계산서 · 상품 A</div>
+        <div class="stmt-title" id="stmtTitle">일반과세 정기예금<small id="stmtTitleSmall">원금 1,000만 원 · 12개월 · 연 3.5% 단리</small></div>
+      </div>
+      <div class="stamp zero" id="stamp">일반과세</div>
+    </div>
+    <div class="stmt-amt">
+      <span id="resLabel">세후 실수령 이자</span>
+      <div class="s-amt" id="resBig">0<em>원</em></div>
+      <div class="s-sub" id="resSub">아래에 조건을 넣으면 바로 계산돼요.</div>
+    </div>
+    <div class="stmt-rows" id="stmtRows"></div>
+    <div class="stmt-foot" id="stmtFoot"></div>
+  </section>
+
+  <!-- ═══ 모드 1: 예적금 비교 ═══ -->
+  <div class="layout" id="compareLayout">
+    <div class="col">
+      <section class="card" id="cardA">
+        <h2 class="card-title"><span class="num">1</span>상품 A 조건 <span class="cap">예금·적금</span></h2>
+        <p class="card-desc">어떻게 맡기는지 고르고 금리와 기간을 넣으면 세후 이자를 계산해요. 모르는 칸은 그대로 두세요.</p>
+
+        <div class="field">
+          <label class="fl">예치방식 <span class="hint">목돈 vs 매달</span></label>
+          <div class="seg" id="kindSeg">
+            <button type="button" class="seg-btn active" data-kind="deposit">정기예금(거치식)<small>목돈 한 번에</small></button>
+            <button type="button" class="seg-btn" data-kind="saving">정기적금(월적립식)<small>매달 나눠서</small></button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="fl">이자방식 <span class="hint">은행은 보통 단리</span></label>
+          <div class="seg" id="methodSeg">
+            <button type="button" class="seg-btn active" data-method="simple">단리<small>만기 때 한 번</small></button>
+            <button type="button" class="seg-btn" data-method="monthly">월복리<small>이자에 이자</small></button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="fl">과세유형 <span class="hint">이자에 붙는 세금</span></label>
+          <div class="seg four" id="taxSeg">
+            <button type="button" class="seg-btn active" data-tax="general">일반과세<small>15.4%</small></button>
+            <button type="button" class="seg-btn" data-tax="prefer">세금우대<small>9.5%</small></button>
+            <button type="button" class="seg-btn" data-tax="coop">조합저율과세<small>1.4%</small></button>
+            <button type="button" class="seg-btn" data-tax="exempt">비과세<small>0%</small></button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="fl" for="amountInput"><span id="amountLabel">예치 원금</span> <span class="hint" id="amountHint">목돈 한 번에 맡기는 금액</span></label>
+          <div class="iw">
+            <input id="amountInput" type="text" inputmode="numeric" autocomplete="off" value="1,000" aria-label="금액(만원)" />
+            <span class="unit">만원</span>
+          </div>
+          <div class="chips" id="chipsDeposit" data-target="amountInput">
+            <button type="button" class="chip" data-v="100">100</button>
+            <button type="button" class="chip" data-v="300">300</button>
+            <button type="button" class="chip" data-v="500">500</button>
+            <button type="button" class="chip on" data-v="1000">1,000</button>
+            <button type="button" class="chip" data-v="3000">3,000</button>
+            <button type="button" class="chip" data-v="5000">5,000</button>
+            <button type="button" class="chip" data-v="10000">1억</button>
+          </div>
+          <div class="chips" id="chipsSaving" data-target="amountInput" hidden>
+            <button type="button" class="chip" data-v="10">10</button>
+            <button type="button" class="chip" data-v="20">20</button>
+            <button type="button" class="chip" data-v="30">30</button>
+            <button type="button" class="chip on" data-v="50">50</button>
+            <button type="button" class="chip" data-v="100">100</button>
+            <button type="button" class="chip" data-v="200">200</button>
+            <button type="button" class="chip" data-v="300">300</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="fl">가입 기간 <span class="hint" id="monthHint">1년</span></label>
+          <div class="chips" id="monthChips">
+            <button type="button" class="chip" data-m="6">6개월</button>
+            <button type="button" class="chip on" data-m="12">12개월</button>
+            <button type="button" class="chip" data-m="24">24개월</button>
+            <button type="button" class="chip" data-m="36">36개월</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="fl" for="rateInput">연 금리 <span class="hint">세전 약정 금리</span></label>
+          <div class="iw">
+            <input id="rateInput" type="text" inputmode="decimal" autocomplete="off" value="3.5" aria-label="연 금리(%)" />
+            <span class="unit">%</span>
+          </div>
+          <div class="chips" id="rateChips" data-target="rateInput">
+            <button type="button" class="chip" data-v="2.5">2.5</button>
+            <button type="button" class="chip" data-v="3.0">3.0</button>
+            <button type="button" class="chip on" data-v="3.5">3.5</button>
+            <button type="button" class="chip" data-v="4.0">4.0</button>
+            <button type="button" class="chip" data-v="5.0">5.0</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="fl">간편 프리셋 <span class="hint">한 번에 조건 채우기</span></label>
+          <div class="presets" id="aPresets">
+            <button type="button" class="preset on" data-p="bank"><b>시중은행 정기예금</b><small>일반 15.4% · 연 3.5% · 단리</small></button>
+            <button type="button" class="preset" data-p="coop"><b>조합예탁금(농·수협)</b><small>조합 1.4% · 연 3.0% · 단리</small></button>
+            <button type="button" class="preset" data-p="exempt"><b>비과세 상품</b><small>비과세 0% · 연 3.0% · 단리</small></button>
+            <button type="button" class="preset" data-p="monthly"><b>월복리 적금</b><small>일반 15.4% · 연 3.5% · 월복리</small></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="cardB">
+        <h2 class="card-title"><span class="num">2</span>상품 B 비교 <span class="cap">같은 금액·기간</span></h2>
+        <label class="toggle"><input type="checkbox" id="cmpToggle" checked /> <span>상품 B와 나란히 비교하기 — 금리·세금이 다르면 세후 이자가 얼마나 차이 날까요?</span></label>
+        <div id="bInner">
+          <p class="card-desc">상품 B는 상품 A와 같은 금액·기간·예치방식으로 계산해요. 금리·과세유형·이자방식만 바꿔 보세요.</p>
+          <div class="field">
+            <label class="fl" for="bRateInput">상품 B 연 금리 <span class="hint">세전 약정 금리</span></label>
+            <div class="iw">
+              <input id="bRateInput" type="text" inputmode="decimal" autocomplete="off" value="3.2" aria-label="상품 B 연 금리(%)" />
+              <span class="unit">%</span>
+            </div>
+            <div class="chips" id="bRateChips" data-target="bRateInput">
+              <button type="button" class="chip" data-v="2.5">2.5</button>
+              <button type="button" class="chip" data-v="3.0">3.0</button>
+              <button type="button" class="chip on" data-v="3.2">3.2</button>
+              <button type="button" class="chip" data-v="3.5">3.5</button>
+              <button type="button" class="chip" data-v="4.0">4.0</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="fl">상품 B 과세유형 <span class="hint">세금이 다르면 비교가 돼요</span></label>
+            <div class="seg four" id="bTaxSeg">
+              <button type="button" class="seg-btn" data-tax="general">일반과세<small>15.4%</small></button>
+              <button type="button" class="seg-btn" data-tax="prefer">세금우대<small>9.5%</small></button>
+              <button type="button" class="seg-btn" data-tax="coop">조합저율과세<small>1.4%</small></button>
+              <button type="button" class="seg-btn active" data-tax="exempt">비과세<small>0%</small></button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="fl">상품 B 이자방식 <span class="hint">단리 vs 월복리</span></label>
+            <div class="seg" id="bMethodSeg">
+              <button type="button" class="seg-btn active" data-method="simple">단리<small>만기 때 한 번</small></button>
+              <button type="button" class="seg-btn" data-method="monthly">월복리<small>이자에 이자</small></button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="fl">비교 프리셋 <span class="hint">상품 A·B 동시에 채우기</span></label>
+            <div class="presets" id="bPresets">
+              <button type="button" class="preset on" data-p="bank-vs-exempt"><b>은행 vs 비과세</b><small>A 일반 3.5% · B 비과세 3.2%</small></button>
+              <button type="button" class="preset" data-p="bank-vs-coop"><b>은행 vs 조합예탁금</b><small>A 일반 3.5% · B 조합 3.0%</small></button>
+              <button type="button" class="preset" data-p="simple-vs-monthly"><b>단리 vs 월복리</b><small>둘 다 일반 3.5%</small></button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card" id="vsCard">
+        <h2 class="card-title">상품 A vs B 세후 비교 <span class="cap">같은 금액·기간</span></h2>
+        <div id="vsBody"></div>
+      </section>
+
+      <section class="card" id="diagCard">
+        <div class="diag-hero">
+          <img src="../heoreumi.jpg" alt="" />
+          <span>연구소장 흐름이 종합진단</span>
+        </div>
+        <p class="diag-say" id="diagSay"></p>
+        <ul class="diag-list" id="diagList"></ul>
+        <div class="diag-tips">
+          <h3>예적금 가입 전 체크포인트</h3>
+          <ul id="diagTips"></ul>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">결과 복사 <span class="cap">카톡·블로그에 붙여넣기</span></h2>
+        <button type="button" class="copy-btn" id="copyBtn">📋 결과 복사하기</button>
+        <p class="copy-hint" id="copyHint">계산 요약을 복사해 둘 수 있어요.</p>
+        <details class="copy-preview">
+          <summary>복사될 문구 미리보기</summary>
+          <pre id="copyPre"></pre>
+        </details>
+      </section>
+    </div>
+  </div>
+
+  <!-- ═══ 모드 2: 풍차돌리기 ═══ -->
+  <div class="layout" id="windmillLayout" hidden>
+    <div class="col">
+      <section class="card">
+        <h2 class="card-title"><span class="num">1</span>풍차돌리기 조건 <span class="cap">1년 만기 적금 12개</span></h2>
+        <p class="card-desc">매달 1년 만기 적금을 하나씩 새로 시작해 12개 바퀴를 돌리는 방식이에요. 1개월 차 1개에서 12개월 차 12개까지 납입하고, 12개월 차부터 매달 하나씩 만기가 돌아와요.</p>
+
+        <div class="field">
+          <label class="fl" for="wMonthly">월 시작 적립금 <span class="hint">통장 1개당 매달 넣는 돈</span></label>
+          <div class="iw">
+            <input id="wMonthly" type="text" inputmode="numeric" autocomplete="off" value="10" aria-label="월 시작 적립금(만원)" />
+            <span class="unit">만원</span>
+          </div>
+          <div class="chips" id="wMonthlyChips" data-target="wMonthly">
+            <button type="button" class="chip" data-v="5">5</button>
+            <button type="button" class="chip on" data-v="10">10</button>
+            <button type="button" class="chip" data-v="20">20</button>
+            <button type="button" class="chip" data-v="30">30</button>
+            <button type="button" class="chip" data-v="50">50</button>
+            <button type="button" class="chip" data-v="100">100</button>
+          </div>
+          <div class="biz-line" id="wMonthlyLine"></div>
+        </div>
+
+        <div class="field">
+          <label class="fl" for="wRate">적용 금리 <span class="hint">세전 연 금리</span></label>
+          <div class="iw">
+            <input id="wRate" type="text" inputmode="decimal" autocomplete="off" value="3.5" aria-label="연 금리(%)" />
+            <span class="unit">%</span>
+          </div>
+          <div class="chips" id="wRateChips" data-target="wRate">
+            <button type="button" class="chip" data-v="2.5">2.5</button>
+            <button type="button" class="chip" data-v="3.0">3.0</button>
+            <button type="button" class="chip on" data-v="3.5">3.5</button>
+            <button type="button" class="chip" data-v="4.0">4.0</button>
+            <button type="button" class="chip" data-v="5.0">5.0</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="fl">과세유형 <span class="hint">만기 이자에 붙는 세금</span></label>
+          <div class="seg four" id="wTaxSeg">
+            <button type="button" class="seg-btn active" data-tax="general">일반과세<small>15.4%</small></button>
+            <button type="button" class="seg-btn" data-tax="prefer">세금우대<small>9.5%</small></button>
+            <button type="button" class="seg-btn" data-tax="coop">조합저율과세<small>1.4%</small></button>
+            <button type="button" class="seg-btn" data-tax="exempt">비과세<small>0%</small></button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="fl">이자방식 <span class="hint">은행 적금은 보통 단리</span></label>
+          <div class="seg" id="wMethodSeg">
+            <button type="button" class="seg-btn active" data-method="simple">단리<small>만기 때 한 번</small></button>
+            <button type="button" class="seg-btn" data-method="monthly">월복리<small>이자에 이자</small></button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="fl">운용 기간 <span class="hint">1년 만기 후 재예치 포함</span></label>
+          <div class="seg three" id="wPeriodSeg">
+            <button type="button" class="seg-btn active" data-m="12">12개월<small>1년</small></button>
+            <button type="button" class="seg-btn" data-m="24">24개월<small>2년</small></button>
+            <button type="button" class="seg-btn" data-m="36">36개월<small>3년</small></button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="toggle"><input type="checkbox" id="wRollover" checked /> <span>만기 후 원리금 재예치 — 만기금을 1년 정기예금으로 다시 굴려요 (끄면 현금 보관)</span></label>
+        </div>
+
+        <div class="field">
+          <label class="fl">간편 프리셋 <span class="hint">한 번에 조건 채우기</span></label>
+          <div class="presets" id="wPresets">
+            <button type="button" class="preset on" data-p="bank"><b>시중은행 적금</b><small>일반 15.4% · 연 3.5% · 단리</small></button>
+            <button type="button" class="preset" data-p="coop"><b>조합예탁금</b><small>조합 1.4% · 연 3.0% · 단리</small></button>
+            <button type="button" class="preset" data-p="exempt"><b>비과세 상품</b><small>비과세 0% · 연 3.0% · 단리</small></button>
+            <button type="button" class="preset" data-p="monthly"><b>월복리 적금</b><small>일반 15.4% · 연 3.5% · 월복리</small></button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card" id="wmCard">
+        <h2 class="card-title">월별 풍차 현황 <span class="cap">12개월 차부터 매달 만기</span></h2>
+        <div class="wm-stats" id="wmStats"></div>
+        <div class="legend-row"><span class="lg lg-blue"></span>월 납입금 <span class="lg lg-green"></span>만기 도래액</div>
+        <div class="chart-wrap" id="chartCash"></div>
+        <div class="legend-row"><span class="lg lg-yellow"></span>누적 세후 이자 추이</div>
+        <div class="chart-wrap" id="chartInterest"></div>
+        <div class="wm-scroll">
+          <table class="wm-table" id="wmTable"></table>
+        </div>
+        <p class="wm-note">표는 옆으로 밀어서 볼 수 있어요. 12·24·36개월 차 행은 파란색으로 표시했어요.</p>
+      </section>
+
+      <section class="card" id="wDiagCard">
+        <div class="diag-hero">
+          <img src="../heoreumi.jpg" alt="" />
+          <span>연구소장 흐름이 종합진단</span>
+        </div>
+        <p class="diag-say" id="wDiagSay"></p>
+        <ul class="diag-list" id="wDiagList"></ul>
+        <div class="diag-tips">
+          <h3>풍차돌리기 실전 포인트</h3>
+          <ul id="wDiagTips"></ul>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">결과 복사 <span class="cap">카톡·블로그에 붙여넣기</span></h2>
+        <button type="button" class="copy-btn" id="wCopyBtn">📋 결과 복사하기</button>
+        <p class="copy-hint" id="wCopyHint">계산 요약을 복사해 둘 수 있어요.</p>
+        <details class="copy-preview">
+          <summary>복사될 문구 미리보기</summary>
+          <pre id="wCopyPre"></pre>
+        </details>
+      </section>
+    </div>
+  </div>
+
+  <!-- ═══ 하단 콘텐츠 ═══ -->
+  <h2 class="sec">계산은 이렇게 해요</h2>
+  <div class="notes">
+    <div class="note-card">
+      <h3>세금 떼고 → 이자 계산 → 비교, 세 단계</h3>
+      <p><b>① 이자소득세</b> — 세전 이자에 과세유형 세율을 곱해요. 일반과세 15.4%(소득세 14% + 지방소득세 1.4%), 세금우대 9.5%, 조합저율과세 1.4%, 비과세 0%. 세후 이자 = 세전 이자 × (1 − 세율).</p>
+      <p><b>② 정기예금(거치식)</b> — 단리 = 원금 × 연금리 × 개월 ÷ 12. 월복리 = 원금 × ((1 + 연금리 ÷ 12)<sup>개월</sup> − 1).</p>
+      <p><b>③ 정기적금(월적립식)</b> — 매달 초에 납입한다고 보고, k번째 납입금은 (개월 − k + 1)개월 동안 이자를 받아요. 단리 = 월 납입액 × (연금리 ÷ 12) × 개월 × (개월 + 1) ÷ 2. 월복리 = 월 납입액 × [(1+i)((1+i)<sup>개월</sup> − 1) ÷ i − 개월], i = 연금리 ÷ 12.</p>
+      <p><b>④ 동일 세후 수익률 역산</b> — 같은 세후 이자를 내는 다른 과세유형의 세전 금리를 이분법으로 구해요. 예를 들어 비과세 3.0%는 일반과세(15.4%) 상품으로는 연 3.55%쯤 돼야 같은 세후 이자가 나와요.</p>
+      <p><b>⑤ 풍차돌리기</b> — 1년 만기 정기적금 12개를 매달 하나씩 새로 시작해요. m개월 차에는 m개(m ≤ 12) 통장에 월 적립금을 넣고, 12개월 차부터 매달 1개 통장이 만기(원금 12개월분 + 세후 이자)돼요. <b>만기 후 원리금 재예치</b>를 켜면 만기금을 그달에 1년 정기예금(같은 금리·이자방식)으로 다시 맡기고 매년 연장해요. 월별 누적 원금은 그때까지 납입한 내 돈, 총 자산은 진행 중인 통장 잔액 + 재예치 잔액 + 현금이에요.</p>
+      <p class="src-list" style="margin-bottom:0">표시 금액은 원 단위 반올림, 세금은 만기 원천징수 가정이에요. 월 단위 단순 계산이라 실제 일할 계산과 소액 차이가 날 수 있어요.</p>
+    </div>
+
+    <div class="note-card">
+      <h3>이자소득 과세 기준 (2026년)</h3>
+      <table class="rate-table">
+        <thead><tr><th>과세유형</th><th>세율</th><th>구성·대상</th></tr></thead>
+        <tbody>
+          <tr><td>일반과세</td><td>15.4%</td><td class="comp">소득세 14% + 지방소득세 1.4% — 시중은행 예·적금 기본</td></tr>
+          <tr><td>세금우대</td><td>9.5%</td><td class="comp">소득세 9% + 농어촌특별세 0.5% — 세금우대종합저축(2014년 말 신규 가입 종료)</td></tr>
+          <tr><td>조합저율과세</td><td>1.4%</td><td class="comp">소득세 0% + 농특세 1.4% — 농·수협·산림조합 등 조합예탁금, 1인 합산 3,000만 원 한도. 2026~2028년 가입 요건 충족 시 1.4%(미충족 시 2026년 가입 5.9%, 2027년 이후 9.5%)</td></tr>
+          <tr><td>비과세</td><td>0%</td><td class="comp">비과세종합저축·ISA 등 요건을 채운 상품</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><b>금융소득 종합과세</b> — 이자소득 + 배당소득 합계가 연 2,000만 원을 넘으면 다음 해 5월 다른 소득과 합산해 6~45% 누진세율로 과세돼요. 2,000만 원까지는 원천징수로 분리과세가 끝나요.</li>
+        <li><b>조합저율과세 요건</b> — 농협·수협·산림조합 조합원이거나, 직전 과세기간 총급여 7,000만 원(종합소득금액 6,000만 원) 이하이고 소득확인증명서를 내는 경우. 신협·새마을금고 회원은 소득 기준으로 판정해요. 금융소득종합과세 대상자는 특례가 제한돼요.</li>
+        <li><b>예금자보호</b> — 금융회사별 1인 1억 원까지(상호금융조합도 2025년 9월부터 1억 원).</li>
+      </ul>
+    </div>
+
+    <div class="note-card">
+      <h3>이 계산기에 반영하지 않는 것</h3>
+      <ul>
+        <li>365일 일할 계산과 10원 단위 절사는 하지 않고 월 단위·원 단위 반올림으로 단순화했어요.</li>
+        <li>우대금리 조건, 변동금리, 이자 월 지급식, 중도해지·부분해지, 만기 후 재예치 시점의 금리 변동(같은 금리로 재예치한다고 가정)은 반영하지 않아요.</li>
+        <li>조합예탁금 3,000만 원 한도를 넘는 원금의 이자는 일반과세 15.4%로 계산해야 하지만, 여기서는 선택한 세율을 전체에 그대로 적용해요.</li>
+        <li>금융소득 종합과세의 실제 산출세액, ISA·연금저축·주택청약 등 다른 세제혜택 계좌는 다루지 않아요.</li>
+        <li>풍차돌리기는 운용 기간 동안 매달 12개 통장에 계속 납입하고, 만기 후 재예치는 만기금 전액을 1년 정기예금으로 굴린다고 가정해요.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec">예적금·풍차돌리기 FAQ</h2>
+  <div class="note-card">
+    <details class="faq">
+      <summary>예금과 적금, 뭐가 다른가요?</summary>
+      <p><b>정기예금</b>은 목돈을 한 번에 맡기고(거치식) 만기에 원리금을 받아요. <b>정기적금</b>은 매달 나눠 넣어요(월적립식). 그래서 같은 금리라도 적금은 넣은 돈이 머무는 기간이 평균 절반(6.5개월분)뿐이라, 원금 대비 실질 수익률이 금리의 절반 수준이에요. 같은 금리면 예금 이자가 적금의 두 배쯤 됩니다.</p>
+    </details>
+    <details class="faq">
+      <summary>이자소득세 15.4%는 어떻게 계산되나요?</summary>
+      <p>이자소득세 14%와 그 10%인 지방소득세 1.4%를 합친 세율이에요. 세전 이자가 100만 원이면 세금 15만 4,000원을 떼고 84만 6,000원을 받아요. 세금우대 9.5%, 조합저율과세 1.4%, 비과세 0%는 상품·요건에 따라 이보다 적게 떼요.</p>
+    </details>
+    <details class="faq">
+      <summary>단리와 월복리, 차이가 큰가요?</summary>
+      <p>1,000만 원을 연 3.5%로 1년 맡기면 단리 이자는 35만 원, 월복리 이자는 약 35만 5,400원으로 5,400원 차이예요. 기간이 길수록(24·36개월) 벌어지고 금리가 높을수록 커져요. 시중은행 정기예금은 대개 만기 일시 지급 단리 상품이에요.</p>
+    </details>
+    <details class="faq">
+      <summary>조합저율과세 1.4%는 아무나 받을 수 있나요?</summary>
+      <p>아니에요. 농협·수협·산림조합의 <b>조합원</b>이거나, 직전 과세기간 총급여 7,000만 원(종합소득금액 6,000만 원) 이하이고 소득확인증명서를 내는 경우 2026~2028년 가입분에 1.4%(소득세 0% + 농특세 1.4%)가 적용돼요. <b>1인 합산 3,000만 원 한도</b>이고, 한도를 넘는 이자나 금융소득종합과세 대상자는 일반과세 15.4%가 붙어요. 신협·새마을금고는 조합원 요건이 아니라 소득 기준으로 판정해요.</p>
+    </details>
+    <details class="faq">
+      <summary>풍차돌리기는 왜 월 납입금이 늘어나나요?</summary>
+      <p>1개월 차에 1개 통장을 시작하고 매달 하나씩 새 통장을 시작하니, m개월 차에는 m개 통장에 월 적립금을 넣어요. 그래서 1개월 차 1개(1×월 적립금)에서 12개월 차 12개(12×월 적립금)까지 매달 납입액이 늘고, 12개월 차부터 매달 통장 하나가 만기돼요. 13개월 차부터는 다시 12개 통장이 돌아가요.</p>
+    </details>
+    <details class="faq">
+      <summary>만기 후 원리금 재예치를 켜면 뭐가 달라지나요?</summary>
+      <p>만기되는 통장의 원리금을 현금으로 빼지 않고 <b>1년 정기예금으로 다시 굴려요</b>. 같은 금리가 매년 유지된다고 보고 1년 단위로 재예치·연장하며, 켜지 않으면 만기금을 현금으로 보관(이자 0%)한다고 봐요. 실제 재예치 금리는 그 시점 금리와 과세유형으로 다시 정해져요.</p>
+    </details>
+    <details class="faq">
+      <summary>금융소득이 2,000만 원을 넘으면 어떻게 되나요?</summary>
+      <p>이자소득과 배당소득을 합친 금융소득이 연 2,000만 원을 넘으면 다음 해 5월 종합소득세 신고 때 다른 소득과 합산해 6~45% 누진세율로 다시 과세돼요. 2,000만 원 이하이면 원천징수(15.4% 등 선택 세율)로 분리과세가 끝나요. 다른 예금 이자·배당까지 합쳐 미리 확인해 보세요.</p>
+    </details>
+  </div>
+
+  <div class="note-card" style="margin-top:12px">
+    <h3>참고 자료</h3>
+    <p class="src-list">
+      <a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">소득세법(이자소득 원천징수세율 §129)</a> ·
+      <a href="https://www.law.go.kr/법령/조세특례제한법" target="_blank" rel="noopener">조세특례제한법(세금우대 §89, 조합예탁금 저율과세 §89조의3)</a> ·
+      <a href="https://www.law.go.kr/법령/농어촌특별세법" target="_blank" rel="noopener">농어촌특별세법(§5)</a> ·
+      <a href="https://fine.fss.or.kr" target="_blank" rel="noopener">금융감독원 파인</a>.
+      기준일 2026-12-21. 이 계산기는 참고용 시뮬레이션이며 금융상품 가입을 대신하지 않습니다.
+    </p>
+  </div>
+
+  <footer>
+    <span>© 2026 월급 밖 현금흐름 연구소</span>
+    <span><a href="../">계산기 목록</a> · <a href="../about/">사이트 소개</a> · <a href="../privacy/">개인정보처리방침</a> · <a href="../contact/">문의</a> · <a href="https://blog.naver.com/heureumi_lab" target="_blank" rel="noopener">블로그</a></span>
+  </footer>
+</div>
+
+<!-- 모바일 하단 요약 -->
+<div class="dock" id="dock">
+  <div class="dock-l">
+    <span class="dock-k" id="dockLabel">세후 실수령 이자</span>
+    <span class="dock-amount" id="dockAmount">0원</span>
+  </div>
+  <button type="button" class="dock-b" id="dockGo">진단 보기</button>
+</div>
+
+<script>
+"use strict";
+
+/*ENGINE_START*/
+/* ═══════════════════════════════════════════════════════════════════
+   예적금 실수령 이자·풍차돌리기 계산 엔진 (DOM과 분리)
+   - 과세유형: 일반 15.4% / 세금우대 9.5% / 조합저율과세 1.4% / 비과세 0%
+   - 정기예금(거치식)·정기적금(월적립식) × 단리·월복리
+   - 동일 세후 수익률 역산(이분법)
+   - 풍차돌리기(12개월 만기 적금 12개, 12·24·36개월, 만기 후 원리금 재예치)
+   금액 단위: 원 · 기간 단위: 개월
+   ═══════════════════════════════════════════════════════════════════ */
+var ENG = {
+  TAX: {
+    general: { name: "일반과세", rate: 0.154 },
+    prefer:  { name: "세금우대", rate: 0.095 },
+    coop:    { name: "조합저율과세", rate: 0.014 },
+    exempt:  { name: "비과세", rate: 0 }
+  },
+  TAX_ORDER: ["general", "prefer", "coop", "exempt"],
+  GENERAL: 0.154,
+  FIN_LIMIT: 20000000,
+  FIN_CAUTION: 15000000,
+  SLOT_MONTHS: 12,
+  PRINCIPAL_CHIP_MONTHS: 12
+};
+
+function num(v) { v = Number(v); return isFinite(v) ? v : 0; }
+
+function taxRateOf(key) {
+  return ENG.TAX[key] ? ENG.TAX[key].rate : 0;
+}
+
+/* ── 세전 이자 ──────────────────────────────────────────────────
+   kind: "deposit"(거치식) | "saving"(월적립식)
+   method: "simple"(단리) | "monthly"(월복리)
+   amount: 예금이면 원금, 적금이면 월 납입액
+   months: 개월 수
+   ───────────────────────────────────────────────────────────── */
+function grossInterest(kind, method, rate, amount, months) {
+  amount = Math.max(0, num(amount));
+  rate = Math.max(0, num(rate));
+  months = Math.max(0, num(months));
+  if (amount <= 0 || rate <= 0 || months <= 0) return 0;
+  var i = rate / 12;
+  if (kind === "saving") {
+    if (method === "monthly") {
+      return amount * ((1 + i) * (Math.pow(1 + i, months) - 1) / i - months);
+    }
+    return amount * i * months * (months + 1) / 2;
+  }
+  if (method === "monthly") {
+    return amount * (Math.pow(1 + i, months) - 1);
+  }
+  return amount * rate * months / 12;
+}
+
+/* ── 세금 분리 (원 단위 반올림, 세후 = 세전 − 세금) ────────────── */
+function splitTax(gross, taxRate) {
+  var g = Math.max(0, Math.round(num(gross)));
+  var t = taxRate > 0 ? Math.round(g * taxRate) : 0;
+  if (t > g) t = g;
+  return { gross: g, tax: t, after: g - t };
+}
+
+/* ── 세후 금리 역산: targetAfter를 주는 세전 연금리를 이분법으로 */
+function solveRateForAfter(kind, method, amount, months, taxRate, targetAfter) {
+  if (!(targetAfter > 0)) return 0;
+  var lo = 0, hi = 1;
+  for (var k = 0; k < 80; k++) {
+    var mid = (lo + hi) / 2;
+    var v = grossInterest(kind, method, mid, amount, months) * (1 - taxRate);
+    if (v < targetAfter) lo = mid; else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+
+/* ── 단일 상품 계산 ───────────────────────────────────────────── */
+function calcSingle(input) {
+  input = input || {};
+  var kind = input.kind === "saving" ? "saving" : "deposit";
+  var method = input.method === "monthly" ? "monthly" : "simple";
+  var taxKey = ENG.TAX[input.tax] ? input.tax : "general";
+  var taxRate = ENG.TAX[taxKey].rate;
+  var rate = Math.max(0, num(input.rate));
+  var amount = Math.max(0, Math.round(num(input.amount)));
+  var months = Math.max(1, Math.min(1200, Math.floor(num(input.months) || 12)));
+  var years = months / 12;
+
+  var principal = kind === "deposit" ? amount : amount * months;
+  var grossExact = grossInterest(kind, method, rate, amount, months);
+  var st = splitTax(grossExact, taxRate);
+  var afterExact = grossExact * (1 - taxRate);
+
+  var effAnnual = principal > 0 ? (afterExact / principal) / years * 100 : 0;
+  var prevTax = 0;
+  if (typeof input.prevTax === "string" && ENG.TAX[input.prevTax]) prevTax = ENG.TAX[input.prevTax].rate;
+  var taxGeneral = Math.round(st.gross * ENG.GENERAL);
+  var taxSaved = taxGeneral - st.tax;
+
+  var equivGeneral = solveRateForAfter(kind, method, amount, months, ENG.GENERAL, afterExact);
+  var equivExempt = solveRateForAfter(kind, method, amount, months, 0, afterExact);
+  var annualGross = years > 0 ? grossExact / years : 0;
+
+  return {
+    kind: kind, method: method, tax: taxKey, taxName: ENG.TAX[taxKey].name, taxRate: taxRate,
+    rate: rate, amount: amount, months: months, years: years,
+    principal: principal,
+    grossExact: grossExact, gross: st.gross, tax: st.tax, after: st.after, afterExact: afterExact,
+    total: principal + st.after,
+    effAnnual: effAnnual,
+    taxGeneral: taxGeneral, taxSaved: taxSaved,
+    equivGeneral: equivGeneral, equivExempt: equivExempt,
+    annualGross: annualGross
+  };
+}
+
+/* ── 상품 A vs B 비교 (같은 예치방식·금액·기간) ────────────────── */
+function depositCompare(aOpts, bOpts) {
+  aOpts = aOpts || {};
+  bOpts = bOpts || {};
+  var a = calcSingle(aOpts);
+  var b = calcSingle({
+    kind: a.kind, method: bOpts.method, tax: bOpts.tax,
+    amount: a.amount, months: a.months, rate: bOpts.rate
+  });
+  var diff = b.after - a.after;
+  var bBreakeven = solveRateForAfter(a.kind, b.method, a.amount, a.months, b.taxRate, a.afterExact);
+  return {
+    a: a, b: b, diff: diff,
+    winner: diff > 0 ? "B" : (diff < 0 ? "A" : "tie"),
+    bBreakeven: bBreakeven
+  };
+}
+
+/* ── 풍차돌리기 시뮬레이터 ────────────────────────────────────────
+   매달 1년 만기 적금 1개를 새로 시작해 m개월 차에 min(m,12)개 통장에
+   월 적립금을 납입. 12개월 차부터 매달 통장 1개가 만기(원금 12개월분 +
+   세후 이자). 만기 후 원리금 재예치 ON이면 만기금 전액을 그달에
+   1년 정기예금(거치식, 같은 금리·이자방식)으로 재예치하고 매년 연장.
+   ───────────────────────────────────────────────────────────── */
+function windmillCalc(input) {
+  input = input || {};
+  var A = Math.max(0, Math.round(num(input.monthly)));
+  var rate = Math.max(0, num(input.rate));
+  var taxKey = ENG.TAX[input.tax] ? input.tax : "general";
+  var taxRate = ENG.TAX[taxKey].rate;
+  var months = Math.max(12, Math.min(120, Math.floor(num(input.months) || 12)));
+  var method = input.method === "monthly" ? "monthly" : "simple";
+  var rollover = !!input.rollover;
+  var i = rate / 12;
+
+  function slotInterest(k) {
+    if (k <= 0 || rate <= 0 || A <= 0) return 0;
+    if (method === "monthly") return A * ((1 + i) * (Math.pow(1 + i, k) - 1) / i - k);
+    return A * (rate / 12) * k * (k + 1) / 2;
+  }
+  function lumpInterest(P, e) {
+    if (P <= 0 || rate <= 0 || e <= 0) return 0;
+    if (method === "monthly") return P * (Math.pow(1 + i, e) - 1);
+    return P * rate * e / 12;
+  }
+
+  var slots = [];   // 진행 중인 적금 통장: { s: 시작월, k: 납입 횟수, acc: 누적 세전이자 }
+  var lumps = [];   // 진행 중인 재예치 정기예금: { start: 예치월, principal, acc }
+  var cash = 0;
+  var cumPrincipal = 0;
+  var cumLumpInterestAfter = 0; // 만기가 돌아온 재예치가 추가로 만든 세후 이자
+  var rows = [];
+  var grossHist = [];
+
+  for (var m = 1; m <= months; m++) {
+    // 이번 달 새 통장 시작
+    slots.push({ s: m, k: 0, acc: 0 });
+
+    var grossMonth = 0;
+    var contributing = 0;
+
+    // 통장별 납입·이자 발생
+    for (var a = 0; a < slots.length; a++) {
+      var sl = slots[a];
+      if (sl.k < 12) {
+        sl.k += 1;
+        contributing += 1;
+      }
+      var accNow = slotInterest(sl.k);
+      grossMonth += accNow - sl.acc;
+      sl.acc = accNow;
+    }
+    var contribution = A * contributing;
+    cumPrincipal += contribution;
+
+    // 재예치 정기예금 이자 발생
+    for (var b = 0; b < lumps.length; b++) {
+      var lp = lumps[b];
+      if (lp.start < m) {
+        var e = m - lp.start;
+        if (e > 12) e = 12;
+        var laccNow = lumpInterest(lp.principal, e);
+        grossMonth += laccNow - lp.acc;
+        lp.acc = laccNow;
+      }
+    }
+
+    var maturityAmount = 0;
+    var maturityCount = 0;
+
+    // 적금 통장 만기 (12번째 납입과 동시)
+    var nextSlots = [];
+    for (var c = 0; c < slots.length; c++) {
+      var s2 = slots[c];
+      if (s2.k >= 12) {
+        var st = splitTax(s2.acc, taxRate);
+        var payout = 12 * A + st.after;
+        maturityAmount += payout;
+        maturityCount += 1;
+        if (rollover) lumps.push({ start: m, principal: payout, acc: 0 });
+        else cash += payout;
+      } else {
+        nextSlots.push(s2);
+      }
+    }
+    slots = nextSlots;
+
+    // 재예치 정기예금 만기 (1년)
+    var nextLumps = [];
+    for (var d = 0; d < lumps.length; d++) {
+      var l2 = lumps[d];
+      if (l2.start < m && m - l2.start >= 12) {
+        var lst = splitTax(lumpInterest(l2.principal, 12), taxRate);
+        var lpayout = l2.principal + lst.after;
+        cumLumpInterestAfter += lst.after;
+        maturityAmount += lpayout;
+        maturityCount += 1;
+        if (rollover) nextLumps.push({ start: m, principal: lpayout, acc: 0 });
+        else cash += lpayout;
+      } else {
+        nextLumps.push(l2);
+      }
+    }
+    lumps = nextLumps;
+
+    // 월말 자산 평가
+    var activeSlotsValue = 0;
+    for (var e1 = 0; e1 < slots.length; e1++) {
+      var sv = slots[e1];
+      activeSlotsValue += A * sv.k + sv.acc * (1 - taxRate);
+    }
+    var activeLumpsValue = 0;
+    var activeLumpsAccAfter = 0;
+    for (var e2 = 0; e2 < lumps.length; e2++) {
+      var lv = lumps[e2];
+      var accAfter = lv.acc * (1 - taxRate);
+      activeLumpsValue += lv.principal + accAfter;
+      activeLumpsAccAfter += accAfter;
+    }
+    var totalAssets = activeSlotsValue + activeLumpsValue + cash;
+    var cumInterest = totalAssets - cumPrincipal;
+
+    rows.push({
+      m: m, count: contributing, contribution: contribution,
+      maturityAmount: Math.round(maturityAmount), maturityCount: maturityCount,
+      cumPrincipal: Math.round(cumPrincipal),
+      cumInterest: Math.round(cumInterest),
+      totalAssets: Math.round(totalAssets),
+      activeCount: slots.length,
+      lumpValue: Math.round(activeLumpsValue),
+      cash: Math.round(cash),
+      grossInterest: grossMonth
+    });
+    grossHist.push(grossMonth);
+  }
+
+  var last = rows[rows.length - 1];
+  var at12 = rows[Math.min(11, rows.length - 1)];
+  var monthlyFull = 12 * A;
+  var firstSlotTax = splitTax(slotInterest(12), taxRate);
+  var firstMaturity = monthlyFull + firstSlotTax.after;
+
+  var totalMaturity = 0, maturityCountTotal = 0;
+  for (var r = 0; r < rows.length; r++) {
+    totalMaturity += rows[r].maturityAmount;
+    maturityCountTotal += rows[r].maturityCount;
+  }
+  var lumpInterestTotal = cumLumpInterestAfter + activeLumpsAccAfter;
+
+  // 1년 차 비교: 같은 누적 납입액(78A)을 1년 정기예금(단리)에 넣었다면
+  var lump12 = calcSingle({
+    kind: "deposit", method: "simple", tax: taxKey,
+    amount: 78 * A, months: 12, rate: rate
+  });
+  var annualGross = 0;
+  for (var g = Math.max(0, grossHist.length - 12); g < grossHist.length; g++) annualGross += grossHist[g];
+
+  return {
+    monthly: A, rate: rate, tax: taxKey, taxRate: taxRate, months: months,
+    method: method, rollover: rollover,
+    rows: rows,
+    summary: {
+      cumPrincipal: last.cumPrincipal,
+      cumInterest: last.cumInterest,
+      totalAssets: last.totalAssets,
+      returnPct: last.cumPrincipal > 0 ? last.cumInterest / last.cumPrincipal * 100 : 0,
+      monthlyFull: monthlyFull,
+      peakMonthly: monthlyFull,
+      firstMaturity: firstMaturity,
+      firstMaturityInterest: firstSlotTax.after,
+      interestAt12: at12.cumInterest,
+      contributionAt12: at12.cumPrincipal,
+      lump12After: lump12.after,
+      lump12Diff: lump12.after - at12.cumInterest,
+      totalMaturity: Math.round(totalMaturity),
+      maturityCount: maturityCountTotal,
+      lumpInterestTotal: Math.round(lumpInterestTotal),
+      lumpValue: last.lumpValue,
+      cash: last.cash,
+      annualGross: annualGross
+    }
+  };
+}
+/*ENGINE_END*/
+
+/* ══════════════════════════════════════════════════════════════════
+   DOM 연결
+   ══════════════════════════════════════════════════════════════════ */
+var $ = function (id) { return document.getElementById(id); };
+function comma(n) { return Math.round(num(n)).toLocaleString("ko-KR"); }
+function f1(v) { return (Math.round(num(v) * 10) / 10).toFixed(1); }
+function f2(v) { return (Math.round(num(v) * 100) / 100).toFixed(2); }
+function f3(v) { return (Math.round(num(v) * 1000) / 1000).toFixed(3); }
+function parseAmount(v) {
+  var s = String(v == null ? "" : v).replace(/[^\d.\-]/g, "");
+  var n = parseFloat(s);
+  return isFinite(n) ? n : 0;
+}
+function manToWon(v) { return Math.round(parseAmount(v) * 10000); }
+function taxName(key) { return ENG.TAX[key] ? ENG.TAX[key].name : ENG.TAX.general.name; }
+function taxRatePct(key) { return (Math.round(taxRateOf(key) * 1000) / 10) + "%"; }
+function taxShort(key) {
+  if (key === "general") return "일반과세";
+  if (key === "prefer") return "세금우대";
+  if (key === "coop") return "조합 1.4%";
+  return "비과세";
+}
+function wonShort(v) {
+  v = Math.max(0, Math.round(num(v)));
+  if (v >= 100000000) {
+    var e = v / 100000000;
+    return (Math.round(e * 100) / 100).toLocaleString("ko-KR") + "억 원";
+  }
+  if (v >= 10000) {
+    var m = v / 10000;
+    return (Math.round(m * 100) / 100).toLocaleString("ko-KR") + "만 원";
+  }
+  return v.toLocaleString("ko-KR") + "원";
+}
+function compactWon(v) {
+  v = Math.round(num(v));
+  if (v >= 100000000) { return (Math.round(v / 1000000) / 100) + "억"; }
+  if (v >= 10000) {
+    var m = v / 10000;
+    return (m >= 100 ? Math.round(m) : Math.round(m * 10) / 10) + "만";
+  }
+  return String(v);
+}
+function niceCeil(v) {
+  if (!(v > 0)) return 1;
+  var p = Math.pow(10, Math.floor(Math.log(v) / Math.LN10));
+  var f = v / p;
+  var nf = f <= 1 ? 1 : (f <= 2 ? 2 : (f <= 2.5 ? 2.5 : (f <= 5 ? 5 : 10)));
+  return nf * p;
+}
+
+var state = {
+  mode: "compare",
+  A: { kind: "deposit", method: "simple", tax: "general", amountDep: 10000000, amountSav: 500000, months: 12, ratePct: 3.5 },
+  B: { on: true, method: "simple", tax: "exempt", ratePct: 3.2 },
+  W: { monthly: 100000, ratePct: 3.5, tax: "general", method: "simple", months: 12, rollover: true }
+};
+
+function segPick(id, attr, value) {
+  var btns = document.querySelectorAll("#" + id + " .seg-btn");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].classList.toggle("active", btns[i].getAttribute(attr) === String(value));
+  }
+}
+function chipPick(groupId, value) {
+  var box = $(groupId);
+  if (!box) return;
+  var chips = box.querySelectorAll(".chip");
+  var target = parseFloat(value);
+  for (var i = 0; i < chips.length; i++) {
+    var v = parseFloat(chips[i].getAttribute("data-v"));
+    chips[i].classList.toggle("on", isFinite(v) && Math.abs(v - target) < 1e-9);
+  }
+}
+function presetPick(id, key) {
+  var box = $(id);
+  if (!box) return;
+  var btns = box.querySelectorAll(".preset");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].classList.toggle("on", btns[i].getAttribute("data-p") === key);
+  }
+}
+function presetClear(id) {
+  var box = $(id);
+  if (!box) return;
+  var btns = box.querySelectorAll(".preset");
+  for (var i = 0; i < btns.length; i++) btns[i].classList.remove("on");
+}
+
+function buildAInput() {
+  return {
+    kind: state.A.kind, method: state.A.method, tax: state.A.tax,
+    amount: state.A.kind === "deposit" ? state.A.amountDep : state.A.amountSav,
+    months: state.A.months, rate: state.A.ratePct / 100
+  };
+}
+function buildBInput() {
+  return { method: state.B.method, tax: state.B.tax, rate: state.B.ratePct / 100 };
+}
+function buildWInput() {
+  return {
+    monthly: state.W.monthly, rate: state.W.ratePct / 100, tax: state.W.tax,
+    method: state.W.method, months: state.W.months, rollover: state.W.rollover
+  };
+}
+
+/* ── 종합진단 문구 ─────────────────────────────────────────────── */
+function diagCompare(a, cmp) {
+  var items = [], tips = [];
+  var kindTxt = a.kind === "deposit" ? "정기예금" : "정기적금";
+  var methTxt = a.method === "monthly" ? "월복리" : "단리";
+  var say = kindTxt + " · " + taxName(a.tax) + " · 연 " + f2(a.rate * 100) + "% " + methTxt + "이면 세후 이자는 <b>" + comma(a.after) + "원</b>, 만기 총 실수령액은 <b>" + comma(a.total) + "원</b>이에요.";
+  if (cmp) {
+    if (cmp.diff > 0) say += " 같은 조건의 상품 B가 <b>" + comma(cmp.diff) + "원 더 많아요</b>.";
+    else if (cmp.diff < 0) say += " 상품 A가 상품 B보다 <b>" + comma(-cmp.diff) + "원 더 많아요</b>.";
+    else say += " 상품 A와 B의 세후 이자가 같아요.";
+  }
+
+  items.push("세전 이자 " + comma(a.gross) + "원에서 " + taxRatePct(a.tax) + " 세금 " + comma(a.tax) + "원을 떼고 " + comma(a.after) + "원을 받아요.");
+  if (a.tax !== "general") {
+    items.push("같은 이자를 일반과세(15.4%)로 받았다면 세금이 " + comma(a.taxGeneral) + "원 — 지금보다 " + comma(a.taxSaved) + "원을 덜 냈어요. 세제 혜택만큼 세후 수익이 커진 거예요.");
+  } else {
+    items.push("일반과세 15.4% = 소득세 14% + 지방소득세 1.4%. 같은 금리라면 세금이 덜한 세금우대·조합저율과세·비과세 상품의 세후 이자가 더 커져요.");
+  }
+  items.push("동일 세후 수익률 역산 — 같은 세후 이자를 내려면 일반과세(15.4%) 상품은 연 " + f2(a.equivGeneral * 100) + "%가 필요해요. 비과세 상품이라면 연 " + f2(a.equivExempt * 100) + "%만 받아도 지금과 같아요.");
+  if (a.kind === "saving") {
+    items.push("정기적금은 매달 넣은 돈이 평균 " + f1((a.months + 1) / 2) + "개월만 이자를 받아요. 그래서 원금 대비 실질 세후 연이율(" + f2(a.effAnnual) + "%)이 적용 금리(" + f2(a.rate * 100) + "%)의 절반 수준이에요.");
+  } else if (a.method === "monthly") {
+    var simpleSame = calcSingle({ kind: a.kind, method: "simple", tax: a.tax, rate: a.rate, amount: a.amount, months: a.months });
+    items.push("월복리는 매달 이자가 원금에 붙어 이자에 다시 이자가 붙어요. 같은 금리 단리(세전 " + comma(simpleSame.gross) + "원)보다 세전 이자가 " + comma(a.gross - simpleSame.gross) + "원 많아요.");
+  } else {
+    items.push("실질 세후 연이율은 " + f2(a.effAnnual) + "% — 연 " + f2(a.rate * 100) + "% 금리에서 이자소득세 " + taxRatePct(a.tax) + "를 뗀 실제 수익률이에요.");
+  }
+
+  var annGr = a.annualGross;
+  if (annGr > ENG.FIN_LIMIT) {
+    items.push("<b>금융소득 종합과세 주의</b> — 이 상품 이자만 연 " + comma(annGr) + "원이에요. 이자·배당을 합쳐 연 2,000만 원을 넘으면 다음 해 5월 다른 소득과 합산해 6~45% 누진세율로 다시 과세돼요.");
+  } else if (annGr >= ENG.FIN_CAUTION) {
+    items.push("이 상품 이자만 연 " + comma(annGr) + "원 — 금융소득 2,000만 원 한도의 " + f1(annGr / ENG.FIN_LIMIT * 100) + "%예요. 다른 이자·배당을 합치면 2,000만 원을 넘을 수 있어요.");
+  } else {
+    items.push("이 상품 이자는 연 " + comma(annGr) + "원으로 금융소득 2,000만 원 한도의 " + f1(annGr / ENG.FIN_LIMIT * 100) + "% 수준 — 다른 이자·배당과 합쳐 2,000만 원을 넘으면 종합과세 대상이에요.");
+  }
+  if (a.rate > 0) {
+    var pNeed = ENG.FIN_LIMIT / a.rate;
+    items.push("이 상품 이자만으로 연 2,000만 원을 넘으려면 연 " + f2(a.rate * 100) + "% 기준 " + (a.kind === "deposit" ? "원금 약 " + comma(pNeed) + "원" : "월 납입액 약 " + comma(pNeed / a.months) + "원(" + a.months + "개월 납입 기준)") + "이 필요해요.");
+  }
+
+  tips = [
+    "예금자보호는 금융회사별 1인 1억 원까지(상호금융조합도 2025년 9월부터 1억 원) — 한곳에 몰지 말고 나눠 두세요.",
+    "조합저율과세 1.4%는 농협·수협·산림조합 조합예탁금 등 요건 충족 시 1인 합산 3,000만 원 한도예요. 한도를 넘는 이자는 일반과세 15.4%로 돌아가요.",
+    "세금우대 9.5%(소득세 9% + 농특세 0.5%)는 2014년 말 신규 가입이 끝나 기존 계좌에만 적용돼요.",
+    "만기 전에 해지하면 약정금리보다 낮은 중도해지금리가 붙어 이자가 크게 줄어요.",
+    "금융소득 2,000만 원 초과는 다음 해 5월 종합소득세 신고 때 합산 — 다른 이자·배당까지 미리 합쳐 계산해 보세요."
+  ];
+  return { say: say, items: items, tips: tips };
+}
+
+function diagWindmill(w) {
+  var s = w.summary;
+  var items = [], tips = [];
+  var say = "매달 " + comma(w.monthly) + "원으로 " + w.months + "개월 풍차돌리기 — 누적 원금 <b>" + comma(s.cumPrincipal) + "원</b>, 세후 이자 <b>" + comma(s.cumInterest) + "원</b>, 총 자산 <b>" + comma(s.totalAssets) + "원</b>이에요.";
+  items.push("1개월 차 " + comma(w.monthly) + "원(1개)에서 12개월 차 " + comma(s.monthlyFull) + "원(12개)까지 매달 납입액이 늘어요. 최고 한 달 납입액은 " + comma(s.monthlyFull) + "원이에요.");
+  items.push("12개월 차부터 매달 통장 하나씩 만기 — 첫 만기 도래액은 " + comma(s.firstMaturity) + "원(원금 " + comma(12 * w.monthly) + " + 세후 이자 " + comma(s.firstMaturityInterest) + ")이에요. " + w.months + "개월 동안 만기 " + s.maturityCount + "회, 누적 만기금 " + comma(s.totalMaturity) + "원.");
+  if (s.lump12Diff > 0) {
+    items.push("1년 차 누적 세후 이자 " + comma(s.interestAt12) + "원은 같은 " + comma(s.contributionAt12) + "원을 1년 정기예금(단리, 같은 세율)에 넣은 " + comma(s.lump12After) + "원보다 " + comma(s.lump12Diff) + "원 적어요. 적금은 돈이 머무는 기간이 짧기 때문 — 대신 13개월 차부터 매달 목돈이 만기되는 유동성이 장점이에요.");
+  } else {
+    items.push("1년 차 누적 세후 이자 " + comma(s.interestAt12) + "원 — 같은 " + comma(s.contributionAt12) + "원을 1년 정기예금에 넣은 " + comma(s.lump12After) + "원과 비슷하거나 더 많아요.");
+  }
+  if (w.rollover) {
+    items.push("만기 후 원리금 재예치 ON — 만기금을 1년 정기예금으로 계속 굴려 추가로 세후 이자 " + comma(s.lumpInterestTotal) + "원이 붙었어요. " + w.months + "개월 차 재예치 잔액은 " + comma(s.lumpValue) + "원이에요.");
+  } else {
+    items.push("만기 후 원리금 재예치 OFF — 만기금 " + comma(s.cash) + "원은 현금으로 보관해 이자가 붙지 않아요. 켜면 만기금이 1년 정기예금으로 매년 다시 굴러가요.");
+  }
+  if (s.annualGross > ENG.FIN_LIMIT) {
+    items.push("<b>금융소득 종합과세 주의</b> — 마지막 1년 동안 발생한 세전 이자가 " + comma(s.annualGross) + "원으로 연 2,000만 원을 넘어요. 다른 이자·배당과 합산해 6~45% 누진세율로 다시 과세돼요.");
+  } else if (s.annualGross >= ENG.FIN_CAUTION) {
+    items.push("마지막 1년 세전 이자 " + comma(s.annualGross) + "원 — 금융소득 2,000만 원 한도의 " + f1(s.annualGross / ENG.FIN_LIMIT * 100) + "%예요. 다른 이자·배당을 합치면 넘을 수 있어요.");
+  } else {
+    items.push("마지막 1년 세전 이자 " + comma(s.annualGross) + "원 — 금융소득 2,000만 원 한도의 " + f1(s.annualGross / ENG.FIN_LIMIT * 100) + "% 수준이에요.");
+  }
+  tips = [
+    "풍차돌리기는 12개월 차에 월 납입액이 12배로 커져요. '월 적립금 × 12'가 매달 감당되는 금액인지 먼저 확인하세요.",
+    "만기가 매달 돌아오니 목돈이 필요한 달에 중도해지 없이 쓸 수 있어요. 1년에 한 번씩 큰돈이 나가는 사람에게 맞아요.",
+    "첫 1년은 이자가 적게 느껴져요. 같은 돈을 한 번에 넣는 정기예금보다 이자는 적지만, 매달 만기되는 유동성을 산다고 생각하세요.",
+    "만기 후 재예치는 그 시점 금리와 과세유형으로 다시 정해져요 — 지금 금리가 평생 유지되지 않아요.",
+    "이자소득이 연 2,000만 원을 넘으면 다음 해 5월 종합과세 대상이니 다른 이자·배당과 합산해 확인하세요."
+  ];
+  return { say: say, items: items, tips: tips };
+}
+
+/* ── 비교 카드 ─────────────────────────────────────────────────── */
+function renderVs(a, cmp) {
+  var body = $("vsBody");
+  if (!cmp) {
+    body.innerHTML = '<p class="vs-empty">상품 B 비교를 꺼 두었어요. 체크하면 같은 금액·기간으로 두 상품의 세후 이자를 나란히 비교해 드려요.</p>';
+    return;
+  }
+  var b = cmp.b;
+  var maxV = Math.max(a.after, b.after, 1);
+  var kindTxt = a.kind === "deposit" ? "정기예금" : "정기적금";
+
+  function block(label, tagCls, x, win) {
+    var w = Math.max(2, x.after / maxV * 100);
+    return '<div class="vs-item' + (win ? " win" : "") + '">' +
+      '<div class="vs-head"><span>' + label + ' · ' + kindTxt + '</span><span class="tag ' + tagCls + '">' + (win ? "우위" : label) + '</span></div>' +
+      '<div class="vs-sub">연 ' + f2(x.rate * 100) + '% · ' + taxName(x.tax) + ' ' + taxRatePct(x.tax) + ' · ' + (x.method === "monthly" ? "월복리" : "단리") + '</div>' +
+      '<div class="vs-amt">' + comma(x.after) + '원 <small>세후 이자 · 만기 ' + comma(x.total) + '원</small></div>' +
+      '<div class="vs-bar"><i style="width:' + w.toFixed(1) + '%"></i></div></div>';
+  }
+  var html = block("상품 A", "", a, cmp.diff < 0) + block("상품 B", "b", b, cmp.diff > 0);
+  var verdict;
+  if (cmp.diff > 0) verdict = "상품 B가 세후 이자 <b>" + comma(cmp.diff) + "원</b> 더 많아요.";
+  else if (cmp.diff < 0) verdict = "상품 A가 세후 이자 <b>" + comma(-cmp.diff) + "원</b> 더 많아요.";
+  else verdict = "두 상품의 세후 이자가 <b>같아요</b>.";
+  html += '<p class="vs-say">' + verdict + '</p>';
+  if (cmp.bBreakeven > 0) {
+    html += '<p class="vs-note">상품 B가 상품 A와 세후 이자가 같으려면 연 <b>' + f2(cmp.bBreakeven * 100) + '%</b>가 필요해요. 지금 B 금리는 연 ' + f2(b.rate * 100) + '% — ' + (b.rate >= cmp.bBreakeven ? "필요 금리보다 높아 B가 유리해요." : "필요 금리보다 낮아 A가 유리해요.") + '</p>';
+  }
+  body.innerHTML = html;
+}
+
+/* ── 결과 복사 문구 ────────────────────────────────────────────── */
+function buildCopyCompare(a, cmp) {
+  var lines = [];
+  lines.push("[예적금 세후 이자 계산 · 상품 A]");
+  lines.push("조건: " + (a.kind === "deposit" ? "정기예금(거치식)" : "정기적금(월적립식)") + " · " + taxName(a.tax) + " " + taxRatePct(a.tax) + " · 연 " + f2(a.rate * 100) + "% " + (a.method === "monthly" ? "월복리" : "단리"));
+  lines.push(a.kind === "deposit"
+    ? "원금: " + comma(a.principal) + "원 · " + a.months + "개월"
+    : "월 납입: " + comma(a.amount) + "원 × " + a.months + "개월 = 원금 " + comma(a.principal) + "원");
+  lines.push("세전 이자: " + comma(a.gross) + "원 → 세금 " + comma(a.tax) + "원 → 세후 이자 " + comma(a.after) + "원");
+  lines.push("만기 총 실수령액: " + comma(a.total) + "원 · 실질 세후 연이율 " + f2(a.effAnnual) + "%");
+  lines.push("동일 세후 역산: 일반과세 기준 연 " + f2(a.equivGeneral * 100) + "% / 비과세 기준 연 " + f2(a.equivExempt * 100) + "%");
+  if (cmp) {
+    lines.push("상품 B(연 " + f2(cmp.b.rate * 100) + "% " + taxName(cmp.b.tax) + " " + (cmp.b.method === "monthly" ? "월복리" : "단리") + "): 세후 이자 " + comma(cmp.b.after) + "원 → " + (cmp.diff > 0 ? "B가 " + comma(cmp.diff) + "원 더 많음" : (cmp.diff < 0 ? "A가 " + comma(-cmp.diff) + "원 더 많음" : "세후 이자 같음")));
+  }
+  lines.push("※ 참고용 시뮬레이션 · 실제 금리·세금은 상품 약관 확인");
+  lines.push("https://snimjk-hash.github.io/heureumi/deposit-calc/");
+  return lines.join("\n");
+}
+
+function buildCopyWindmill(w) {
+  var s = w.summary;
+  var lines = [];
+  lines.push("[풍차돌리기 시뮬레이션 · " + w.months + "개월]");
+  lines.push("조건: 월 " + comma(w.monthly) + "원 · 연 " + f2(w.rate * 100) + "% " + (w.method === "monthly" ? "월복리" : "단리") + " · " + taxName(w.tax) + " " + taxRatePct(w.tax) + " · 만기 후 재예치 " + (w.rollover ? "ON" : "OFF"));
+  lines.push("누적 납입 원금: " + comma(s.cumPrincipal) + "원");
+  lines.push("누적 세후 이자: " + comma(s.cumInterest) + "원 (" + f2(s.returnPct) + "%)");
+  lines.push(w.months + "개월 차 총 자산: " + comma(s.totalAssets) + "원");
+  lines.push("첫 만기 도래액(12개월 차): " + comma(s.firstMaturity) + "원 · 만기 " + s.maturityCount + "회");
+  if (w.rollover) lines.push("재예치가 만든 세후 이자: " + comma(s.lumpInterestTotal) + "원");
+  lines.push("※ 참고용 시뮬레이션 · 실제 금리·세금은 상품 약관 확인");
+  lines.push("https://snimjk-hash.github.io/heureumi/deposit-calc/");
+  return lines.join("\n");
+}
+
+/* ── SVG 차트 ──────────────────────────────────────────────────── */
+function chartCashSVG(rows) {
+  var W = 640, H = 220, L = 52, R = 10, T = 14, B = 30;
+  var n = rows.length;
+  var plotW = W - L - R, plotH = H - T - B;
+  var maxV = 1;
+  for (var i = 0; i < n; i++) {
+    maxV = Math.max(maxV, rows[i].contribution, rows[i].maturityAmount);
+  }
+  var niceMax = niceCeil(maxV);
+  var slot = plotW / n;
+  var bw = Math.max(1.5, Math.min(12, slot * 0.38));
+  var out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="월별 납입금과 만기 도래액 막대그래프">'];
+  for (var g = 0; g <= 2; g++) {
+    var gv = niceMax * g / 2;
+    var gy = T + plotH - (gv / niceMax) * plotH;
+    out.push('<line class="grid" x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + gy.toFixed(1) + '" stroke-width="1" opacity="0.8"/>');
+    out.push('<text x="' + (L - 6) + '" y="' + (gy + 3.8).toFixed(1) + '" font-size="11" text-anchor="end">' + compactWon(gv) + '</text>');
+  }
+  for (var k = 0; k < n; k++) {
+    var r = rows[k];
+    var cx = L + slot * (k + 0.5);
+    var hC = (r.contribution / niceMax) * plotH;
+    var hM = (r.maturityAmount / niceMax) * plotH;
+    out.push('<rect class="bar-c" x="' + (cx - bw - 0.5).toFixed(1) + '" y="' + (T + plotH - hC).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(0, hC).toFixed(1) + '" rx="1.5"/>');
+    if (r.maturityAmount > 0) {
+      out.push('<rect class="bar-m" x="' + (cx + 0.5).toFixed(1) + '" y="' + (T + plotH - hM).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(0, hM).toFixed(1) + '" rx="1.5"/>');
+    }
+    if (k === 0 || (k + 1) % 6 === 0 || k === n - 1) {
+      out.push('<text x="' + cx.toFixed(1) + '" y="' + (H - 10) + '" font-size="11" text-anchor="middle">' + (k + 1) + '월</text>');
+    }
+  }
+  out.push('</svg>');
+  return out.join('');
+}
+
+function chartInterestSVG(rows) {
+  var W = 640, H = 190, L = 52, R = 14, T = 22, B = 30;
+  var n = rows.length;
+  var plotW = W - L - R, plotH = H - T - B;
+  var maxV = 1;
+  for (var i = 0; i < n; i++) maxV = Math.max(maxV, rows[i].cumInterest);
+  var niceMax = niceCeil(maxV);
+  function x(k) { return L + (n <= 1 ? plotW / 2 : plotW * k / (n - 1)); }
+  function y(v) { return T + plotH - (v / niceMax) * plotH; }
+  var out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="누적 세후 이자 추이 그래프">'];
+  for (var g = 0; g <= 2; g++) {
+    var gv = niceMax * g / 2;
+    var gy = y(gv);
+    out.push('<line class="grid" x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + gy.toFixed(1) + '" stroke-width="1" opacity="0.8"/>');
+    out.push('<text x="' + (L - 6) + '" y="' + (gy + 3.8).toFixed(1) + '" font-size="11" text-anchor="end">' + compactWon(gv) + '</text>');
+  }
+  var line = "";
+  for (var k = 0; k < n; k++) {
+    line += (k === 0 ? "M" : " L") + x(k).toFixed(1) + " " + y(rows[k].cumInterest).toFixed(1);
+  }
+  var area = line + " L" + x(n - 1).toFixed(1) + " " + (T + plotH).toFixed(1) + " L" + x(0).toFixed(1) + " " + (T + plotH).toFixed(1) + " Z";
+  out.push('<path class="area-i" d="' + area + '"/>');
+  out.push('<path class="line-i" d="' + line + '"/>');
+  for (var d = 0; d < n; d++) {
+    var m = rows[d].m;
+    var isMs = (m % 12 === 0);
+    if (isMs || d === n - 1) {
+      out.push('<circle class="dot-i" cx="' + x(d).toFixed(1) + '" cy="' + y(rows[d].cumInterest).toFixed(1) + '" r="3.2"/>');
+      out.push('<text x="' + x(d).toFixed(1) + '" y="' + (y(rows[d].cumInterest) - 8).toFixed(1) + '" font-size="10.5" text-anchor="' + (d === 0 ? "start" : (d === n - 1 ? "end" : "middle")) + '">' + comma(rows[d].cumInterest) + '원</text>');
+    }
+    if (d === 0 || (d + 1) % 6 === 0 || d === n - 1) {
+      out.push('<text x="' + x(d).toFixed(1) + '" y="' + (H - 10) + '" font-size="11" text-anchor="' + (d === 0 ? "start" : (d === n - 1 ? "end" : "middle")) + '">' + (d + 1) + '월</text>');
+    }
+  }
+  out.push('</svg>');
+  return out.join('');
+}
+
+function wmTableHTML(w) {
+  var rows = w.rows;
+  var h = '<thead><tr><th>월차</th><th>월 납입금 (개수)</th><th>만기 도래액</th><th>누적 원금</th><th>누적 세후 이자</th><th>총 자산</th></tr></thead><tbody>';
+  for (var i = 0; i < rows.length; i++) {
+    var r = rows[i];
+    var ms = (r.m % 12 === 0);
+    h += '<tr' + (ms ? ' class="ms"' : '') + '>' +
+      '<td>' + r.m + '개월 차</td>' +
+      '<td>' + comma(r.contribution) + ' <small>(' + r.count + '개)</small></td>' +
+      '<td' + (r.maturityAmount > 0 ? ' class="mat"' : '') + '>' + (r.maturityAmount > 0 ? comma(r.maturityAmount) : "—") + '</td>' +
+      '<td>' + comma(r.cumPrincipal) + '</td>' +
+      '<td>' + comma(r.cumInterest) + '</td>' +
+      '<td>' + comma(r.totalAssets) + '</td></tr>';
+  }
+  h += '</tbody>';
+  return h;
+}
+
+/* ── 렌더: 모드 1 ──────────────────────────────────────────────── */
+function renderCompare() {
+  var a = calcSingle(buildAInput());
+  var cmp = state.B.on ? depositCompare(buildAInput(), buildBInput()) : null;
+  var methTxt = a.method === "monthly" ? "월복리" : "단리";
+
+  $("stmtKicker").textContent = "예적금 세후 계산서 · 상품 A";
+  var subLine;
+  if (a.kind === "deposit") {
+    subLine = "원금 " + wonShort(a.principal) + " · " + a.months + "개월 · 연 " + f2(a.rate * 100) + "% " + methTxt;
+  } else {
+    subLine = "월 " + wonShort(a.amount) + " × " + a.months + "개월 = 원금 " + wonShort(a.principal) + " · 연 " + f2(a.rate * 100) + "% " + methTxt;
+  }
+  $("stmtTitle").innerHTML = taxName(a.tax) + " " + (a.kind === "deposit" ? "정기예금" : "정기적금") + "<small id=\"stmtTitleSmall\">" + subLine + "</small>";
+  var stamp = $("stamp");
+  stamp.textContent = taxShort(a.tax);
+  stamp.className = "stamp" + (a.tax === "general" ? " zero" : "");
+
+  $("resLabel").textContent = "세후 실수령 이자";
+  $("resBig").className = "s-amt" + (a.after > 0 ? "" : " zero");
+  $("resBig").innerHTML = comma(a.after) + "<em>원</em>";
+  $("resSub").textContent = "세전 이자 " + comma(a.gross) + "원에서 세금 " + comma(a.tax) + "원을 뗀 금액이에요.";
+
+  var rows = [];
+  function row(k, small, v, cls) {
+    rows.push('<div class="s-row"><span>' + k + (small ? "<small>" + small + "</small>" : "") + "</span><b" + (cls ? ' class="' + cls + '"' : "") + ">" + v + "</b></div>");
+  }
+  row("원금 합계", a.kind === "deposit" ? "목돈 한 번에" : "월 " + comma(a.amount) + "원 × " + a.months + "개월", comma(a.principal) + "원");
+  row("세전 이자", "연 " + f2(a.rate * 100) + "% · " + methTxt, comma(a.gross) + "원");
+  row("이자소득세·지방세", taxRatePct(a.tax) + " 원천징수", "−" + comma(a.tax) + "원");
+  row("세후 실수령 이자", "실제로 받는 이자", comma(a.after) + "원", "minus");
+  row("만기 총 실수령액", "원금 + 세후 이자", comma(a.total) + "원");
+  row("실질 세후 연이율", "세후 이자 ÷ 원금 ÷ 운용연수", f2(a.effAnnual) + "%");
+  row("동일 세후 수익률 역산", "일반과세 15.4% 기준 / 비과세 기준", "연 " + f2(a.equivGeneral * 100) + "% / " + f2(a.equivExempt * 100) + "%");
+  $("stmtRows").innerHTML = rows.join("");
+
+  var foot = "이자소득세는 만기 이자에서 원천징수돼요. 이자·배당을 합친 금융소득이 연 2,000만 원을 넘으면 다음 해 5월 종합과세 대상이에요.";
+  if (a.kind === "saving") foot += " 정기적금은 매달 납입이라 원금 합계가 월 납입액 × 개월 수예요.";
+  $("stmtFoot").textContent = foot;
+
+  $("dockLabel").textContent = "세후 실수령 이자";
+  $("dockAmount").className = "dock-amount" + (a.after > 0 ? "" : " zero");
+  $("dockAmount").textContent = comma(a.after) + "원";
+  $("dockGo").textContent = "진단 보기";
+
+  renderVs(a, cmp);
+
+  var d = diagCompare(a, cmp);
+  $("diagSay").innerHTML = d.say;
+  $("diagList").innerHTML = d.items.map(function (t) { return "<li>" + t + "</li>"; }).join("");
+  $("diagTips").innerHTML = d.tips.map(function (t) { return "<li>" + t + "</li>"; }).join("");
+  $("copyPre").textContent = buildCopyCompare(a, cmp);
+}
+
+/* ── 렌더: 모드 2 ──────────────────────────────────────────────── */
+function renderWindmill() {
+  var w = windmillCalc(buildWInput());
+  var s = w.summary;
+  var methTxt = w.method === "monthly" ? "월복리" : "단리";
+
+  $("stmtKicker").textContent = "풍차돌리기 시뮬레이션 · " + w.months + "개월";
+  $("stmtTitle").innerHTML = "매달 " + wonShort(w.monthly) + " 풍차돌리기<small>연 " + f2(w.rate * 100) + "% · " + taxName(w.tax) + " " + taxRatePct(w.tax) + " · " + methTxt + " · 재예치 " + (w.rollover ? "ON" : "OFF") + "</small>";
+  $("stamp").className = "stamp";
+  $("stamp").textContent = w.months + "개월";
+
+  $("resLabel").textContent = w.months + "개월 차 총 자산";
+  $("resBig").className = "s-amt" + (s.totalAssets > 0 ? "" : " zero");
+  $("resBig").innerHTML = comma(s.totalAssets) + "<em>원</em>";
+  $("resSub").textContent = "누적 원금 " + comma(s.cumPrincipal) + "원 + 세후 이자 " + comma(s.cumInterest) + "원";
+
+  var rows = [];
+  function row(k, small, v, cls) {
+    rows.push('<div class="s-row"><span>' + k + (small ? "<small>" + small + "</small>" : "") + "</span><b" + (cls ? ' class="' + cls + '"' : "") + ">" + v + "</b></div>");
+  }
+  row("누적 납입 원금", "1개월 차 1개 → 12개월 차 12개, 이후 12개 유지", comma(s.cumPrincipal) + "원");
+  row("누적 세후 이자", "만기 과세 후", comma(s.cumInterest) + "원", "minus");
+  row("원금 대비 수익률", "누적 세후 이자 ÷ 누적 원금", f2(s.returnPct) + "%");
+  row("12개월 차 월 납입금", "12개 통장 × 월 적립금", comma(s.monthlyFull) + "원");
+  row("첫 만기 도래액", "12개월 차, 이후 매달 1개씩", comma(s.firstMaturity) + "원");
+  row("재예치가 만든 세후 이자", w.rollover ? "만기금 1년 정기예금 재예치분" : "재예치 OFF — 현금 보관", comma(w.rollover ? s.lumpInterestTotal : 0) + "원");
+  row("만기 도래 횟수", w.months + "개월 동안 누적 만기금 " + wonShort(s.totalMaturity), s.maturityCount + "회");
+  $("stmtRows").innerHTML = rows.join("");
+
+  $("stmtFoot").textContent = "적금 이자는 만기 일시 지급·세금은 만기 원천징수로 봤어요. 만기 후 재예치는 같은 금리로 1년 정기예금에 다시 맡기는 것으로 계산해요.";
+
+  $("dockLabel").textContent = w.months + "개월 차 총 자산";
+  $("dockAmount").className = "dock-amount" + (s.totalAssets > 0 ? "" : " zero");
+  $("dockAmount").textContent = comma(s.totalAssets) + "원";
+  $("dockGo").textContent = "진단 보기";
+
+  $("wMonthlyLine").innerHTML = "1개월 차 <b>" + comma(w.monthly) + "원</b>(1개) → 12개월 차 <b>" + comma(s.monthlyFull) + "원</b>(12개) · 최고 한 달 납입액 <b>" + comma(s.monthlyFull) + "원</b>";
+
+  $("wmStats").innerHTML =
+    '<div class="wm-stat"><small>첫 만기 도래액 (12개월 차)</small><b>' + comma(s.firstMaturity) + '원</b></div>' +
+    '<div class="wm-stat"><small>최고 월 납입금 (12개월 차부터)</small><b>' + comma(s.monthlyFull) + '원</b></div>' +
+    '<div class="wm-stat"><small>만기 도래 횟수</small><b>' + s.maturityCount + '회</b></div>' +
+    '<div class="wm-stat"><small>' + (w.rollover ? w.months + "개월 차 재예치 잔액" : w.months + "개월 차 현금 보관") + '</small><b class="green">' + comma(w.rollover ? s.lumpValue : s.cash) + '원</b></div>';
+
+  $("chartCash").innerHTML = chartCashSVG(w.rows);
+  $("chartInterest").innerHTML = chartInterestSVG(w.rows);
+  $("wmTable").innerHTML = wmTableHTML(w);
+
+  var d = diagWindmill(w);
+  $("wDiagSay").innerHTML = d.say;
+  $("wDiagList").innerHTML = d.items.map(function (t) { return "<li>" + t + "</li>"; }).join("");
+  $("wDiagTips").innerHTML = d.tips.map(function (t) { return "<li>" + t + "</li>"; }).join("");
+  $("wCopyPre").textContent = buildCopyWindmill(w);
+}
+
+function render() {
+  if (state.mode === "compare") renderCompare();
+  else renderWindmill();
+}
+
+/* ── 모드 전환 ─────────────────────────────────────────────────── */
+function applyMode(mode) {
+  state.mode = mode === "windmill" ? "windmill" : "compare";
+  segPick("modeSeg", "data-mode", state.mode);
+  $("compareLayout").hidden = state.mode !== "compare";
+  $("windmillLayout").hidden = state.mode !== "windmill";
+  render();
+}
+
+/* ── 상품 A 입력 반영 ─────────────────────────────────────────── */
+function applyKind(kind) {
+  state.A.kind = kind === "saving" ? "saving" : "deposit";
+  segPick("kindSeg", "data-kind", state.A.kind);
+  $("chipsDeposit").hidden = state.A.kind !== "deposit";
+  $("chipsSaving").hidden = state.A.kind !== "saving";
+  $("amountLabel").textContent = state.A.kind === "deposit" ? "예치 원금" : "월 납입액";
+  $("amountHint").textContent = state.A.kind === "deposit" ? "목돈 한 번에 맡기는 금액" : "매달 넣는 금액 (원금 합계 = 월 납입액 × 개월 수)";
+  var amt = state.A.kind === "deposit" ? state.A.amountDep : state.A.amountSav;
+  $("amountInput").value = comma(amt / 10000);
+  chipPick(state.A.kind === "deposit" ? "chipsDeposit" : "chipsSaving", amt / 10000);
+  render();
+}
+
+var A_PRESETS = {
+  bank:    { kind: "deposit", method: "simple",  tax: "general", ratePct: 3.5 },
+  coop:    { kind: "deposit", method: "simple",  tax: "coop",    ratePct: 3.0 },
+  exempt:  { kind: "deposit", method: "simple",  tax: "exempt",  ratePct: 3.0 },
+  monthly: { kind: "saving",  method: "monthly", tax: "general", ratePct: 3.5 }
+};
+function applyAPreset(key) {
+  var p = A_PRESETS[key];
+  if (!p) return;
+  state.A.method = p.method;
+  state.A.tax = p.tax;
+  state.A.ratePct = p.ratePct;
+  presetPick("aPresets", key);
+  presetClear("bPresets");
+  applyKind(p.kind); // 내부에서 render()
+  segPick("methodSeg", "data-method", p.method);
+  segPick("taxSeg", "data-tax", p.tax);
+  $("rateInput").value = p.ratePct.toFixed(1);
+  chipPick("rateChips", p.ratePct);
+  render();
+}
+
+var B_PRESETS = {
+  "bank-vs-exempt":    { kind: "deposit", aMethod: "simple",  aTax: "general", aRate: 3.5, bMethod: "simple",  bTax: "exempt",  bRate: 3.2 },
+  "bank-vs-coop":      { kind: "deposit", aMethod: "simple",  aTax: "general", aRate: 3.5, bMethod: "simple",  bTax: "coop",    bRate: 3.0 },
+  "simple-vs-monthly": { kind: "deposit", aMethod: "simple",  aTax: "general", aRate: 3.5, bMethod: "monthly", bTax: "general", bRate: 3.5 }
+};
+function applyBPreset(key) {
+  var p = B_PRESETS[key];
+  if (!p) return;
+  state.A.method = p.aMethod; state.A.tax = p.aTax; state.A.ratePct = p.aRate;
+  state.B.method = p.bMethod; state.B.tax = p.bTax; state.B.ratePct = p.bRate;
+  state.B.on = true;
+  $("cmpToggle").checked = true;
+  $("bInner").hidden = false;
+  presetPick("bPresets", key);
+  presetClear("aPresets");
+  applyKind(p.kind);
+  segPick("methodSeg", "data-method", p.aMethod);
+  segPick("taxSeg", "data-tax", p.aTax);
+  $("rateInput").value = p.aRate.toFixed(1);
+  chipPick("rateChips", p.aRate);
+  $("bRateInput").value = String(p.bRate);
+  chipPick("bRateChips", p.bRate);
+  segPick("bTaxSeg", "data-tax", p.bTax);
+  segPick("bMethodSeg", "data-method", p.bMethod);
+  render();
+}
+
+var W_PRESETS = {
+  bank:    { method: "simple",  tax: "general", ratePct: 3.5 },
+  coop:    { method: "simple",  tax: "coop",    ratePct: 3.0 },
+  exempt:  { method: "simple",  tax: "exempt",  ratePct: 3.0 },
+  monthly: { method: "monthly", tax: "general", ratePct: 3.5 }
+};
+function applyWPreset(key) {
+  var p = W_PRESETS[key];
+  if (!p) return;
+  state.W.method = p.method; state.W.tax = p.tax; state.W.ratePct = p.ratePct;
+  presetPick("wPresets", key);
+  segPick("wMethodSeg", "data-method", p.method);
+  segPick("wTaxSeg", "data-tax", p.tax);
+  $("wRate").value = p.ratePct.toFixed(1);
+  chipPick("wRateChips", p.ratePct);
+  render();
+}
+
+/* ── 복사 버튼 바인딩 ──────────────────────────────────────────── */
+function bindCopy(btnId, preId, hintId) {
+  var btn = $(btnId);
+  if (!btn) return;
+  btn.addEventListener("click", function () {
+    var text = $(preId).textContent;
+    var hint = $(hintId);
+    function done() { hint.textContent = "복사했어요. 카톡·블로그에 붙여넣으세요."; }
+    function fallback() {
+      try {
+        var pre = $(preId);
+        var range = document.createRange();
+        range.selectNodeContents(pre);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        hint.textContent = "문구가 선택됐어요. 길게 눌러 복사하세요.";
+      } catch (e) { hint.textContent = "복사가 안 되면 아래 미리보기를 길게 눌러 복사하세요."; }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  });
+}
+
+/* ── 이벤트 초기화 ─────────────────────────────────────────────── */
+(function init() {
+  // 모드
+  var modeBtns = document.querySelectorAll("#modeSeg .seg-btn");
+  for (var i = 0; i < modeBtns.length; i++) {
+    modeBtns[i].addEventListener("click", function () { applyMode(this.getAttribute("data-mode")); });
+  }
+
+  // 상품 A: 예치방식
+  var kindBtns = document.querySelectorAll("#kindSeg .seg-btn");
+  for (var k1 = 0; k1 < kindBtns.length; k1++) {
+    kindBtns[k1].addEventListener("click", function () {
+      presetClear("aPresets"); presetClear("bPresets");
+      applyKind(this.getAttribute("data-kind"));
+      render();
+    });
+  }
+  // 상품 A: 이자방식
+  var methodBtns = document.querySelectorAll("#methodSeg .seg-btn");
+  for (var k2 = 0; k2 < methodBtns.length; k2++) {
+    methodBtns[k2].addEventListener("click", function () {
+      state.A.method = this.getAttribute("data-method");
+      presetClear("aPresets"); presetClear("bPresets");
+      segPick("methodSeg", "data-method", state.A.method);
+      render();
+    });
+  }
+  // 상품 A: 과세유형
+  var taxBtns = document.querySelectorAll("#taxSeg .seg-btn");
+  for (var k3 = 0; k3 < taxBtns.length; k3++) {
+    taxBtns[k3].addEventListener("click", function () {
+      state.A.tax = this.getAttribute("data-tax");
+      presetClear("aPresets"); presetClear("bPresets");
+      segPick("taxSeg", "data-tax", state.A.tax);
+      render();
+    });
+  }
+  // 상품 A: 금액 칩
+  var chipGroups = document.querySelectorAll(".chips[data-target]");
+  for (var g = 0; g < chipGroups.length; g++) {
+    (function (group) {
+      group.addEventListener("click", function (e) {
+        var b = e.target.closest(".chip");
+        if (!b) return;
+        var target = $(group.getAttribute("data-target"));
+        var v = b.getAttribute("data-v");
+        target.value = (target.id === "rateInput" || target.id === "bRateInput" || target.id === "wRate") ? String(v) : comma(parseAmount(v));
+        chipPick(group.id, v);
+        onFieldInput(target.id, true);
+      });
+    })(chipGroups[g]);
+  }
+
+  function onFieldInput(id, fromChip) {
+    if (id === "amountInput") {
+      var w = manToWon($("amountInput").value);
+      if (state.A.kind === "deposit") state.A.amountDep = w; else state.A.amountSav = w;
+      if (!fromChip) { chipPick(state.A.kind === "deposit" ? "chipsDeposit" : "chipsSaving", parseAmount($("amountInput").value)); presetClear("aPresets"); presetClear("bPresets"); }
+      render();
+    } else if (id === "rateInput") {
+      state.A.ratePct = parseAmount($("rateInput").value);
+      chipPick("rateChips", state.A.ratePct); presetClear("aPresets"); presetClear("bPresets");
+      render();
+    } else if (id === "bRateInput") {
+      state.B.ratePct = parseAmount($("bRateInput").value);
+      chipPick("bRateChips", state.B.ratePct); presetClear("bPresets");
+      render();
+    } else if (id === "wMonthly") {
+      state.W.monthly = manToWon($("wMonthly").value);
+      if (!fromChip) chipPick("wMonthlyChips", parseAmount($("wMonthly").value));
+      render();
+    } else if (id === "wRate") {
+      state.W.ratePct = parseAmount($("wRate").value);
+      chipPick("wRateChips", state.W.ratePct); presetClear("wPresets");
+      render();
+    }
+  }
+
+  // 금액·금리 입력칸
+  ["amountInput", "bRateInput", "wMonthly"].forEach(function (id) {
+    var el = $(id);
+    el.addEventListener("input", function () {
+      if (id === "amountInput" || id === "wMonthly") {
+        var raw = parseAmount(el.value);
+        el.value = el.value === "" ? "" : comma(raw);
+      }
+      onFieldInput(id, false);
+    });
+    el.addEventListener("blur", function () {
+      if (el.value === "") { el.value = "0"; onFieldInput(id, false); }
+    });
+  });
+  ["rateInput", "wRate"].forEach(function (id) {
+    var el = $(id);
+    el.addEventListener("input", function () { onFieldInput(id, false); });
+  });
+
+  // 상품 A 프리셋
+  $("aPresets").addEventListener("click", function (e) {
+    var b = e.target.closest(".preset");
+    if (!b) return;
+    applyAPreset(b.getAttribute("data-p"));
+  });
+
+  // 기간 칩
+  var monthChips = $("monthChips");
+  monthChips.addEventListener("click", function (e) {
+    var b = e.target.closest(".chip");
+    if (!b) return;
+    state.A.months = parseInt(b.getAttribute("data-m"), 10) || 12;
+    var chips = monthChips.querySelectorAll(".chip");
+    for (var i = 0; i < chips.length; i++) chips[i].classList.toggle("on", chips[i] === b);
+    $("monthHint").textContent = state.A.months === 6 ? "6개월" : (state.A.months === 12 ? "1년" : (state.A.months === 24 ? "2년" : "3년"));
+    presetClear("aPresets"); presetClear("bPresets");
+    render();
+  });
+
+  // 상품 B
+  $("cmpToggle").addEventListener("change", function () {
+    state.B.on = this.checked;
+    $("bInner").hidden = !state.B.on;
+    render();
+  });
+  var bTaxBtns = document.querySelectorAll("#bTaxSeg .seg-btn");
+  for (var k4 = 0; k4 < bTaxBtns.length; k4++) {
+    bTaxBtns[k4].addEventListener("click", function () {
+      state.B.tax = this.getAttribute("data-tax");
+      presetClear("bPresets");
+      segPick("bTaxSeg", "data-tax", state.B.tax);
+      render();
+    });
+  }
+  var bMethodBtns = document.querySelectorAll("#bMethodSeg .seg-btn");
+  for (var k5 = 0; k5 < bMethodBtns.length; k5++) {
+    bMethodBtns[k5].addEventListener("click", function () {
+      state.B.method = this.getAttribute("data-method");
+      presetClear("bPresets");
+      segPick("bMethodSeg", "data-method", state.B.method);
+      render();
+    });
+  }
+  $("bPresets").addEventListener("click", function (e) {
+    var b = e.target.closest(".preset");
+    if (!b) return;
+    applyBPreset(b.getAttribute("data-p"));
+  });
+
+  // 풍차: 과세유형·이자방식·기간·재예치·프리셋
+  var wTaxBtns = document.querySelectorAll("#wTaxSeg .seg-btn");
+  for (var k6 = 0; k6 < wTaxBtns.length; k6++) {
+    wTaxBtns[k6].addEventListener("click", function () {
+      state.W.tax = this.getAttribute("data-tax");
+      presetClear("wPresets");
+      segPick("wTaxSeg", "data-tax", state.W.tax);
+      render();
+    });
+  }
+  var wMethodBtns = document.querySelectorAll("#wMethodSeg .seg-btn");
+  for (var k7 = 0; k7 < wMethodBtns.length; k7++) {
+    wMethodBtns[k7].addEventListener("click", function () {
+      state.W.method = this.getAttribute("data-method");
+      presetClear("wPresets");
+      segPick("wMethodSeg", "data-method", state.W.method);
+      render();
+    });
+  }
+  var wPeriodBtns = document.querySelectorAll("#wPeriodSeg .seg-btn");
+  for (var k8 = 0; k8 < wPeriodBtns.length; k8++) {
+    wPeriodBtns[k8].addEventListener("click", function () {
+      state.W.months = parseInt(this.getAttribute("data-m"), 10) || 12;
+      presetClear("wPresets");
+      segPick("wPeriodSeg", "data-m", state.W.months);
+      render();
+    });
+  }
+  $("wRollover").addEventListener("change", function () {
+    state.W.rollover = this.checked;
+    render();
+  });
+  $("wPresets").addEventListener("click", function (e) {
+    var b = e.target.closest(".preset");
+    if (!b) return;
+    applyWPreset(b.getAttribute("data-p"));
+  });
+
+  // 복사
+  bindCopy("copyBtn", "copyPre", "copyHint");
+  bindCopy("wCopyBtn", "wCopyPre", "wCopyHint");
+
+  // 도크
+  $("dockGo").addEventListener("click", function () {
+    var el = state.mode === "compare" ? $("diagCard") : $("wDiagCard");
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  // 초기화
+  chipPick("wMonthlyChips", state.W.monthly / 10000);
+  render();
+})();
+</script>
+</body>
+</html>
